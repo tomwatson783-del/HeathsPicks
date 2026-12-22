@@ -7,20 +7,239 @@
 <meta name="description" content="Heath's personal racing watchlist, upcoming entries, recent form and notes.">
 <title>Heath's Picks</title>
 <style>
-:root{--bg:#f3f5f0;--paper:#fff;--ink:#192c26;--muted:#65746b;--line:#dce3da;--green:#245d49;--deep:#142c26;--mint:#d4f0d4;--gold:#ffd68d;--light:#e8f0e8;--red:#942d35;--shadow:0 7px 26px #21382b0a;--radius:18px}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;color:var(--ink);background:var(--bg);line-height:1.48}button,input,select,textarea{font:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:wait;opacity:.58}a{color:var(--green);text-decoration:none;font-weight:700}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #77b75f;outline-offset:2px}button{border:0}.wrap{max-width:1060px;margin:auto;padding:0 24px}header{background:var(--deep);color:white;padding:20px 0 0}.headrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:20px}.brand{display:flex;gap:12px;align-items:center;min-width:0}.brandmark{width:46px;height:46px;display:grid;place-items:center;background:var(--gold);border-radius:12px;color:var(--deep);font-family:Georgia,serif;font-weight:900;font-size:31px;box-shadow:inset 0 0 0 1px #ffffff50}.brand h1{font-family:Georgia,"Times New Roman",serif;margin:0;font-size:30px;font-weight:700;letter-spacing:-1px;line-height:1.05}.brand p{color:#c2d8c9;font-size:14px;margin:4px 0 0}.datehead{font-size:14px;text-align:right;color:#c2d8c9;white-space:nowrap}.datehead b{display:block;color:white;font-size:16px}.tabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}.tabs button{border:0;background:transparent;white-space:nowrap;color:#c2d8c9;padding:13px 17px 15px;font-weight:700;border-radius:10px 10px 0 0;border-bottom:3px solid transparent}.tabs button[aria-selected=true]{color:white;background:#ffffff0e;border-bottom-color:var(--gold)}.tab-count{font-weight:600;background:#ffffff16;padding:1px 7px;margin-left:4px;border-radius:10px;font-size:13px}.hero{margin:26px 0 22px;padding:27px 28px;background:linear-gradient(115deg,#245d49,#163b30 78%);border-radius:var(--radius);color:white;display:flex;justify-content:space-between;gap:24px;align-items:center;box-shadow:var(--shadow)}.hero h2{font-family:Georgia,serif;font-size:31px;line-height:1.15;margin:0 0 8px;font-weight:500;letter-spacing:-.4px}.hero p{margin:0;color:#d4e9da;font-size:15px;max-width:600px}.hero .btn{flex:none;color:var(--deep);background:var(--gold);min-height:48px}.mini-status{font-size:13px;margin:10px 0 0;color:#d4e9da}.mini-status span{color:white;font-weight:700}.summarygrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 26px}.stat{background:var(--paper);color:var(--ink);padding:17px 18px 14px;border-radius:14px;border:1px solid var(--line);text-align:left;display:flex;flex-direction:column;gap:5px;box-shadow:var(--shadow);min-height:106px}.stat:hover{border-color:#8caf91}.stat .statlabel{color:var(--muted);font-size:14px;font-weight:650}.stat strong{font-size:30px;line-height:1.1;letter-spacing:-.7px;font-feature-settings:"tnum"}.stat small{font-size:13px;color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:25px 0 13px}.section-head h2{font-size:23px;margin:0;font-weight:800;letter-spacing:-.5px}.section-head p{color:var(--muted);font-size:14px;margin:3px 0 0}.searcharea{padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:24px}.searcharea label{font-weight:750;display:block;margin-bottom:7px}.searchrow{display:flex;gap:9px}.searchrow input{flex:1;min-width:0;padding:13px 14px;border:1px solid #b8c7ba;border-radius:11px;background:#fbfcfb;color:var(--ink);font-size:17px}.searchrow input::placeholder{color:#7a867c}.btn{padding:11px 16px;border-radius:10px;background:var(--green);color:#fff;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:750;white-space:nowrap}.btn:hover{filter:brightness(1.05)}.btn.secondary{background:#f5f7f3;border:1px solid var(--line);color:var(--green)}.btn.ghost{background:transparent;color:var(--green);border:1px solid #b8c7ba}.btn.danger{background:#fff1f1;color:var(--red);border:1px solid #f0cccc}.btn.small{padding:7px 11px;min-height:37px;font-size:14px}.inline-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.example{margin-top:12px;color:var(--muted);font-size:14px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.example button{padding:6px 10px;background:var(--light);border:1px solid #d7e4d8;color:var(--green);font-size:14px;border-radius:20px;font-weight:650}.notice{margin-top:12px;padding:11px 13px;background:#edf5eb;border:1px solid #d6e8d3;border-radius:10px;color:var(--green);font-size:14px}.notice.error{background:#fff5f0;color:#8b3426;border-color:#f1d0c7}.notice.warning{background:#fff7e7;color:#725317;border-color:#ecd8ad}.results{margin-top:15px;max-height:420px;overflow:auto}.result{padding:13px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line)}.result h3{font-size:17px;margin:0}.result p{font-size:14px;color:var(--muted);margin:2px 0 0}.result-meta{overflow-wrap:anywhere}.cardgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);box-shadow:var(--shadow);padding:19px;min-width:0}.horse-head{display:flex;gap:12px;align-items:center}.initials{background:var(--light);color:var(--green);width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-weight:850;font-size:17px;flex:none;letter-spacing:-.25px}.horse-head h3,.race-head h3{font-size:20px;line-height:1.25;margin:0;letter-spacing:-.3px;overflow-wrap:anywhere}.horse-head p{margin:3px 0 0;color:var(--muted);font-size:14px}.horse-info{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0 15px}.field dt,.gridfield dt{color:var(--muted);font-size:14px;font-weight:650;margin:0 0 2px}.field dd,.gridfield dd{margin:0;font-weight:700;overflow-wrap:anywhere}.formline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding:13px 0 0;margin-top:6px}.formline b{font-size:14px}.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{display:inline-grid;place-items:center;min-width:30px;height:31px;padding:0 5px;border-radius:7px;background:#eef0ed;color:#57675b;font-weight:800;font-size:14px}.chip.win{background:#dfefdf;color:#1c6c3e}.chip.place{background:#fff0d0;color:#76531a}.chip.dnf{background:#f8e6e3;color:#922e2d}.nextline{background:#f1f6ee;display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:10px;margin-top:14px;font-size:14px}.nextline .dot{width:9px;height:9px;background:#619754;border-radius:50%;flex:none}.nextline .dot.none{background:#a6b5a7}.cardfooter{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:15px;flex-wrap:wrap}.cardfooter small{color:var(--muted);font-size:13px}.empty{border:1px dashed #bdcabb;background:#f9fbf8;border-radius:var(--radius);text-align:center;padding:38px 21px;color:var(--muted)}.empty .empty-icon{background:var(--light);color:var(--green);border-radius:50%;width:54px;height:54px;display:grid;place-items:center;margin:0 auto 13px;font-size:26px;font-weight:800}.empty h3{color:var(--ink);font-size:20px;margin:0 0 7px}.empty p{max-width:480px;margin:0 auto 15px}.filters{display:flex;gap:8px;align-items:center}.filters select{border:1px solid #c5d0c5;background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 32px 10px 12px;min-height:44px;max-width:250px;font-weight:650}.dategroup{display:flex;gap:10px;align-items:center;margin:23px 0 10px;font-weight:800;font-size:16px}.dategroup:after{content:"";flex:1;border-top:1px solid var(--line)}.race-card{margin-bottom:12px}.race-head{display:flex;align-items:flex-start;gap:14px}.race-time{background:var(--deep);color:#fff;border-radius:11px;min-width:82px;text-align:center;padding:12px 9px;flex:none}.race-time b{display:block;font-size:22px;letter-spacing:-.5px}.race-time small{color:#c7e1d0;font-size:13px}.pill{padding:4px 9px;font-size:13px;color:var(--green);background:#e7f1e4;border-radius:100px;font-weight:750;white-space:nowrap}.pill.amber{background:#fff0d1;color:#795411}.pill.red{background:#fae4e1;color:#8b3426}.race-head p{margin:4px 0;color:var(--muted);font-size:15px}.race-title{margin-top:4px;font-size:17px;font-weight:650}.gridfields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 15px;margin:15px 0}.gridfield{background:#f6f8f5;border-radius:10px;padding:10px 11px;min-width:0}.insight{padding:13px 14px;margin:13px 0;background:#ecf3e9;border-left:3px solid #79a470;border-radius:8px;font-size:15px}.insight b{display:block;margin:0 0 4px}.insight p{margin:0;color:#354e3c}details{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}summary{font-weight:750;color:var(--green);cursor:pointer}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;margin-top:10px}th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line)}th{font-weight:750;color:var(--muted);background:#f5f7f3}td:first-child,th:first-child{padding-left:7px}.finish{font-weight:800;color:var(--green)}.runs-card{margin-bottom:14px}.history-row{display:grid;grid-template-columns:minmax(100px,1fr) 60px minmax(160px,2fr) minmax(120px,1.4fr);gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.history-row:last-child{border-bottom:none}.history-row b{display:block;font-size:15px}.history-row small{display:block;color:var(--muted);font-size:13px}.finishbox{background:#f1f4ef;border-radius:9px;text-align:center;padding:6px 3px;font-size:17px;font-weight:800}.finishbox.win{background:#e0efdf;color:#176743}.finishbox.place{background:#fff1d6;color:#775421}.finishbox.dnf{background:#fae7e4;color:#963c30}.note-list{display:grid;gap:11px;margin-top:15px}.note-card{background:var(--paper);border:1px solid var(--line);padding:16px;border-radius:14px;box-shadow:var(--shadow)}.note-card .note-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}.note-card .note-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.note-card time{color:var(--muted);font-size:14px}.note-form{display:grid;gap:10px}.note-form label{font-weight:700}.note-form select,.note-form textarea{width:100%;border:1px solid #b7c8b8;border-radius:10px;background:#fbfcfb;padding:11px;color:var(--ink)}.note-form textarea{min-height:110px;resize:vertical}.note-form .inline-actions{justify-content:end}.dialog{border:0;border-radius:19px;background:var(--paper);color:var(--ink);padding:0;width:min(760px,calc(100% - 24px));max-height:90vh;box-shadow:0 24px 100px #142c2660;overflow:auto}.dialog::backdrop{background:#142c26a0;backdrop-filter:blur(3px)}.dialog-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f3f7f1;border-bottom:1px solid var(--line);padding:16px 18px}.dialog-head h2{margin:0;font-size:21px}.dialog-body{padding:19px}.dialog .section-head{margin:22px 0 10px}.close{background:#e1eae0;color:var(--green);border:0;font-size:25px;border-radius:10px;width:40px;height:40px;line-height:1}.muted{color:var(--muted)}.live{font-size:14px;color:var(--muted);margin-top:10px}.loader{display:inline-block;width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-right:7px}@keyframes spin{to{transform:rotate(360deg)}}.footer{border-top:1px solid var(--line);margin:32px 0 0;padding:20px 0 32px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;flex-wrap:wrap}.footer .inline-actions button{border:0;background:transparent;color:var(--green);font-weight:700;padding:5px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;background:var(--deep);color:white;padding:12px 20px;box-shadow:0 4px 20px #0004;border-radius:12px;font-weight:650;max-width:calc(100% - 30px);text-align:center}.toast[hidden],[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-@media(max-width:720px){.wrap{padding:0 14px}.headrow{padding-bottom:16px}.brand h1{font-size:27px}.brand p{font-size:13px}.datehead{font-size:12px}.datehead b{font-size:14px}.tabs{gap:1px}.tabs button{padding:12px 11px 13px;font-size:14px}.tab-count{display:none}.hero{padding:22px 17px;margin:18px 0 14px;gap:12px}.hero h2{font-size:25px}.hero .btn{white-space:normal;min-width:90px;padding:9px;font-size:14px}.hero p{font-size:14px}.summarygrid{gap:7px;margin-bottom:23px}.stat{min-height:91px;padding:12px 9px;gap:4px}.stat strong{font-size:25px}.stat .statlabel{font-size:13px}.stat small{display:none}.cardgrid{grid-template-columns:1fr}.section-head h2{font-size:21px}.searcharea{padding:15px}.gridfields{grid-template-columns:repeat(2,minmax(0,1fr))}.race-time{min-width:72px;padding:10px 7px}.race-time b{font-size:20px}.race-head{gap:10px}.history-row{grid-template-columns:minmax(90px,1fr) 50px minmax(110px,1.8fr);gap:8px}.history-row>div:last-child{grid-column:3;font-size:13px;margin-top:-7px}.filters select{max-width:155px;font-size:14px}.section-head{align-items:center}.searchrow .btn{padding:11px 13px}.dialog-body{padding:14px}}@media(max-width:400px){.datehead{display:none}.hero{flex-direction:column;align-items:flex-start}.hero .btn{min-height:40px}.summarygrid{grid-template-columns:1fr 1fr}.stat{min-height:75px}.tabs button{font-size:13px;padding-inline:10px}.searchrow input{font-size:16px}.searcharea .btn{font-size:14px}.race-head h3{font-size:18px}.history-row{grid-template-columns:85px 48px 1fr}.card{padding:15px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important}}
-
-/* Shared navigation and controls */
-header{padding:16px 0 0}.headrow{padding-bottom:14px}.brand h1{font-size:28px}.brandmark{width:42px;height:42px;font-size:28px}.datehead b{font-size:14px;font-weight:650}.tabs{gap:4px}.tabs button{padding:12px 15px 13px}.statusbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;margin:0 0 4px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted);min-height:60px}.statusbar .btn{flex:none;min-height:40px}.section-head.first-section{margin-top:20px}.section-head h2{font-size:24px}.searcharea{margin-bottom:16px;padding:17px}.results{max-height:none;overflow:visible}.result{padding:13px 0;align-items:flex-start}.result-meta{min-width:0;flex:1}.result-meta h3{margin-bottom:5px}.search-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin:10px 0 0}.search-facts div{min-width:0}.search-facts dt{font-size:13px;color:var(--muted);font-weight:650}.search-facts dd{font-size:15px;margin:1px 0;overflow-wrap:anywhere;font-weight:700}.result .btn{min-width:104px;min-height:43px}.btn.added{background:#e4efe1;color:#215d43;border:1px solid #94b597}.btn.added:hover{background:#ffe7e4;border-color:#d8a6a2;color:var(--red)}.search-more{display:flex;justify-content:center;padding-top:10px;border-top:1px solid var(--line)}.empty{padding:25px 16px}.empty .empty-icon{display:none}.empty h3{font-size:18px}.cardfooter a{font-size:14px}.notes-add-hint{padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:15px;color:var(--muted)}
-/* Only the dialog body scrolls. The close control always stays inside the viewport. */
-.dialog{position:fixed;inset:12px 0 auto;margin:0 auto;width:min(760px,calc(100% - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:hidden}
-.dialog[open]{display:flex;flex-direction:column}.dialog-head{position:relative;top:auto;flex:none;z-index:1;padding:14px 16px}.dialog-head h2{min-width:0;overflow-wrap:anywhere}.dialog-head .close{flex:0 0 44px;height:44px}.dialog-body{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:18px}body:has(.dialog[open]){overflow:hidden}
-/* Daily racing uses the same cards, fields and controls as the watchlist. */
-.today-filters{flex-wrap:wrap;justify-content:flex-end}.today-filters select{max-width:185px}.meeting-card{margin-bottom:14px;padding:0;overflow:hidden}.meeting-head{background:#edf3ed;padding:16px 19px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.meeting-head h3{margin:0;font-size:21px;letter-spacing:-.3px}.meeting-head p{margin:4px 0 0;font-size:14px;color:var(--muted)}.meeting-count{white-space:nowrap;font-weight:750;font-size:14px;background:white;border:1px solid var(--line);padding:5px 10px;border-radius:20px}.meeting-races{padding:0 18px}.today-race{padding:15px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:76px minmax(0,1fr) 105px;gap:12px;align-items:start}.today-race:last-child{border-bottom:0}.today-race .race-time{min-width:0;padding:9px 7px}.today-race .race-time b{font-size:20px}.today-race h4{font-size:16px;line-height:1.3;margin:0 0 6px;overflow-wrap:anywhere}.race-meta{font-size:14px;color:var(--muted);display:flex;gap:6px 13px;flex-wrap:wrap}.race-meta strong{color:var(--ink)}.today-race-action{display:grid;justify-items:end;gap:7px}.today-race-action .btn{min-height:40px}.today-race-action .pill{font-size:12px}.today-race .pill.tracked{background:#dceedd;color:#215d43}.today-race.marked{background:#f5faf3}.race-runner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;border-top:1px solid var(--line);padding:12px 0;align-items:center}.race-runner h4{margin:0;font-size:16px}.race-runner p{margin:3px 0;font-size:14px;color:var(--muted)}.race-runner .btn{min-width:96px}
-@media(max-width:720px){.headrow{padding-bottom:11px}.brand h1{font-size:25px}.brandmark{width:38px;height:38px;font-size:25px}.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;overflow:visible}.tabs button{white-space:normal;text-align:center;padding:11px 3px 12px;line-height:1.2;font-size:14px;min-height:47px}.statusbar{font-size:13px;padding:8px 0;min-height:52px}.statusbar .btn{font-size:14px;min-height:38px}.section-head h2{font-size:21px}.section-head.first-section{margin-top:15px}.section-head{align-items:center}.searcharea{padding:14px}.search-facts{grid-template-columns:1fr;gap:4px}.result .btn{min-width:90px;padding:8px 9px}.today-filters select{max-width:142px;font-size:14px}.meeting-head{padding:13px 14px}.meeting-head h3{font-size:19px}.meeting-races{padding:0 12px}.today-race{grid-template-columns:65px minmax(0,1fr);gap:8px 10px;padding:13px 0}.today-race .race-time b{font-size:18px}.today-race-action{grid-column:2;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}.today-race h4{font-size:16px}.race-meta{font-size:13px;gap:5px 9px}.today-race-action .btn{min-height:36px}.dialog{inset:max(8px,env(safe-area-inset-top)) 0 auto;width:calc(100% - 16px);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px - env(safe-area-inset-top));}.dialog-body{padding:13px}.dialog-head{padding:11px 13px}.dialog-head h2{font-size:20px}}
-@media(max-width:400px){.brand h1{font-size:24px}.tabs button{font-size:13px;min-height:44px}.section-head:has(.today-filters){align-items:flex-start;flex-direction:column}.today-filters{justify-content:flex-start;width:100%}.today-filters select{flex:1;max-width:unset}.result .btn{min-width:83px;font-size:13px}.meeting-count{font-size:13px}.dialog-head h2{font-size:18px}}
-
+:root{
+ color-scheme:light;--bg:#f2f5f1;--paper:#fff;--ink:#1d3028;--muted:#596a60;--line:#dce4da;--green:#245d49;--deep:#142c26;--gold:#ffd68d;--light:#e9f1e8;--pale:#f7f9f6;--red:#942d35;--radius:10px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.38 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.6}
+a{color:var(--green);text-decoration:none;font-weight:650}
+a:hover{text-decoration:underline}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #77a867;outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 14px}
+header{background:var(--deep);color:white;padding:12px 0 9px;position:relative}
+.headrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brandmark{width:30px;height:30px;flex:0 0 30px;border-radius:7px;background:var(--gold);color:var(--deep);font-family:Georgia,serif;font-size:23px;line-height:1;display:grid;place-items:center;font-weight:bold}
+.brand h1{font-size:23px;line-height:1.2;font-weight:800;letter-spacing:-.7px;margin:0}
+.datehead{font-size:13px;color:#d0e0d4;text-align:right;font-variant-numeric:tabular-nums}
+.datehead b{font-weight:550}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.tabs button{background:#233f35;border:1px solid #426255;border-radius:8px;color:#dce9df;font-size:14px;line-height:1.16;padding:8px 5px;min-height:43px;font-weight:720;display:flex;align-items:center;justify-content:center;gap:4px;text-align:center}
+.tabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.tab-count{font-size:12px;font-weight:750;border-radius:12px;padding:1px 5px;background:#ffffff12;color:inherit}
+.tabs button[aria-selected=true] .tab-count{background:#142c2613}
+main.wrap{padding-bottom:15px}
+.statusbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 5px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px;min-height:49px}
+.statusbar .btn{min-width:86px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:15px 0 9px}
+.section-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.35px;line-height:1.22}
+.section-head p{font-size:13px;color:var(--muted);margin:3px 0 0}
+.section-head.first-section{margin-top:12px}
+h3,h4{margin:0}
+.btn{background:var(--green);color:#fff;border:1px solid var(--green);border-radius:7px;font-size:14px;font-weight:750;line-height:1.15;min-height:40px;padding:9px 12px;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.btn:hover{filter:brightness(1.06)}
+.btn.secondary,.btn.ghost{background:var(--pale);border-color:#cddbd0;color:var(--green)}
+.btn.danger{background:#fff2f1;color:var(--red);border-color:#efcec9}
+.btn.added{background:#e5f0e1;border-color:#9ebc94;color:#215d43}
+.btn.added:hover{background:#ffefed;border-color:#e2b5ae;color:var(--red)}
+.btn.small{min-height:35px;padding:7px 9px;font-size:13px}
+.inline-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.searcharea,.card,.note-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:12px;min-width:0}
+.searcharea{margin:0 0 10px}
+.searcharea label,.note-form label{display:block;margin:0 0 6px;font-size:14px;font-weight:730}
+.searchrow{display:flex;gap:7px}
+.searchrow input,.note-form textarea,.filters select{border:1px solid #c3d3c6;background:#fbfcfb;border-radius:7px;padding:9px 10px;min-height:40px;width:100%;color:var(--ink)}
+.searchrow input{flex:1;min-width:0;font-size:16px}
+.searchrow .btn{min-width:82px}
+.searchrow input::placeholder,.note-form textarea::placeholder{color:#738178}
+.filters select{width:auto;max-width:200px;font-size:14px;padding:7px 9px;min-height:36px;font-weight:650}
+.filters{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.live,.notice{font-size:14px;color:var(--muted);margin-top:8px}
+.notice{background:#eaf2e8;border:1px solid #d6e4d3;border-radius:7px;padding:8px 10px;color:#2a573b}
+.notice.warning{background:#fff5e0;border-color:#ebdfbe;color:#765719}
+.notice.error{background:#fff2ee;border-color:#f0ceca;color:#8c3f31}
+.results{margin-top:8px}
+.result{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--line);align-items:flex-start}
+.result-meta{flex:1;min-width:0}
+.result h3{font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.result p{font-size:13px;color:var(--muted);margin:3px 0 0}
+.search-facts{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:7px 0 0}
+.search-facts div{min-width:0}
+.search-facts dt{font-size:13px;color:var(--muted)}
+.search-facts dd{font-size:14px;font-weight:680;margin:1px 0;overflow-wrap:anywhere}
+.result .btn{min-width:74px;min-height:36px}
+.search-more{display:flex;justify-content:center;border-top:1px solid var(--line);padding-top:8px}
+.cardgrid{display:grid;gap:8px;grid-template-columns:1fr}
+.horse-head{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.initials{display:none}
+.horse-head h3,.race-head h3{font-size:18px;font-weight:780;line-height:1.24;letter-spacing:-.25px;overflow-wrap:anywhere}
+.horse-head p,.race-head p{margin:3px 0 0;font-size:13px;color:var(--muted)}
+.horse-info,.gridfields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 12px;margin:10px 0;padding:0}
+.field,.gridfield{min-width:0;padding:0}
+.field dt,.gridfield dt{font-size:13px;color:var(--muted);font-weight:550;margin-bottom:2px}
+.field dd,.gridfield dd{font-size:14px;font-weight:700;margin:0;overflow-wrap:anywhere}
+.formline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0 0;margin-top:7px;border-top:1px solid var(--line);flex-wrap:wrap}
+.formline b{font-size:13px;font-weight:700}
+.chips{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:27px;background:#edf1eb;color:#51635a;border:1px solid #e0e7dd;border-radius:5px;padding:0 4px;font-weight:750;font-size:13px;font-variant-numeric:tabular-nums}
+.chip.win,.finishbox.win,.runner-pos.win{background:#e2f0df;color:#215d43}
+.chip.place,.finishbox.place,.runner-pos.place{background:#fff0d4;color:#795713}
+.chip.dnf,.finishbox.dnf,.runner-pos.dnf{background:#fff0ed;color:#942d35}
+.nextline{display:flex;align-items:center;gap:6px;background:#f2f7f0;border:1px solid #e2ebe0;padding:7px 8px;border-radius:6px;margin-top:8px;font-size:13px;line-height:1.25}
+.dot{width:7px;height:7px;background:#659c5c;border-radius:50%;flex:0 0 7px}.dot.none{background:#a2b1a3}
+.cardfooter{display:flex;justify-content:space-between;gap:7px;align-items:center;flex-wrap:wrap;margin-top:9px;padding-top:7px;border-top:1px solid var(--line)}
+.cardfooter small,.cardfooter a{font-size:13px}
+.muted{color:var(--muted)}
+.empty{padding:18px 12px;text-align:center;background:var(--pale);border:1px dashed #c7d4c7;border-radius:9px;color:var(--muted)}
+.empty h3{font-size:16px;color:var(--ink);font-weight:730;margin:0 0 4px}
+.empty p{margin:0 auto 8px;max-width:420px;font-size:14px}
+.dategroup{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:750;margin:15px 0 7px}
+.dategroup:after{content:"";height:1px;background:var(--line);flex:1}
+.race-card,.runs-card{margin-bottom:8px}
+.race-head{display:flex;align-items:flex-start;gap:9px}
+.race-time{display:grid;place-items:center;background:var(--light);border:1px solid #d7e4d7;color:var(--green);border-radius:6px;min-width:65px;padding:6px 7px;flex-shrink:0;text-align:center}
+.race-time b{font-size:19px;line-height:1.2;font-feature-settings:"tnum"}
+.race-time small{font-size:12px;max-width:82px;overflow-wrap:anywhere}
+.pill{display:inline-block;background:var(--light);color:var(--green);border-radius:5px;padding:3px 6px;line-height:1.2;font-size:12px;font-weight:740}
+.pill.amber{background:#fff2d8;color:#765719}.pill.red{background:#ffe6e1;color:#932d2d}
+.race-title{font-size:15px;font-weight:650;margin-top:3px}
+.insight{margin:9px 0;background:#edf4ea;border-left:2px solid #82a979;border-radius:5px;padding:9px 10px;font-size:14px;line-height:1.4}
+.insight b{display:block;font-size:14px;margin:0 0 4px}.insight p{margin:0}
+details{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+summary{cursor:pointer;color:var(--green);font-size:14px;font-weight:730}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap;margin-top:7px}
+th,td{text-align:left;padding:8px 7px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--muted);background:var(--pale)}
+.history-row{display:grid;grid-template-columns:105px 44px minmax(0,1.6fr) minmax(0,1fr);gap:7px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.history-row:last-child{border-bottom:0}.history-row b{font-size:14px;display:block;line-height:1.32;overflow-wrap:anywhere}.history-row small{display:block;color:var(--muted);font-size:13px;line-height:1.3}
+.finishbox{background:var(--light);border-radius:6px;padding:5px 3px;text-align:center;font-weight:800;font-size:16px;line-height:1.1;font-variant-numeric:tabular-nums}
+.finishbox small{font-size:12px;margin-top:3px}
+.note-list{display:grid;gap:8px;margin-top:9px}.note-form{display:grid;gap:7px}
+.note-form textarea{min-height:78px;resize:vertical}
+.note-form .inline-actions{justify-content:flex-end}
+.note-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.note-head b{font-size:15px}.note-head time{color:var(--muted);font-size:13px}.note-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0;font-size:15px;line-height:1.4}
+.notes-add-hint{padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:var(--paper);font-size:14px;color:var(--muted)}
+.footer{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:11px 0 17px;margin-top:18px;font-size:13px;color:var(--muted)}
+.footer button{background:transparent;border:0;color:var(--green);font-size:13px;font-weight:700;padding:5px}
+.dialog{position:fixed;inset:12px 0 auto;margin:0 auto;width:min(760px,calc(100% - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;background:var(--paper);color:var(--ink)}
+.dialog[open]{display:flex;flex-direction:column}.dialog::backdrop{background:#142c2690}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;background:#edf3eb;border-bottom:1px solid var(--line);flex:none}
+.dialog-head h2{font-size:19px;margin:0;overflow-wrap:anywhere;min-width:0}
+.close{flex:0 0 42px;height:42px;border-radius:7px;background:#dce9da;border:1px solid #c9d9c6;color:var(--green);font-size:25px;line-height:1}
+.dialog-body{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px;-webkit-overflow-scrolling:touch}
+body:has(.dialog[open]){overflow:hidden}
+.toast{position:fixed;z-index:100;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);background:var(--deep);color:white;padding:9px 14px;border-radius:8px;box-shadow:0 3px 14px #0002;font-size:14px;font-weight:650;text-align:center}
+.loader{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-right:4px}@keyframes spin{to{transform:rotate(360deg)}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+/* Racecards: fixed columns, compact meeting lists and inline race sheets. */
+.card.meeting-card{padding:0;margin-bottom:9px;overflow:hidden;border-color:#d5dfd3}
+.meeting-head{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 11px;background:#e7f0e5;border-bottom:1px solid #d5e1d3}
+.meeting-head h3{font-size:16px;line-height:1.25;font-weight:800;color:var(--deep)}
+.meeting-head p{margin:2px 0 0;font-size:13px;line-height:1.25;color:#52705a}
+.meeting-count{font-size:13px;color:#48674c;font-weight:730;white-space:nowrap}
+.meeting-races{padding:0}
+.race-entry{border-bottom:1px solid var(--line)}.race-entry:last-child{border-bottom:0}
+.race-toggle{border:0;border-radius:0;background:var(--paper);width:100%;padding:9px 10px;display:grid;grid-template-columns:52px minmax(0,1fr) 82px 13px;gap:8px;align-items:start;text-align:left;min-height:55px;color:var(--ink)}
+.race-toggle:hover{background:#f6f9f5}
+.race-entry.expanded .race-toggle{background:#f3f8f1}
+.race-entry.marked .race-toggle{border-left:3px solid #6b9c62;padding-left:7px}
+.race-clock{font-weight:800;font-size:16px;line-height:1.15;color:var(--green);font-variant-numeric:tabular-nums;font-feature-settings:"tnum";padding-top:1px}
+.race-toggle-main{min-width:0;display:grid;gap:4px}
+.race-toggle-name{font-weight:720;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.race-meta{display:flex;flex-wrap:wrap;gap:3px 7px;font-size:13px;color:var(--muted);line-height:1.24}
+.race-meta strong{font-weight:720;color:var(--ink)}
+.race-toggle-status{align-self:start;justify-self:end;white-space:nowrap;font-size:12px;color:var(--muted);font-weight:700;padding:2px 0}
+.race-toggle-status.result{color:var(--green);font-weight:800}.race-toggle-status.amber{color:#8a6021}.race-toggle-status.red{color:var(--red)}
+.caret{width:8px;height:8px;border-right:2px solid #6c8673;border-bottom:2px solid #6c8673;transform:rotate(45deg);margin:3px 2px 0;align-self:start}
+.race-entry.expanded .caret{transform:rotate(225deg);margin-top:7px}
+.tracked-runner-names{font-size:13px;color:var(--green);font-weight:700;margin-top:1px}
+.race-inline{background:#fbfdfa;border-top:1px solid var(--line);padding:9px 10px 10px}
+.race-inline-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 10px;margin:0 0 9px;padding:0 0 9px;border-bottom:1px solid var(--line)}
+.race-inline-summary .gridfield dt{font-size:12px}
+.race-inline-summary .gridfield dd{font-size:13px}
+.runner-heading{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:0 0 6px}
+.runner-heading h4{font-size:15px;color:var(--ink)}.runner-heading span{font-size:12px;font-weight:650;color:var(--muted);text-align:right}
+.runner-cols,.runner-row{display:grid;grid-template-columns:62px minmax(0,1fr) 124px;gap:8px;align-items:start}
+.runner-cols{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 0;background:#eaf1e8;color:#52645a;font-size:12px;font-weight:750;align-items:center}
+.runner-cols>span:first-child{padding-left:4px}.runner-cols>span:last-child{text-align:right;padding-right:5px}
+.runner-row{padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
+.runner-row:last-child{border-bottom:0}
+.runner-row.in-list{background:#f0f7ee}
+.runner-pos{font-size:14px;line-height:1.15;font-weight:800;background:#edf2eb;border:1px solid #e0e7de;border-radius:5px;text-align:center;padding:6px 3px;justify-self:start;min-width:44px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.runner-name{font-size:15px;font-weight:780;line-height:1.23;margin:0 0 3px;overflow-wrap:anywhere}
+.runner-meta{font-size:13px;color:var(--muted);line-height:1.3;overflow-wrap:anywhere}
+.runner-meta .no{color:var(--green);font-weight:750}
+.runner-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0;justify-self:end;width:100%}
+.runner-actions .btn{white-space:normal;min-width:0;min-height:35px;padding:6px 5px;justify-self:stretch;font-size:13px}
+.runner-actions .note-button.has-notes{background:#eaf1e8;color:var(--green);border-color:#bbcebb}
+.inline-note{grid-column:1/-1;background:#f0f6ee;border:1px solid #d1e0cd;border-radius:7px;padding:8px;margin:0 0 2px;display:grid;gap:6px}
+.inline-note label{font-size:14px;font-weight:730}.inline-note textarea{width:100%;min-height:65px;resize:vertical;padding:8px;border-radius:6px;border:1px solid #b8ceba;background:white}
+.inline-note .inline-actions{justify-content:flex-end}
+.inline-note p{font-size:13px;color:var(--muted);margin:0}
+.inline-note-history{border-top:1px solid #d7e4d3;padding-top:6px}
+.inline-note-history time{font-size:12px;color:var(--muted)}.inline-note-history div{font-size:14px;margin-top:2px;white-space:pre-wrap;overflow-wrap:anywhere}
+.race-inline-footer{display:flex;justify-content:flex-end;gap:8px;align-items:center;margin:8px 0 0;font-size:13px}
+.international-stack{padding:0;margin:13px 0 0;border-top:0}
+.international-stack>summary{padding:10px 11px;border:1px solid #ceddcd;border-radius:8px;background:var(--paper);margin:0 0 8px;font-size:14px;font-weight:750}
+@media(max-width:620px){
+ .wrap{padding:0 10px}
+ header{padding:10px 0 7px}
+ .headrow{margin-bottom:8px}
+ .brand h1{font-size:21px}
+ .brandmark{width:28px;height:28px;flex-basis:28px;font-size:21px}
+ .datehead{font-size:12px}
+ .tabs{gap:4px}
+ .tabs button{font-size:13px;min-height:44px;padding:6px 2px;line-height:1.15;flex-wrap:wrap;gap:0}
+ .tab-count{display:none}
+ .statusbar{min-height:45px;font-size:12px;padding:6px 0}
+ .statusbar .btn{min-height:35px}
+ .section-head h2{font-size:18px}
+ .section-head p{font-size:13px}
+ .card,.searcharea,.note-card{padding:10px}
+ .horse-info,.gridfields{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px}
+ .field dd,.gridfield dd{font-size:14px}
+ .horse-head h3,.race-head h3{font-size:17px}
+ .filters select{max-width:145px;font-size:13px}
+ .history-row{grid-template-columns:78px 42px minmax(0,1fr);gap:6px;align-items:start}
+ .history-row>div:last-child{grid-column:3;margin-top:-4px}
+ .history-row b{font-size:13px}.history-row small{font-size:12px}
+ .race-time{min-width:59px;padding:5px}.race-time b{font-size:17px}
+ .race-toggle{grid-template-columns:45px minmax(0,1fr) 52px 8px;gap:6px;padding:9px 8px}
+ .race-toggle-name{font-size:14px}.race-clock{font-size:15px}
+ .race-toggle-status{font-size:12px;white-space:normal;text-align:right}
+ .race-meta{font-size:12px;gap:3px 6px}
+ .race-entry.marked .race-toggle{padding-left:5px}
+ .meeting-head{padding:8px 10px}.meeting-head h3{font-size:16px}
+ .meeting-head p,.meeting-count{font-size:12px}
+ .race-inline{padding:8px 8px 9px}
+ .race-inline-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+ .runner-cols,.runner-row{grid-template-columns:48px minmax(0,1fr) 108px;gap:6px}
+ .runner-row{padding:8px 0}
+ .runner-pos{font-size:13px;min-width:39px;padding:6px 2px}
+ .runner-name{font-size:14px}
+ .runner-meta{font-size:12px}
+ .runner-actions{gap:4px}
+ .runner-actions .btn{font-size:12px;min-height:38px;padding:5px 3px}
+ .dialog{inset:max(8px,env(safe-area-inset-top)) 0 auto;width:calc(100% - 16px);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px - env(safe-area-inset-top))}
+ .dialog-head h2{font-size:18px}
+}
+@media(max-width:365px){
+ .datehead{max-width:96px;line-height:1.15}
+ .tabs button{font-size:12px;gap:0}
+ .search-facts{grid-template-columns:1fr}
+ .runner-cols,.runner-row{grid-template-columns:42px minmax(0,1fr) 67px;gap:5px}
+ .runner-actions{grid-template-columns:1fr;gap:3px}
+ .runner-actions .btn{min-height:34px}
+ .race-toggle{grid-template-columns:42px minmax(0,1fr) 45px 8px}
+ .race-toggle-status{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -28,7 +247,7 @@ header{padding:16px 0 0}.headrow{padding-bottom:14px}.brand h1{font-size:28px}.b
 <div class="headrow"><div class="brand"><div class="brandmark" aria-hidden="true">H</div><div><h1>Heath's Picks</h1></div></div><div class="datehead"><b id="today"></b></div></div>
 <nav class="tabs" role="tablist" aria-label="Watchlist navigation">
 <button role="tab" aria-selected="true" data-tab="horses">My horses <span class="tab-count" id="tabHorses">0</span></button>
-<button role="tab" aria-selected="false" data-tab="today" id="todayTab">Today</button>
+<button role="tab" aria-selected="false" data-tab="today" id="todayTab">Today’s Racecards</button>
 <button role="tab" aria-selected="false" data-tab="upcoming">Upcoming <span class="tab-count" id="tabUpcoming">0</span></button>
 <button role="tab" aria-selected="false" data-tab="past">Past form</button>
 <button role="tab" aria-selected="false" data-tab="notes">My notes <span class="tab-count" id="tabNotes">0</span></button>
@@ -45,7 +264,7 @@ header{padding:16px 0 0}.headrow{padding-bottom:14px}.brand h1{font-size:28px}.b
  <div id="horseList" class="cardgrid"></div>
 </div>
 <div id="todayPanel" role="tabpanel" aria-labelledby="todayTab" hidden>
- <div class="section-head first-section"><div><h2>Today's racing</h2><p id="todaySubtitle">Racecards for today</p></div><div class="filters today-filters"><label class="sr-only" for="todayRegion">Region</label><select id="todayRegion"><option value="local">UK &amp; Ireland</option><option value="all">All regions</option></select><label class="sr-only" for="todayVenue">Venue</label><select id="todayVenue"><option value="">All venues</option></select></div></div>
+ <div class="section-head first-section"><div><h2>Today's Racecards</h2><p id="todaySubtitle">Racecards for today</p></div></div>
  <div id="todayStatus" class="live" role="status" hidden></div>
  <div id="todayList"></div>
 </div>
@@ -89,8 +308,9 @@ function validHorse(h){return h&&typeof h.id==='string'&&typeof h.name==='string
 let saved;
 try{saved=JSON.parse(localStorage.getItem(STORAGE)||'null')}catch{}
 let state={horses:Array.isArray(saved?.horses)?saved.horses.filter(validHorse):[],notes:Array.isArray(saved?.notes)?saved.notes.filter(n=>n&&typeof n.text==='string'&&typeof n.horseId==='string'):[],lastSync:saved?.lastSync||null};
-let sortAlpha=false,activeTab='horses',isRefreshing=false,openHorse=null,openRace=null,searchItems=[],searchToken=0,searchBusy=false,searchError='',searchVisible=8,searchTotal=0,notesEdit=null;
-const noteDrafts=new Map(),profileCache=new Map(),trackTokens=new Map(),raceDialogHorses=new Map();
+let sortAlpha=false,activeTab='horses',isRefreshing=false,openHorse=null,searchItems=[],searchToken=0,searchBusy=false,searchError='',searchVisible=8,searchTotal=0,notesEdit=null;
+const noteDrafts=new Map(),profileCache=new Map(),trackTokens=new Map(),raceHorseRecords=new Map(),todayExpanded=new Set(),todayRaceDetails=new Map();
+let inlineNote=null,internationalOpen=false;
 let todayData=null,todayLoading=false,todayError='';
 const TODAY_STORAGE='heaths-picks-today-v1',TODAY_TTL=5*60*1000;
 try{const c=JSON.parse(localStorage.getItem(TODAY_STORAGE)||'null');if(c?.date===todayKey()&&Array.isArray(c.meetings))todayData=c}catch{}
@@ -133,7 +353,6 @@ function render(){
  for(const id of ['upcomingFilter','pastFilter','notesFilter']){const el=$(id),v=el.value;el.innerHTML=opt;el.value=hs.some(h=>h.id===v)?v:''}
  renderHorses();renderToday();renderUpcoming();renderPast();renderNotes();
  if(openHorse&&$('detailDialog').open)renderDetail(openHorse);
- if(openRace&&$('detailDialog').open)paintRaceDialog();
  if(searchItems.length&&!searchBusy)searchRender();
 }
 function empty(icon,title,message,button=''){return '<div class="empty" style="grid-column:1/-1"><h3>'+esc(title)+'</h3>'+(message?'<p>'+esc(message)+'</p>':'')+button+'</div>'}
@@ -164,40 +383,70 @@ function normaliseToday(raw,date){
  }).sort((a,b)=>a.local===b.local?a.course.localeCompare(b.course):a.local?-1:1);
 }
 function getTodayRace(id){return todayData?.meetings?.flatMap(m=>m.races).find(r=>r.raceId===String(id))}
+function isNonRunner(x){return /non.?runner|withdrawn/i.test(x.ride_status||'')||x.casualty?.reason==='NonRunner'}
+function oddsValue(x){const s=clean(x.betting?.current_odds).toLowerCase();if(/^(evs|evens|even money)$/.test(s))return 1;const m=s.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)(?:f|jf|cf)?$/);if(m&&Number(m[2])>0)return Number(m[1])/Number(m[2]);if(/^\d+(?:\.\d+)?$/.test(s)&&Number(s)>1)return Number(s)-1;return Infinity}
+function clothNumber(x){return Number(x.cloth_number)>0?Number(x.cloth_number):Infinity}
+function finishNumber(x){return Number(x.finish_position)>0?Number(x.finish_position):Infinity}
+function orderedRides(rides,result){const mode=result?'finish':rides.some(x=>!isNonRunner(x)&&Number.isFinite(oddsValue(x)))?'odds':'number',numberSort=(a,b)=>clothNumber(a)-clothNumber(b)||clean(a.horse?.name).localeCompare(clean(b.horse?.name));return {mode,rides:rides.slice().sort((a,b)=>Number(isNonRunner(a))-Number(isNonRunner(b))||(mode==='finish'?finishNumber(a)-finishNumber(b):mode==='odds'?oddsValue(a)-oddsValue(b):0)||numberSort(a,b))}}
+function raceDetailData(summary,race){const r={...summary},s=race?.race_summary||{};r.raceName=s.name||r.raceName;r.time=s.time||r.time;r.offTime=s.off_time||r.offTime;r.winningTime=s.winning_time||r.winningTime;r.going=s.going||r.going;r.raceClass=s.race_class||r.raceClass;r.distance=s.distance||r.distance;r.surface=tidySurface(s.course_surface?.surface)||r.surface;r.runnerCount=s.ride_count??r.runnerCount;r.stage=s.race_stage||r.stage;r.ageRestriction=s.age||r.ageRestriction;r.handicap=s.has_handicap??r.handicap;r.firstPrize=race?.prizes?.prize?.find(p=>p.position===1)?.prize||'';return r}
+function inlineNoteForm(raceId,id,name){const latest=state.notes.filter(n=>n.horseId===id).sort((a,b)=>b.createdAt.localeCompare(a.createdAt))[0];const textareaId='raceNote-'+raceId+'-'+id;return '<form class="inline-note" data-race-note-form data-horse-id="'+attr(id)+'" data-race-id="'+attr(raceId)+'"><label for="'+attr(textareaId)+'">Note for '+esc(name)+'</label>'+(!findHorse(id)?'<p>Saving a note also adds this horse to My horses.</p>':'<p>Optional · add an observation to keep with this horse.</p>')+'<textarea name="note" id="'+attr(textareaId)+'" placeholder="Add an observation…" maxlength="10000" required>'+esc(noteDrafts.get(id)||'')+'</textarea><div class="inline-actions"><button type="button" class="btn secondary small" data-cancel-race-note>Cancel</button><button type="submit" class="btn small">Save note</button></div>'+(latest?'<div class="inline-note-history"><time datetime="'+attr(latest.createdAt)+'">Latest note · '+esc(stampText(latest.createdAt))+'</time><div>'+esc(latest.text)+'</div></div>':'')+'</form>'}
+function renderRaceInline(r,record){
+ const result=raceStageInfo(r.stage).label==='Result',field=record?.data?.rides||[],ordered=orderedRides(field,result);
+ const cells=[['Going',r.going],['Surface',r.surface],['Age',r.ageRestriction],['First prize',prizeText(r.firstPrize)],['Off time',r.offTime?timeText(r.offTime):''],['Winning time',r.winningTime]].filter(([k,v])=>v);
+ const runnerHTML=ordered.rides.map(x=>{
+ const h=x.horse||{},id=idOf(h),name=h.name||'Horse not listed',trainer=x.trainer?.name||'',owner=typeof x.owner==='string'?x.owner:x.owner?.name||'',jockey=x.jockey?.name||'',nr=isNonRunner(x),saved=findHorse(id),count=state.notes.filter(n=>n.horseId===id).length;
+ if(id)raceHorseRecords.set(id,{...normaliseSummary(h),trainer,owner});
+ const quote=clean(x.betting?.current_odds),n=Number(x.cloth_number)>0?String(x.cloth_number):'–',finish=Number(x.finish_position)>0?ordinal(Number(x.finish_position)):outcome({reason:x.casualty?.reason});
+ const pos=nr?'NR':ordered.mode==='finish'?finish:ordered.mode==='odds'?(Number.isFinite(oddsValue(x))?quote:'–'):n;
+ const meta=[ordered.mode!=='number'&&n!=='–'?'No. '+n:'',trainer?'T: '+trainer:'',jockey?'J: '+jockey:'',result&&quote?'Odds '+quote:'',x.handicap&&x.handicap!=='0-0'?'Wt '+x.handicap:'',x.official_rating!=null?'OR '+x.official_rating:''].filter(Boolean);
+ const btns=id?'<div class="runner-actions"><button type="button" class="btn small '+(saved?'added':'')+'" data-race-track="'+attr(id)+'" data-race-id="'+attr(r.raceId)+'" aria-pressed="'+Boolean(saved)+'" aria-label="'+attr((saved?'Remove ':'Add ')+name+(saved?' from':' to')+' My horses')+'" title="'+(saved?'Click to remove':'Add to My horses')+'">'+(saved?'✓ Added':'+ Add')+'</button><button type="button" class="btn secondary small note-button'+(count?' has-notes':'')+'" data-race-note="'+attr(id)+'" data-race-id="'+attr(r.raceId)+'" aria-label="'+attr('Notes for '+name+(count?', '+count+' saved':''))+'">Note'+(count?' '+count:'')+'</button></div>':'<div></div>';
+ return '<div class="runner-row'+(saved?' in-list':'')+'" data-runner-id="'+attr(id)+'"><div class="runner-pos '+(result&&!nr?outcomeClass({position:Number(x.finish_position),reason:x.casualty?.reason}):'')+'" title="'+attr(nr?'Non-runner':result?(x.casualty?.reason?titleCase(x.casualty.reason.replace(/([a-z])([A-Z])/g,'$1 $2')):finish==='–'?'Finishing position not listed':finish):ordered.mode==='odds'?'Quoted odds':'Horse number')+'">'+esc(pos)+'</div><div><div class="runner-name">'+esc(name)+'</div><div class="runner-meta">'+esc(meta.join(' · '))+'</div></div>'+btns+(inlineNote?.raceId===r.raceId&&inlineNote.horseId===id?inlineNoteForm(r.raceId,id,name):'')+'</div>'
+ }).join('');
+ const warning=record?.error?'<div class="notice warning">Race details could not be refreshed. <button type="button" class="btn secondary small" data-race-retry="'+attr(r.raceId)+'">Retry</button></div>':'';
+ return '<div class="race-inline" id="race-'+attr(r.raceId)+'">'+(cells.length?'<dl class="race-inline-summary">'+cells.map(([k,v])=>gridField(k,v)).join('')+'</dl>':'')+warning+(record?.loading&&!field.length?'<p class="live"><span class="loader"></span>Loading runners…</p>':field.length?'<div class="runner-heading"><h4>'+(result?'Race result':'Runners')+'</h4><span>'+(result?'First to last':ordered.mode==='odds'?'Shortest odds first':'Horse number order')+'</span></div><div class="runner-cols"><span>'+(result?'Finish':ordered.mode==='odds'?'Odds':'No.')+'</span><span>Horse · trainer · jockey</span><span>My list</span></div>'+runnerHTML+(!result&&ordered.mode==='odds'&&field.some(x=>!isNonRunner(x)&&!Number.isFinite(oddsValue(x)))?'<p class="muted" style="font-size:12px;margin:5px 0">Runners without quoted odds follow the priced runners.</p>':''):record?.error?'':'<p class="muted">Runners not yet listed.</p>')+'<div class="race-inline-footer"><a href="'+attr(raceLink(r,result))+'" target="_blank" rel="noopener">Sporting Life '+(result?'result':'racecard')+'</a></div></div>'
+}
 function renderToday(){
- const box=$('todayList'),status=$('todayStatus'),sub=$('todaySubtitle'),venue=$('todayVenue'),region=$('todayRegion');if(!box||!status||!sub||!venue||!region)return;
- if(todayData&&todayData.date!==todayKey())todayData=null;const meetings=(todayData?.meetings||[]).filter(m=>region.value==='all'||m.local);
- const selected=venue.value;venue.innerHTML='<option value="">All venues</option>'+meetings.map(m=>'<option value="'+attr(m.id)+'">'+esc(m.course+(region.value==='all'?' · '+m.country:''))+'</option>').join('');venue.value=meetings.some(m=>m.id===selected)?selected:'';
- const shown=meetings.filter(m=>!venue.value||m.id===venue.value),count=shown.reduce((a,m)=>a+m.races.length,0);
- sub.textContent=dateText(todayKey())+(todayData?' · '+shown.length+' venue'+(shown.length===1?'':'s')+' · '+count+' race'+(count===1?'':'s'):'');
+ const box=$('todayList'),status=$('todayStatus'),sub=$('todaySubtitle');if(!box||!status||!sub)return;
+ if(todayData&&todayData.date!==todayKey()){todayData=null;todayExpanded.clear();todayRaceDetails.clear();inlineNote=null}
+ const previous=$('internationalMeetings');if(previous&&typeof previous.open==='boolean')internationalOpen=previous.open;
+ const focused=document.activeElement,focusId=focused?.id?.startsWith('raceNote-')?focused.id:null,start=focused?.selectionStart,end=focused?.selectionEnd;
+ const meetings=(todayData?.meetings||[]),local=meetings.filter(m=>m.local),international=meetings.filter(m=>!m.local),total=meetings.reduce((n,m)=>n+m.races.length,0);
+ sub.textContent=dateText(todayKey())+(todayData?' · '+meetings.length+' venues · '+total+' races':'');
  status.hidden=!todayLoading&&!todayError;status.className=todayError?'notice warning':'live';status.innerHTML=todayLoading?'<span class="loader"></span>Loading racecards…':todayError?esc(todayError):'';
  if(!todayData){box.innerHTML=todayLoading?'':todayError?empty('','Racecards unavailable','Use Refresh to try again.','<button class="btn secondary" data-refresh-today>Refresh</button>'):'';return}
- if(!shown.length){box.innerHTML=empty('','No meetings listed','No racecards for the selected region or venue.');return}
- box.innerHTML=shown.map(m=>'<article class="card meeting-card"><div class="meeting-head"><div><h3>'+esc(m.course)+'</h3><p>'+esc([m.country,m.surface,m.going,m.weather].filter(Boolean).join(' · ')||'Meeting details pending')+'</p></div><span class="meeting-count">'+m.races.length+' race'+(m.races.length===1?'':'s')+'</span></div><div class="meeting-races">'+(m.races.length?m.races.map(r=>{const st=raceStageInfo(r.stage),tracked=state.horses.filter(h=>entries(h).some(e=>e.raceId===r.raceId));return '<div class="today-race'+(tracked.length?' marked':'')+'"><div class="race-time"><b>'+esc(timeText(r.time))+'</b></div><div><h4>'+esc(r.raceName)+'</h4><div class="race-meta"><strong>'+esc(r.type+(r.handicap?' · Handicap':''))+'</strong><span>'+readable(r.distance,'Distance TBC')+'</span><span>'+readable(r.going,'Going TBC')+'</span><span>'+esc(r.raceClass?'Class '+r.raceClass:'Class TBC')+'</span><strong>'+esc(r.runnerCount!=null?r.runnerCount+' runner'+(r.runnerCount===1?'':'s'):'Runners TBC')+'</strong></div>'+(tracked.length?'<div style="margin-top:7px"><span class="pill tracked">'+esc(tracked.map(h=>h.name).join(', '))+'</span></div>':'')+'</div><div class="today-race-action"><span class="pill '+st.color+'">'+esc(st.label)+'</span><button class="btn secondary small" data-today-race="'+attr(r.raceId)+'">Race details</button></div></div>'}).join(''):'<p class="muted">No races listed for this meeting.</p>')+'</div></article>').join('');
+ if(!meetings.length){box.innerHTML=empty('','No meetings listed','No racecards are currently available for today.');return}
+ const meetingHTML=m=>'<article class="card meeting-card"><div class="meeting-head"><div><h3>'+esc(m.course)+'</h3><p>'+esc([!m.local?m.country:'',m.surface,m.going].filter(Boolean).join(' · '))+'</p></div><span class="meeting-count">'+m.races.length+' race'+(m.races.length===1?'':'s')+'</span></div><div class="meeting-races">'+(m.races.length?m.races.map(summary=>{
+ const id=summary.raceId,record=todayRaceDetails.get(id),r=raceDetailData(summary,record?.data),st=raceStageInfo(r.stage),expanded=todayExpanded.has(id),fieldIds=new Set((record?.data?.rides||[]).map(x=>idOf(x.horse))),tracked=state.horses.filter(h=>fieldIds.has(h.id)||entries(h).some(e=>e.raceId===id));
+ const facts=[r.type&&r.type!=='Not listed'?r.type:'',r.handicap?'Handicap':'',r.distance,r.raceClass?'Cl '+r.raceClass:'',r.runnerCount!=null?r.runnerCount+' runner'+(r.runnerCount===1?'':'s'):'Runners TBC'].filter(Boolean);
+ return '<div class="race-entry'+(tracked.length?' marked':'')+(expanded?' expanded':'')+'"><button type="button" class="race-toggle" data-today-race="'+attr(id)+'" aria-expanded="'+expanded+'" aria-controls="race-'+attr(id)+'"><span class="race-clock">'+esc(timeText(r.time))+'</span><span class="race-toggle-main"><span class="race-toggle-name">'+esc(r.raceName)+'</span><span class="race-meta">'+facts.map((f,i)=>i===facts.length-1?'<strong>'+esc(f)+'</strong>':'<span>'+esc(f)+'</span>').join('')+'</span>'+(tracked.length?'<span class="tracked-runner-names">'+esc(tracked.map(h=>h.name).join(', '))+'</span>':'')+'</span><span class="race-toggle-status '+(st.label==='Result'?'result':st.color)+'">'+esc(st.label)+'</span><span aria-hidden="true" class="caret"></span></button>'+(expanded?renderRaceInline(r,record):'')+'</div>'
+ }).join(''):'<p class="muted">No races listed for this meeting.</p>')+'</div></article>';
+ box.innerHTML=local.length?local.map(meetingHTML).join('')+(international.length?'<details class="international-stack" id="internationalMeetings"'+(internationalOpen?' open':'')+'><summary>International meetings ('+international.length+')</summary>'+international.map(meetingHTML).join('')+'</details>':''):international.map(meetingHTML).join('');
+ if(focusId){const input=$(focusId);if(input){input.focus?.({preventScroll:true});if(start!=null&&end!=null)input.setSelectionRange?.(start,end)}}
+}
+async function fetchTodayRace(id,force=false){
+ if(!getTodayRace(id))return;const old=todayRaceDetails.get(id);
+ if(old?.loading)return;
+ if(!force&&old?.data&&Date.now()-old.at<TODAY_TTL){renderToday();return}
+ cachedRaces.delete(id);const record={data:old?.data||null,loading:true,error:false,at:old?.at||0};todayRaceDetails.set(id,record);renderToday();
+ const data=await raceData(id);if(todayRaceDetails.get(id)!==record)return;
+ record.loading=false;record.error=!data;if(data){record.data=data;record.at=Date.now()}renderToday();
 }
 async function loadToday(force=false){
  const date=todayKey();if(todayLoading)return;if(!force&&todayData?.date===date&&Date.now()-Date.parse(todayData.fetchedAt)<TODAY_TTL){renderToday();return}
  todayLoading=true;todayError='';renderToday();
  try{const raw=await getJSON('/racing/racecards/'+encodeURIComponent(date));const meetings=normaliseToday(raw,date);todayData={date,meetings,fetchedAt:new Date().toISOString()};try{localStorage.setItem(TODAY_STORAGE,JSON.stringify(todayData))}catch{}}
  catch{todayError=todayData?.date===date?'Racecards could not be refreshed · saved racecards shown.':'Racecards unavailable. Check connection and refresh.'}
- finally{todayLoading=false;renderToday();if(activeTab==='today'){const el=$('syncStatus');el.textContent=todayError?todayError:todayData?'Racecards updated '+stampText(todayData.fetchedAt):'Sporting Life · Racing data'}}
-}
-function raceDetailData(summary,race){const r={...summary},s=race?.race_summary||{};r.raceName=s.name||r.raceName;r.time=s.time||r.time;r.offTime=s.off_time||r.offTime;r.winningTime=s.winning_time||r.winningTime;r.going=s.going||r.going;r.raceClass=s.race_class||r.raceClass;r.surface=tidySurface(s.course_surface?.surface)||r.surface;r.runnerCount=s.ride_count??r.runnerCount;r.stage=s.race_stage||r.stage;r.ageRestriction=s.age||r.ageRestriction;r.handicap=s.has_handicap??r.handicap;r.firstPrize=race?.prizes?.prize?.find(p=>p.position===1)?.prize||'';return r}
-function paintRaceDialog(){
- if(!openRace)return;const {id,summary,data,loading,error}=openRace;if(!summary)return;const r=raceDetailData(summary,data),st=raceStageInfo(r.stage),body=$('dialogBody'),scroll=body.scrollTop||0;
- $('dialogTitle').textContent=r.course+' · '+timeText(r.time);
- const field=(data?.rides||[]).slice().sort((a,b)=>{const p=a.finish_position||999,q=b.finish_position||999;return st.label==='Result'?(p-q):(a.cloth_number||999)-(b.cloth_number||999)});
- raceDialogHorses.clear();
- const runnerHTML=field.map(x=>{const h=x.horse||{},id=idOf(h),name=h.name||'Horse not listed',j=x.jockey?.name||'Not declared',trainer=x.trainer?.name||'',owner=typeof x.owner==='string'?x.owner:x.owner?.name||'',nr=/non.?runner|withdrawn/i.test(x.ride_status||'');if(id)raceDialogHorses.set(id,{...normaliseSummary(h),trainer,owner});
- let result=nr?'Non-runner':x.finish_position?'Finished '+ordinal(x.finish_position):x.casualty?.reason?outcome({reason:x.casualty.reason}):'';
- return '<div class="race-runner"><div><h4>'+esc([x.cloth_number?'#'+x.cloth_number:'',name].filter(Boolean).join(' · '))+'</h4><p>Jockey: '+esc(j)+' · Trainer: '+readable(trainer)+'</p>'+(owner?'<p>Owner: '+esc(owner)+'</p>':'')+'<p>'+esc([x.handicap?'Weight '+x.handicap:'',x.official_rating!=null?'OR '+x.official_rating:'',x.draw_number?'Draw '+x.draw_number:'',result].filter(Boolean).join(' · '))+'</p></div>'+(id?trackButton(id):'')+'</div>'}).join('');
- body.innerHTML='<div class="race-head"><div class="race-time"><b>'+esc(timeText(r.time))+'</b><small>'+esc(r.course)+'</small></div><div style="flex:1;min-width:0"><span class="pill '+st.color+'">'+st.label+'</span><h3 style="margin-top:6px">'+esc(r.raceName)+'</h3><p>'+esc(dateText(r.date))+'</p></div></div><dl class="gridfields">'+[['Race type',r.type],['Distance',r.distance],['Going',r.going],['Class',r.raceClass],['Runners',r.runnerCount],['Surface',r.surface],['Age restriction',r.ageRestriction],['Handicap',r.handicap==null?'Not listed':r.handicap?'Yes':'No'],['First prize',prizeText(r.firstPrize)],...(r.offTime?[['Off time',r.offTime]]:[]),...(r.winningTime?[['Winning time',r.winningTime]]:[])].map(([k,v])=>gridField(k,v)).join('')+'</dl><div class="section-head"><h2>'+ (st.label==='Result'?'Race result':'Race field')+'</h2></div>'+(loading?'<p class="live"><span class="loader"></span>Loading runners…</p>':error?'<div class="notice warning">Full race details unavailable. Check the source racecard.</div>':runnerHTML||'<p class="muted">Runners not yet listed.</p>')+'<div class="cardfooter"><a href="'+attr(raceLink(r,false))+'" target="_blank" rel="noopener">Sporting Life racecard</a></div>';
- body.scrollTop=scroll;
+ finally{todayLoading=false;renderToday();if(activeTab==='today')$('syncStatus').textContent=todayError?todayError:todayData?'Racecards updated '+stampText(todayData.fetchedAt):'Sporting Life · Racing data'}
+ await Promise.all([...todayExpanded].map(id=>fetchTodayRace(id,true)));
 }
 async function openRaceDetail(id){
- const summary=getTodayRace(id);if(!summary)return;openHorse=null;raceDialogHorses.clear();const record={id,summary,data:null,loading:true,error:false};openRace=record;$('dialogBody').innerHTML='';paintRaceDialog();if(!$('detailDialog').open)$('detailDialog').showModal();$('dialogBody').scrollTop=0;$('closeDialog').focus();
- const data=await raceData(id);if(openRace===record){record.data=data;record.loading=false;record.error=!data;paintRaceDialog()}
+ if(!getTodayRace(id))return;
+ if(todayExpanded.has(id)){todayExpanded.delete(id);if(inlineNote?.raceId===id)inlineNote=null;renderToday();return}
+ todayExpanded.add(id);renderToday();await fetchTodayRace(id);
 }
+function openInlineNote(raceId,id){if(!raceHorseRecords.has(id))return;inlineNote={raceId,horseId:id};renderToday();$('raceNote-'+raceId+'-'+id)?.focus()}
+function toggleRaceHorse(raceId,id){if(findHorse(id)){if(inlineNote?.horseId===id)inlineNote=null;removeHorse(id);return}const base=raceHorseRecords.get(id);if(!base)return;inlineNote={raceId,horseId:id};addHorse(id,null,base);$('raceNote-'+raceId+'-'+id)?.focus()}
+function saveInlineRaceNote(form){const id=form.dataset.horseId,raceId=form.dataset.raceId,text=clean(form.querySelector('textarea').value),base=raceHorseRecords.get(id);if(!text||(!findHorse(id)&&!base))return;if(!findHorse(id))addHorse(id,null,base);state.notes.push({id:crypto.randomUUID?.()||String(Date.now())+Math.random(),horseId:id,horseName:horseName(id),text,createdAt:new Date().toISOString(),raceId});noteDrafts.delete(id);inlineNote=null;save();render();toast('Note saved')}
 
 function renderUpcoming(){let selected=$('upcomingFilter').value;let items=allEntries().filter(r=>!selected||r.horseId===selected);let oldDate='';$('upcomingList').innerHTML=items.length?items.map(r=>{let group=r.date!==oldDate?'<div class="dategroup">'+esc(dateText(r.date))+'</div>':'';oldDate=r.date;return group+raceCard(r,findHorse(r.horseId))}).join(''):empty('◷',state.horses.length?'No upcoming entries found':'Add a horse to get started',state.horses.length?'No future entries are listed for the selected horses. Refresh to check for new declarations.':'Add horses to see their future race entries.','<button class="btn secondary" data-tab="horses">My horses</button>')}
 function historyRow(r,h){return '<div class="history-row"><div><b>'+esc(dateText(r.date).replace(/^[A-Za-z]+,? /,''))+'</b><small>'+esc(r.course||'Unknown course')+'</small></div><div class="finishbox '+outcomeClass(r)+'">'+esc(outcome(r))+(r.runnerCount&&r.position?'<small>of '+esc(r.runnerCount)+'</small>':'')+'</div><div><b>'+esc(r.raceName||r.type||'Race')+'</b><small>'+esc([r.distance,r.going,r.raceClass?'Cl '+r.raceClass:''].filter(Boolean).join(' · ')||'Race details not listed')+'</small></div><div><b>'+esc(r.jockey||'Jockey not listed')+'</b><small>'+esc([r.weight?'Wt '+r.weight:'',r.rating!=null?'OR '+r.rating:''].filter(Boolean).join(' · '))+'</small></div></div>'}
@@ -242,7 +491,7 @@ async function searchHorse(query){const q=clean(query),token=++searchToken;searc
 }
 function removeHorse(id){const h=findHorse(id);if(!h)return;trackTokens.delete(id);state.horses=state.horses.filter(x=>x.id!==id);if(openHorse===id)closeDetail();save();render();toast(h.name+' removed · notes kept')}
 async function addHorse(id,button,baseOverride){const current=findHorse(id);if(current){removeHorse(id);return}
- const base=baseOverride||searchItems.find(h=>h.id===id)||raceDialogHorses.get(id);if(!base)return;
+ const base=baseOverride||searchItems.find(h=>h.id===id)||raceHorseRecords.get(id);if(!base)return;
  const token=Symbol(id);trackTokens.set(id,token);
  const added={...base,runs:[],entries:[],error:'Loading horse data…',addedAt:new Date().toISOString()};state.horses.unshift(added);save();render();toast(base.name+' added');
  try{const h=await loadHorse(id,base,true);const index=state.horses.findIndex(x=>x.id===id);if(index>=0&&trackTokens.get(id)===token){state.horses[index]={...h,addedAt:added.addedAt};state.lastSync=new Date().toISOString();save()}}catch{const h=findHorse(id);if(h&&trackTokens.get(id)===token){h.error='Profile unavailable. Refresh to try again.';save()}}finally{if(trackTokens.get(id)===token)trackTokens.delete(id);render()}
@@ -250,8 +499,8 @@ async function addHorse(id,button,baseOverride){const current=findHorse(id);if(c
 async function refreshOne(h){if(trackTokens.has(h.id))return;try{let d=await loadHorse(h.id,h);const i=state.horses.findIndex(x=>x.id===h.id&&x.addedAt===h.addedAt);if(i>=0)state.horses[i]={...d,addedAt:h.addedAt}}catch{const current=findHorse(h.id);if(current&&current.addedAt===h.addedAt)current.error='Refresh failed. Keeping the last saved data.'}}
 async function refreshAll(auto=false){if(isRefreshing)return;isRefreshing=true;cachedRaces.clear();profileCache.clear();render();const todayJob=(!auto||activeTab==='today')?loadToday(true):Promise.resolve();const list=state.horses.slice();for(let i=0;i<list.length;i+=2){await Promise.all(list.slice(i,i+2).map(refreshOne));save();render()}await todayJob;if(list.length)state.lastSync=new Date().toISOString();isRefreshing=false;save();render();if(!auto)toast(state.horses.some(h=>h.error&&!h.error.startsWith('Loading'))||todayError?'Refresh complete · some data unavailable':'Racing data refreshed')}
 async function refreshHorse(id,button){const h=findHorse(id);if(!h||trackTokens.has(id))return;button.disabled=true;button.textContent='Refreshing…';cachedRaces.clear();profileCache.delete(id);await refreshOne(h);save();render();toast(findHorse(id)?.error||'Horse data refreshed')}
-function openDetail(id){if(!findHorse(id))return;openRace=null;openHorse=id;$('dialogBody').innerHTML='';renderDetail(id);if(!$('detailDialog').open)$('detailDialog').showModal();$('dialogBody').scrollTop=0;$('closeDialog').focus()}
-function closeDetail(){openHorse=null;openRace=null;raceDialogHorses.clear();if($('detailDialog').open)$('detailDialog').close();$('dialogBody').innerHTML=''}
+function openDetail(id){if(!findHorse(id))return;openHorse=id;$('dialogBody').innerHTML='';renderDetail(id);if(!$('detailDialog').open)$('detailDialog').showModal();$('dialogBody').scrollTop=0;$('closeDialog').focus()}
+function closeDetail(){openHorse=null;if($('detailDialog').open)$('detailDialog').close();$('dialogBody').innerHTML=''}
 function goNote(id){if($('detailDialog').open)closeDetail();notesEdit=null;setTab('notes');$('notesFilter').value=id;renderNotes();$('noteText')?.focus();$('notesPanel').scrollIntoView({behavior:'smooth',block:'start'})}
 function saveNote(form){const id=form.dataset.horseId,text=clean(form.querySelector('textarea').value);if(!text||!findHorse(id))return;let existing=form.dataset.edit?state.notes.find(n=>n.id===form.dataset.edit):null;if(existing){existing.text=text;existing.horseId=id;existing.horseName=horseName(id);existing.editedAt=new Date().toISOString()}else state.notes.push({id:crypto.randomUUID?.()||String(Date.now())+Math.random(),horseId:id,horseName:horseName(id),text,createdAt:new Date().toISOString()});if(existing)noteDrafts.delete('edit:'+existing.id);noteDrafts.delete(id);notesEdit=null;form.querySelector('textarea').value='';save();render();toast(existing?'Note updated':'Note saved')}
 function exportBackup(){const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),horses:state.horses,notes:state.notes,lastSync:state.lastSync},null,2)],{type:'application/json'});const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download='heaths-picks-backup-'+todayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Backup downloaded')}
@@ -263,6 +512,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.track)addHorse(b.dataset.track,b);
  if(b.hasAttribute('data-more-search')){searchVisible+=8;loadVisibleSearchDetails()}
  if(b.dataset.todayRace)openRaceDetail(b.dataset.todayRace);
+ if(b.dataset.raceTrack)toggleRaceHorse(b.dataset.raceId,b.dataset.raceTrack);
+ if(b.dataset.raceNote)openInlineNote(b.dataset.raceId,b.dataset.raceNote);
+ if(b.dataset.raceRetry)fetchTodayRace(b.dataset.raceRetry,true);
+ if(b.hasAttribute('data-cancel-race-note')){inlineNote=null;renderToday()}
  if(b.hasAttribute('data-refresh-today'))loadToday(true);
  if(b.dataset.detail)openDetail(b.dataset.detail);
  if(b.dataset.addNote)goNote(b.dataset.addNote);
@@ -274,10 +527,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 
 });
 $('searchForm').addEventListener('submit',e=>{e.preventDefault();searchHorse($('searchInput').value)});
-document.addEventListener('submit',e=>{if(e.target.matches('[data-note-form]')){e.preventDefault();saveNote(e.target)}});
-document.addEventListener('input',e=>{if(e.target.matches('textarea[name=note]')){const f=e.target.closest('[data-note-form]');if(f)noteDrafts.set(f.dataset.edit?'edit:'+f.dataset.edit:f.dataset.horseId,e.target.value)}});
-$('upcomingFilter').addEventListener('change',renderUpcoming);$('pastFilter').addEventListener('change',renderPast);$('notesFilter').addEventListener('change',()=>{notesEdit=null;renderNotes()});$('todayRegion').addEventListener('change',()=>{$('todayVenue').value='';renderToday()});$('todayVenue').addEventListener('change',renderToday);
-$('sortHorses').addEventListener('click',()=>{sortAlpha=!sortAlpha;renderHorses()});$('refreshBtn').addEventListener('click',()=>refreshAll());$('closeDialog').addEventListener('click',closeDetail);$('detailDialog').addEventListener('close',()=>{openHorse=null;openRace=null;raceDialogHorses.clear();$('dialogBody').innerHTML=''});$('detailDialog').addEventListener('click',e=>{if(e.target===$('detailDialog'))closeDetail()});
+document.addEventListener('submit',e=>{if(e.target.matches('[data-race-note-form]')){e.preventDefault();saveInlineRaceNote(e.target)}else if(e.target.matches('[data-note-form]')){e.preventDefault();saveNote(e.target)}});
+document.addEventListener('input',e=>{if(e.target.matches('textarea[name=note]')){const f=e.target.closest('[data-note-form],[data-race-note-form]');if(f)noteDrafts.set(f.dataset.edit?'edit:'+f.dataset.edit:f.dataset.horseId,e.target.value)}});
+$('upcomingFilter').addEventListener('change',renderUpcoming);$('pastFilter').addEventListener('change',renderPast);$('notesFilter').addEventListener('change',()=>{notesEdit=null;renderNotes()});
+$('sortHorses').addEventListener('click',()=>{sortAlpha=!sortAlpha;renderHorses()});$('refreshBtn').addEventListener('click',()=>refreshAll());$('closeDialog').addEventListener('click',closeDetail);$('detailDialog').addEventListener('close',()=>{openHorse=null;$('dialogBody').innerHTML=''});$('detailDialog').addEventListener('click',e=>{if(e.target===$('detailDialog'))closeDetail()});
 $('backupBtn').addEventListener('click',exportBackup);$('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',()=>{if($('importFile').files[0])importBackup($('importFile').files[0])});
 $('today').textContent=countryDate.format(new Date());render();
 if(state.horses.some(h=>!h.updatedAt||Date.now()-Date.parse(h.updatedAt)>refreshTTL))refreshAll(true);
