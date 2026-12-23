@@ -1053,6 +1053,16 @@ header .tabs button[aria-selected=true]{background:#f6d38b;color:#17362b;border-
 .all-runners-hidden{padding:12px 0}
 @media(max-width:720px){.runner-actions:has(.hide-runner-button){grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:350px){.runner-actions:has(.hide-runner-button){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Compact explicit note editor, separate from scrolling racecard */
+.note-dialog{width:min(450px,calc(100% - 24px));inset:max(12px,env(safe-area-inset-top)) 0 auto;max-height:calc(100dvh - 24px);border-radius:9px}
+.note-dialog .dialog-head{background:#263f34;padding:10px 13px}
+.note-dialog .dialog-head h2{font-size:17px}
+.note-dialog .dialog-body{background:#fff;padding:13px}
+.popup-note-form{gap:8px}
+.popup-note-form textarea{font-size:16px;min-height:90px;resize:vertical}
+.popup-note-actions{display:flex;gap:8px;justify-content:flex-end;position:sticky;bottom:0;background:#fff;padding:6px 0 2px}
+.popup-existing-notes{max-height:140px;overflow:auto}
+.past-source{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -1098,6 +1108,7 @@ header .tabs button[aria-selected=true]{background:#f6d38b;color:#17362b;border-
 <footer class="footer"><div>Data: <a href="https://www.sportinglife.com/racing" target="_blank" rel="noopener">Sporting Life</a> · Watchlist and notes saved on this device.</div><div class="inline-actions"><button id="backupBtn">Export backup</button><button id="importBtn">Import backup</button><input type="file" accept="application/json,.json" id="importFile" hidden></div></footer>
 </main>
 <dialog id="detailDialog" class="dialog" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle">Horse details</h2><button id="closeDialog" class="close" aria-label="Close">×</button></div><div id="dialogBody" class="dialog-body"></div></dialog>
+<dialog id="noteDialog" class="dialog note-dialog" aria-labelledby="noteDialogTitle"><div class="dialog-head"><h2 id="noteDialogTitle">Notes</h2><button id="closeNoteDialog" type="button" class="close" aria-label="Close notes">×</button></div><div id="noteDialogBody" class="dialog-body"></div></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
 <script>
 'use strict';
@@ -1168,18 +1179,38 @@ const countTop=rs=>rs.filter(r=>r.position>0&&r.position<=3).length;
 const countWin=rs=>rs.filter(r=>r.position===1).length;
 const dayDiff=(a,b)=>(Date.parse(a+'T12:00:00Z')-Date.parse(b+'T12:00:00Z'))/86400000;
 function weightLb(v){const m=clean(v).match(/^(\d+)\s*(?:[-–]|st(?:one)?s?\s*)\s*(\d+)\s*(?:lbs?)?$/i);return m&&Number(m[1])>0&&Number(m[2])<14?14*Number(m[1])+Number(m[2]):null}
+function poundsLabel(n){return n!=null&&Number.isFinite(n)&&n>0?Math.floor(n/14)+'-'+n%14:''}
+function weightNumber(v){const w=weightLb(v);if(w!=null)return w;const n=validNum(v);return n!=null&&n>=70&&n<=220?n:null}
+function claimNumber(v){const n=validNum(v);return n!=null&&n>=0&&n<=14&&Number.isInteger(n)?n:null}
+function jockeyName(r){return clean(typeof r?.jockey==='string'?r.jockey:r?.jockey?.name||r?.jockey_name)}
+function jockeyKey(r){return clean(r?.jockeyId||r?.jockey?.person_reference?.id||jockeyName(r)).toLowerCase()}
+function sourceWeights(raw,full=false){
+ const claim=claimNumber(raw.jockey_claim??raw.jockeyClaim??raw.claim??raw.jockey?.claim);
+ const explicitCarried=weightNumber(raw.actual_weight??raw.carried_weight??raw.weight_carried??raw.effective_weight??raw.carriedWeight);
+ const explicitAllocated=weightNumber(raw.allocated_weight??raw.declared_weight??raw.weight_before_claim??raw.allocatedWeight);
+ const listed=weightNumber(full?raw.handicap:raw.weight_in_stone||raw.weight),allocated=explicitAllocated??(full||raw.weight_includes_claim===false?listed:null);
+ const knownClaim=claim??(full&&jockeyName(raw)?0:null),over=validNum(raw.overweight??raw.jockey_overweight);
+ const carried=explicitCarried??(raw.weight_includes_claim===true?listed:allocated!=null&&knownClaim!=null?allocated-knownClaim+(over!=null&&over>=0&&over<=14?over:0):null);
+ return {jockeyClaim:knownClaim,allocatedWeight:allocated!=null?poundsLabel(allocated):'',carriedWeight:carried!=null?poundsLabel(carried):'',weightBasis:carried!=null?'carried':allocated!=null?'allocated':'listed',jockeyId:clean(raw.jockey?.person_reference?.id??raw.jockey_id??raw.jockeyId)};
+}
+function weightInfo(r){
+ const raw=weightNumber(r?.weight),claim=claimNumber(r?.jockeyClaim),allocated=weightNumber(r?.allocatedWeight),carried=weightNumber(r?.carriedWeight);
+ const effective=carried??(allocated!=null&&claim!=null?allocated-claim:r?.weightBasis==='carried'?raw:null);
+ return {raw,claim,allocated,effective,usable:effective??(claim>0||r?.weightBasis==='allocated'?null:raw),verified:effective!=null};
+}
+function effectiveWeight(r){return weightInfo(r).usable}
 function weightLabel(v){const n=weightLb(v);return n==null?'':Math.floor(n/14)+'-'+n%14}
 function deltaLabel(delta,unit){return delta==null?'':delta===0?' (same)':' ('+(delta>0?'+':'−')+Math.abs(delta)+' '+(unit==='pts'&&Math.abs(delta)===1?'pt':unit)+')'}
 function weightRatingLabels(weight,rating,comparison=null){
- const w=weightLabel(weight),o=ratingNum(rating);
- return [w?'Wt '+w+deltaLabel(comparison?.weightDelta,'lb'):'',o!=null?'OR '+o+deltaLabel(comparison?.markDelta,'pts'):''].filter(Boolean);
+ const w=comparison?.currentWeight||weightLabel(weight),o=ratingNum(rating);
+ return [w?'Wt '+w+deltaLabel(comparison?.weightDelta,'lb'):'',comparison?.currentClaim>0?'Claim '+comparison.currentClaim+' lb':'',o!=null?'OR '+o+deltaLabel(comparison?.markDelta,'pts'):''].filter(Boolean);
 }
 function ratingNum(v){const n=validNum(v);return n>0?n:null}
 function compareLastRace(last,entry){
- const oldWeight=weightLb(last.weight),newWeight=weightLb(entry.weight),oldOR=ratingNum(last.rating),newOR=ratingNum(entry.rating);
+ const old=weightInfo(last),now=weightInfo(entry),claimInvolved=old.claim>0||now.claim>0,meaningful=!claimInvolved||old.verified&&now.verified,oldWeight=meaningful?old.usable:null,newWeight=meaningful?now.usable:null,oldOR=ratingNum(last.rating),newOR=ratingNum(entry.rating);
  const sameRaceType=sameType(last,entry),lastClass=classLevel(last),currentClass=classLevel(entry);
  const sameClass=sameRaceType&&lastClass!=null&&currentClass!=null&&lastClass===currentClass;
- return {weightDelta:oldWeight!=null&&newWeight!=null?newWeight-oldWeight:null,lastWeight:weightLabel(last.weight),currentWeight:weightLabel(entry.weight),markDelta:sameRaceType&&oldOR!=null&&newOR!=null?newOR-oldOR:null,lastOR:oldOR,currentOR:newOR,sameRaceType,sameClassLatest:sameClass,lastClass,currentClass,upFromLast:sameRaceType&&lastClass!=null&&currentClass!=null&&currentClass<lastClass,downFromLast:sameRaceType&&lastClass!=null&&currentClass!=null&&currentClass>lastClass}
+ return {weightDelta:oldWeight!=null&&newWeight!=null?newWeight-oldWeight:null,lastWeight:poundsLabel(oldWeight)||weightLabel(last.weight),currentWeight:poundsLabel(now.usable)||weightLabel(entry.weight),lastClaim:old.claim,currentClaim:now.claim,claimInvolved,claimComparable:meaningful,lastAllocated:old.allocated,currentAllocated:now.allocated,markDelta:sameRaceType&&oldOR!=null&&newOR!=null?newOR-oldOR:null,lastOR:oldOR,currentOR:newOR,sameRaceType,sameClassLatest:sameClass,lastClass,currentClass,upFromLast:sameRaceType&&lastClass!=null&&currentClass!=null&&currentClass<lastClass,downFromLast:sameRaceType&&lastClass!=null&&currentClass!=null&&currentClass>lastClass}
 }
 
 function lengthValue(v){
@@ -1218,13 +1249,34 @@ function gapForRun(x){
  const m=validNum(x.beatenMargin);return m!=null&&m>=0?m:x.position===2&&lengthValue(x.finishDistance)>0?lengthValue(x.finishDistance):null;
 }
 function gapLimits(x){const jumps=['Chase','Hurdle','NH Flat'].includes(typeKey(x.type));return {close:jumps?5:3,far:jumps?22:12}}
+function raceWinContext(ride,field,r){
+ if(Number(ride?.finish_position)!==1||!['Hurdle','Chase'].includes(typeKey(r.type)))return null;
+ const own=clean(ride.ride_description),inherited=/\bleft (?:in (?:the )?lead|clear) (?:at (?:the )?)?(?:last|final (?:fence|hurdle))\b/i.test(own);
+ const late=/\b(?:fell|unseated (?:its |his |her )?rider|brought down) (?:when [^,;.]{1,40} )?(?:at (?:the )?)?(?:last(?! [0-9]| time)|final (?:fence|hurdle))\b/i;
+ const leader=/\b(?:led|leading|in (?:the )?lead|leader|in front)\b[^,;.]{0,45}\b(?:fell|unseated|brought down)\b|\b(?:fell|unseated|brought down)\b[^,;.]{0,45}\b(?:when|while) (?:leading|in front|in (?:the )?lead)\b/i;
+ const second=/\b(?:close second|in second|2nd|second|challenging|pressing (?:the )?leader|upsides| disputing (?:the )?lead)\b[^,;.]{0,45}\b(?:fell|unseated|brought down)\b|\b(?:fell|unseated|brought down)\b[^,;.]{0,45}\b(?:when|while) (?:in second|second|2nd|challenging|pressing|upsides)\b/i;
+ const suspects=[];
+ for(const y of field||[]){
+  if(y===ride||Number(y.finish_position)>0||!/(?:fell|unseated|broughtdown)/i.test(y.casualty?.reason||''))continue;
+  const report=clean(y.ride_description);if(!report)continue;
+  const clauses=report.split(/[,;.]/).map(clean);let kind='';
+  for(const clause of clauses){if(!late.test(clause)&&!/\b(?:fell|unseated (?:its )?rider|brought down)\b[^,;.]{0,65}\b(?:at (?:the )?last|at (?:the )?final (?:fence|hurdle))\b/i.test(clause))continue;
+   if(leader.test(clause)&&!/\b(?:headed|lost (?:the )?lead|weakened|dropped to)\b/i.test(clause))kind='leader';else if(second.test(clause)&&kind!=='leader')kind='challenger';
+  }
+  if(kind)suspects.push({kind,name:clean(y.horse?.name)||'A rival',incident:/unseated/i.test(y.casualty.reason)?'unseated its rider':/broughtdown/i.test(y.casualty.reason)?'was brought down':'fell'});
+ }
+ const rival=suspects.find(x=>x.kind==='leader')||suspects[0];
+ if(!rival&&!inherited)return null;
+ return {kind:inherited||rival?.kind==='leader'?'leader':'challenger',text:inherited?'Inherited the lead at the last'+(rival?.kind==='leader'?' when '+rival.name+' '+rival.incident:' after a late incident')+'; the winning margin needs context.':rival.kind==='leader'?rival.name+' was leading when it '+rival.incident+' at the last; the winning margin may flatter this result.':rival.name+' was in contention when it '+rival.incident+' at the last; the winning margin excludes that rival.',discount:inherited||rival?.kind==='leader'?.22:.12};
+}
+function credibleWinMargin(r){return r?.winContext?null:validNum(r?.winningMargin)}
 function closeRun(x){const g=gapForRun(x);return x.position===1||(x.position>0&&g!=null&&g<=gapLimits(x).close)}
 function distantRun(x){const g=gapForRun(x);return x.position>1&&g!=null&&g>=gapLimits(x).far}
 function runMerit(x){
  const p=validNum(x.position),n=validNum(x.runnerCount);
  if(!p||p<1)return x.reason?0.08:null;
  let merit=p===1?1:n>1?1-(p-1)/(n-1):p<=3?.62:p<=5?.40:.20;
- if(p===1){const m=validNum(x.winningMargin);if(m!=null)merit+=Math.min(m,20)*.009}
+ if(p===1){const m=credibleWinMargin(x);if(m!=null)merit+=Math.min(m,20)*.009;merit-=x.winContext?.discount||0}
  else{const m=gapForRun(x);if(m!=null){const {close,far}=gapLimits(x),gapQuality=m<=close?.9-.22*m/close:Math.max(0,.68*(far-m)/(far-close));merit=.45*merit+.55*gapQuality}}
  return Math.max(0,Math.min(1.18,merit));
 }
@@ -1328,7 +1380,7 @@ function winDescription(run,last=null){
 function defeatDescription(run){const gap=gapForRun(run),n=validNum(run.runnerCount);return gap!=null?'finished '+gapProse(gap,run.beatenApprox)+' behind the winner':n>1&&run.position===n?'finished last of '+n:'finished '+ordinal(run.position)+(n>0?' of '+n:'')}
 function weightComparisonText(meta){
  const w=meta.weightDelta,o=meta.markDelta,wt=meta.lastWeight&&meta.currentWeight?' ('+meta.lastWeight+' to '+meta.currentWeight+')':'',rt=meta.lastOR&&meta.currentOR?' ('+meta.lastOR+' to '+meta.currentOR+')':'';
- const weight=w==null?'':w===0?'the same listed weight ('+meta.currentWeight+')':Math.abs(w)+' lb '+(w>0?'more':'less')+' weight'+wt;
+ const weight=w==null?'':w===0?'the same '+(meta.claimInvolved?'effective':'listed')+' weight ('+meta.currentWeight+')':Math.abs(w)+' lb '+(w>0?'more':'less')+(meta.claimInvolved?' effective':'')+' weight'+wt;
  const mark=o==null?'':o===0?'an unchanged OR ('+meta.currentOR+')':'OR '+(o>0?'up ':'down ')+Math.abs(o)+' point'+(Math.abs(o)===1?'':'s')+rt;
  return {weight,mark};
 }
@@ -1336,7 +1388,7 @@ function latestResultText(last){
  if(last.position===1)return winDescription(last)+' last time out';
  if(last.position>1){
   const n=validNum(last.runnerCount),gap=gapForRun(last),pos=n>1&&last.position===n?'last of '+n:ordinal(last.position)+(n>0?' of '+n:'');
-  return 'finished '+pos+(gap!=null?', '+gapProse(gap,last.beatenApprox)+' behind the winner':'')+' in '+raceDescription(last)+' last time out'
+  return 'finished '+(last.position===2&&gap!=null&&gap<=2?'a close ':'')+pos+' in '+raceDescription(last)+' last time out'+(gap!=null?', '+gapProse(gap,last.beatenApprox)+' behind the winner':'')
  }
  const reason=clean(last.reason),names={PulledUp:'was pulled up',Fell:'fell',UnseatedRider:'unseated its rider',BroughtDown:'was brought down',Refused:'refused',RanOut:'ran out',Disqualified:'was disqualified'};
  return (names[reason]||'did not record a finishing position')+' in '+raceDescription(last)+' last time out'
@@ -1359,41 +1411,67 @@ function opponentField(rides,horseId,r,profiles=false){
  return {total,rated:rated.length,formed:formed.length,avgOR,highOR,form:coverage(formed.length)?avg(formed.map(x=>x.merit)):null,higherWeak,higherStrong};
 }
 function oppositionChange(now,prior,comparison){
- const diff=now?.avgOR!=null&&prior?.avgOR!=null?now.avgOR-prior.avgOR:null;
- const top=now?.highOR!=null&&prior?.highOR!=null?now.highOR-prior.highOR:null;
- const relative=diff!=null&&comparison.markDelta!=null?comparison.markDelta-diff:null;
- const form=now?.form!=null&&prior?.form!=null?now.form-prior.form:null;
+ const diff=now?.avgOR!=null&&prior?.avgOR!=null?now.avgOR-prior.avgOR:null,top=now?.highOR!=null&&prior?.highOR!=null?now.highOR-prior.highOR:null;
+ const relative=diff!=null&&comparison.markDelta!=null?comparison.markDelta-diff:null,form=now?.form!=null&&prior?.form!=null?now.form-prior.form:null;
  const material=diff!=null&&Math.abs(diff)>=4,formMaterial=form!=null&&Math.abs(form)>=.13;
  let text='',tone='context',impact=0;
  if(material){
-  const higher=diff>0;const ratings='Opponents average OR '+Math.round(now.avgOR)+' versus '+Math.round(prior.avgOR)+' in its previous comparable race';
-  if(formMaterial&&Math.sign(form)!==Math.sign(diff)){text=ratings+', but their recent form is '+(form<0?'weaker':'stronger');impact=0}
-  else if(formMaterial){text=ratings+', and their recent form is '+(form>0?'stronger':'weaker');tone=higher?'negative':'positive';impact=higher?-.065:.065}
-  else{ text=ratings+(now.higherWeak>=2?', although several higher-rated rivals have been struggling':', so the opposition is '+(higher?'higher':'lower')+' rated on paper'+(form==null?'; recent opponent form is incomplete':''));impact=higher?-.025:.025 }
- }else if(formMaterial){text='The opposition’s recent form is '+(form>0?'stronger':'weaker')+' than in its previous comparable race'+(diff!=null?', despite similar ratings':'');tone=form>0?'negative':'positive';impact=form>0?-.045:.045}
- else if(top!=null&&Math.abs(top)>=7){text='The highest-rated opponent is rated '+now.highOR+' versus '+prior.highOR+' last time; that alone does not establish a '+(top>0?'stronger':'weaker')+' field';impact=0}
- else if(now?.form!=null&&now.higherWeak>=2&&comparison.currentOR!=null&&now.avgOR!=null&&comparison.currentOR<=now.avgOR-3){text='Several of the higher-rated opponents have struggled in recent runs';tone='positive';impact=.025}
+  const higher=diff>0,ratings='average opponent OR '+Math.round(prior.avgOR)+' to '+Math.round(now.avgOR)+' ('+(diff>0?'+':'')+Math.round(diff)+' pts)';
+  if(formMaterial&&Math.sign(form)!==Math.sign(diff)){text='Faces '+(higher?'higher':'lower')+'-rated rivals ('+ratings+'), but their recent form is '+(form<0?'weaker':'stronger');impact=form<0?.015:-.015}
+  else if(formMaterial){text='Faces '+(higher?'stronger':'weaker')+' opposition ('+ratings+')';tone=higher?'negative':'positive';impact=higher?-.065:.065}
+  else {text='Faces '+(higher?'higher':'lower')+'-rated opposition ('+ratings+')'+(now.higherWeak>=2?', although several higher-rated rivals have been struggling':' on paper');impact=higher?-.025:.025}
+ }else if(formMaterial){text='Faces '+(form>0?'stronger':'weaker')+' opposition this time'+(diff!=null?' despite similar average ratings':' on recent form');tone=form>0?'negative':'positive';impact=form>0?-.045:.045}
+ else if(top!=null&&Math.abs(top)>=7){text='Highest-rated rival: OR '+prior.highOR+' to '+now.highOR+' ('+(top>0?'+':'')+top+' pts)';}
+ else if(now?.form!=null&&now.higherWeak>=2&&comparison.currentOR!=null&&now.avgOR!=null&&comparison.currentOR<=now.avgOR-3){text='Several higher-rated rivals have been struggling';tone='positive';impact=.025}
  if(relative!=null&&Math.abs(relative)>=5&&formMaterial&&Math.sign(relative)===-Math.sign(form))impact+=Math.sign(relative)*.015;
  return {diff,top,relative,form,now,prior,text,tone,impact,stronger:formMaterial&&form>0&&(diff==null||diff>=-3),weaker:formMaterial&&form<0&&(diff==null||diff<=3)};
+}
+function claimHistory(all,entry,historical=false){
+ if(!entry)return null;
+ const ref=all.filter(r=>sameType(r,entry)&&classLevel(r)!=null&&classLevel(entry)!=null&&Math.abs(classLevel(r)-classLevel(entry))<=1&&nearTrip(r,entry,440));
+ const wt=weightInfo(entry),known=(historical?[entry,...ref]:ref).filter(r=>weightInfo(r).verified&&weightInfo(r).claim!=null),win=known.find(r=>r.position===1&&weightInfo(r).claim>0&&!r.winContext);
+ if(!win||!wt.verified||wt.claim==null)return null;
+ const anchor=weightInfo(win),later=known.filter(r=>orderRuns(r,win)<0&&classLevel(r)===classLevel(win)),poor=later.filter(r=>poorRun(r)&&weightInfo(r).claim<anchor.claim&&weightInfo(r).effective>=anchor.effective+4);
+ if(poor.length<2||later.some(r=>closeRun(r)&&weightInfo(r).claim<anchor.claim&&weightInfo(r).effective>=anchor.effective+4))return null;
+ const relief=wt.effective<=anchor.effective+3;
+ return {relief,anchor:poundsLabel(anchor.effective),impact:0,text:'Won carrying '+poundsLabel(anchor.effective)+' with a '+anchor.claim+' lb claim; has struggled since with less allowance and more weight'+(historical?'':relief?'. Returns to a similar effective weight today':'. Still carries more today')};
+}
+function jockeyComparison(all,entry,sample=null){
+ if(!entry||!jockeyName(entry))return null;
+ const key=jockeyKey(entry),comparable=all.filter(r=>sameType(r,entry)&&jockeyName(r)&&classLevel(r)!=null&&classLevel(entry)!=null&&Math.abs(classLevel(r)-classLevel(entry))<=1&&nearTrip(r,entry,440));
+ const groups=new Map();for(const r of comparable){const k=jockeyKey(r);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)}
+ const same=groups.get(key)||[],other=[...groups].filter(([k])=>k!==key).sort((a,b)=>b[1].length-a[1].length)[0]?.[1]||[];
+ // Only a horse-specific, comparable record, not a general judgement of jockey ability.
+ if(other.length>=2&&sample){
+  const a=sample.get(key),b=sample.get(jockeyKey(other[0]));
+  if(a?.starts>=5&&b?.starts>=5&&Math.abs(a.merit/a.starts-b.merit/b.starts)>=.20){
+   const stronger=a.merit/a.starts>b.merit/b.starts;
+   return {impact:stronger?.025:-.025,text:jockeyName(entry)+' has '+(stronger?'stronger':'weaker')+' recent results than '+jockeyName(other[0])+' in the checked comparable races'+(!stronger&&weightInfo(entry).claim>0?'; the claim reduces the weight':'')};
+  }
+ }
+ if(same.length<2||other.length<2){if(other.length>=3&&weightInfo(entry).claim>0&&key!==jockeyKey(other[0]))return {impact:0,text:'Ridden by '+jockeyName(entry)+' rather than regular rider '+jockeyName(other[0])+'; not enough comparable runs to judge the change'};return null;}
+ const a=weightedMerit(same.slice(0,6)),b=weightedMerit(other.slice(0,6));if(a==null||b==null||Math.abs(a-b)<.22)return null;
+ return {impact:0,text:'This horse has run '+(a>b?'better':'less well')+' with '+jockeyName(entry)+' than with '+jockeyName(other[0])+' in comparable races'+(a<b&&weightInfo(entry).claim>0?'; the current claim reduces the weight':'')};
 }
 function handicapTrend(recent,entry){
  if(!entry||entry.handicap!==true)return null;
  const rs=recent.filter(x=>sameType(x,entry)&&x.handicap!==false&&classLevel(x)!=null&&classLevel(entry)!=null&&Math.abs(classLevel(x)-classLevel(entry))<=1),last=rs[0];if(!last||rs.length<3)return null;
- const latest=recent[0],mark=ratingNum(entry.rating),wt=weightLb(entry.weight);
+ const claims=[entry,...rs].some(x=>weightInfo(x).claim>0),burden=x=>claims&&!weightInfo(x).verified?null:effectiveWeight(x);
+ const latest=recent[0],mark=ratingNum(entry.rating),wt=burden(entry);
  // A ceiling needs repeated identifiable poor runs after a known stronger performance at an easier mark/weight.
  for(let i=3;i<rs.length;i++){
-  const anchor=rs[i],aOR=ratingNum(anchor.rating),aWt=weightLb(anchor.weight);if(!closeRun(anchor))continue;
+  const anchor=rs[i],aOR=ratingNum(anchor.rating),aWt=burden(anchor);if(!closeRun(anchor))continue;
   const failed=rs.slice(0,i),same=failed.every(x=>classLevel(x)===classLevel(anchor));if(!same||!failed.every(poorRun))continue;
-  const highOR=aOR!=null&&failed.every(x=>ratingNum(x.rating)!=null&&ratingNum(x.rating)>=aOR+4),highWt=aWt!=null&&failed.every(x=>weightLb(x.weight)!=null&&weightLb(x.weight)>=aWt+5);
+  const highOR=aOR!=null&&failed.every(x=>ratingNum(x.rating)!=null&&ratingNum(x.rating)>=aOR+4),highWt=aWt!=null&&failed.every(x=>burden(x)!=null&&burden(x)>=aWt+5);
   if(!highOR&&!highWt)continue;
-  const sustained=highOR&&mark!=null&&mark>=aOR+4||highWt&&wt!=null&&wt>=aWt+5,relief=classLevel(entry)>classLevel(anchor)||wt!=null&&weightLb(last.weight)!=null&&wt<=weightLb(last.weight)-5||mark!=null&&ratingNum(last.rating)!=null&&mark<=ratingNum(last.rating)-4;
-  const reason=highOR?'its OR rose from '+aOR+' to '+ratingNum(last.rating):'it began carrying more weight than its earlier '+weightLabel(anchor.weight)+' run';
+  const sustained=highOR&&mark!=null&&mark>=aOR+4||highWt&&wt!=null&&wt>=aWt+5,relief=classLevel(entry)>classLevel(anchor)||wt!=null&&burden(last)!=null&&wt<=burden(last)-5||mark!=null&&ratingNum(last.rating)!=null&&mark<=ratingNum(last.rating)-4;
+  const reason=highOR?'its OR rose from '+aOR+' to '+ratingNum(last.rating):'it began carrying more weight than its earlier '+poundsLabel(aWt)+' run';
   return {kind:'ceiling',relief:!!relief,sustained:!!sustained,impact:sustained&&!relief?-.15:-.045,text:'Has repeatedly failed to challenge since '+reason+' at a similar level. '+(relief?'The reduction in handicap burden may help':'Its current handicap may be testing the limits of its ability')};
  }
- const sample=rs.slice(0,3),competitive=sample.filter(closeRun),lastOR=ratingNum(last.rating),lastWt=weightLb(last.weight);
- if(latest===last&&last.position===1&&competitive.length>=2&&validNum(last.winningMargin)>=5&&mark!=null&&lastOR!=null&&mark-lastOR<=5&&mark-lastOR>=-5){
+ const sample=rs.slice(0,3),competitive=sample.filter(closeRun),lastOR=ratingNum(last.rating),lastWt=burden(last);
+ if(latest===last&&last.position===1&&competitive.length>=2&&credibleWinMargin(last)>=5&&mark!=null&&lastOR!=null&&mark-lastOR<=5&&mark-lastOR>=-5){
   const pastWin=sample.slice(1).find(x=>x.position===1&&ratingNum(x.rating)!=null&&ratingNum(x.rating)<=lastOR),pastClose=sample.slice(1).find(closeRun);
-  const progressed=pastWin&&lastOR>ratingNum(pastWin.rating)||pastClose&&lastWt!=null&&weightLb(pastClose.weight)!=null&&lastWt>=weightLb(pastClose.weight);
+  const progressed=pastWin&&lastOR>ratingNum(pastWin.rating)||pastClose&&lastWt!=null&&burden(pastClose)!=null&&lastWt>=burden(pastClose);
   if(progressed||competitive.length===3)return {kind:'ahead',impact:.10,text:'Recent close finishes and wins'+(pastWin&&lastOR>ratingNum(pastWin.rating)?' despite a rising OR':'')+' suggest it may still be ahead of its handicap mark'};
  }
  return null;
@@ -1401,12 +1479,12 @@ function handicapTrend(recent,entry){
 function sameTypeNote(last,entry,comparable){
  if(!entry||sameType(last,entry)||!typeKey(entry.type))return '';
  const prev=comparable.find(x=>sameType(x,entry));if(!prev)return 'No previous '+typeKey(entry.type).toLowerCase()+' result is recorded.';
- const change=compareLastRace(prev,entry),d=change.weightDelta,w=d==null?'weight comparison unavailable':d===0?'same weight today':Math.abs(d)+' lb '+(d>0?'more':'less')+' today ('+change.lastWeight+' to '+change.currentWeight+')';
- return 'Last '+typeKey(entry.type).toLowerCase()+': '+latestResultText(prev).replace(/ last time out$/,'')+'; '+w+'.';
+ const change=compareLastRace(prev,entry),d=change.weightDelta,w=(d==null?'weight comparison unavailable':d===0?'same weight today':Math.abs(d)+' lb '+(d>0?'more':'less')+' today ('+change.lastWeight+' to '+change.currentWeight+')')+(change.claimInvolved&&change.claimComparable?' after claims':change.currentClaim>0?' · '+change.currentClaim+' lb claim today':'');
+ return 'Last '+typeKey(entry.type).toLowerCase()+': '+latestResultText(prev).replace(/ last time out(?=,|$)/,'')+'; '+w+'.';
 }
 function composeFormInsight({recent,entry,comparable,tags,strongest,themes,changed,nowTrainer,combo,meta,excludeFromWatchlist}){
  const last=recent[0],n=recent.length,has=name=>tags.some(t=>t.label===name),patterns=themes.patterns;
- const won=last.position===1,margin=validNum(last.winningMargin),bigWin=won&&margin>=5;
+ const won=last.position===1,margin=validNum(last.winningMargin),bigWin=won&&credibleWinMargin(last)>=5;
  const latestClose=closeRun(last),latestFar=distantRun(last),previous=recent.slice(1,4),recentPoor=previous.length>=2&&previous.every(x=>!closeRun(x)&&!(x.position>0&&x.position<=3&&gapForRun(x)==null));
  const strong=themes.distinct(['finish','battle']),weak=themes.distinct(['fade','pace']),repeatStrong=strong>=3&&strong>weak,repeatWeak=weak>=3&&weak>strong;
  const latestWeak=!won&&themes.latestWeak,latestStrong=themes.latestStrong;
@@ -1418,47 +1496,46 @@ function composeFormInsight({recent,entry,comparable,tags,strongest,themes,chang
  const result=latestResultText(last);
  // Always begin with the latest performance and its actual result; the last race is the strongest signal.
  if(won){
-  if(latestFit&&latestTrip&&distance&&has('Improving form')){add('In improving form and suited to this level and distance, having '+result,'positive','In improving form and suited to this level and distance');used.add('class');used.add('trip')}
+  if(!last.winContext&&latestFit&&latestTrip&&distance&&has('Improving form')){add('In improving form and suited to this level and distance, having '+result,'positive','In improving form and suited to this level and distance');used.add('class');used.add('trip')}
   else if(bigWin){add(result+(recentPoor?', suggesting a return to form':latestFit?', a comfortable win at this level':'')+'.','positive','Won');if(latestFit)used.add('class')}
   else {add(result+(recentPoor?', suggesting a return to form':'')+'.','positive','Won');if(latestFit)used.add('class')}
   if(latestCourse)used.add('course');
  }else if(last.position>1){
-  const gap=gapForRun(last),context=latestClose&&gap!=null&&gap<=2&&last.position===2?', a close second':latestFar?', well beaten':latestWeak?' and struggled to finish strongly':!latestClose&&has('Form getting worse')?', continuing a disappointing run of results':'';
+  const gap=gapForRun(last),context=latestFar?', well beaten':latestWeak?' and struggled to finish strongly':!latestClose&&has('Form getting worse')?', continuing a disappointing run of results':'';
   add(result+context+'.',latestClose?'positive':latestFar||latestWeak||has('Form getting worse')?'negative':'context',latestClose?'Finished':latestFar?'Finished':'');
   if(latestFit&&latestClose)used.add('class');
   if(latestWeak&&context.includes('finish strongly'))used.add('late');
  }else add(result+'.','negative','');
+ if(last.winContext)add(last.winContext.text,'context');
  // Consequences of class and handicap are combined in one readable sentence.
  if(entry){
   const {weight,mark}=weightComparisonText(meta),w=meta.weightDelta,o=meta.markDelta;
   const changedWeight=w!=null&&w!==0,changedOR=o!=null&&o!==0;
-  const hasChange=w!=null&&Math.abs(w)>=5||o!=null&&Math.abs(o)>=4,step=meta.upFromLast,drop=meta.downFromLast;
+  const hasChange=w!=null&&Math.abs(w)>=3||o!=null&&Math.abs(o)>=4||meta.claimInvolved,step=meta.upFromLast,drop=meta.downFromLast;
   const significant=meta.load>=.035,lower=w!=null&&w<=-5,op=meta.oppositionChange,trend=meta.handicapTrend;
   if(meta.sameRaceType&&(hasChange||step||drop)){
-   const both=weight?'carries '+weight+(mark?', with '+mark:''):mark?'has '+mark:'';
+   const allowance=meta.claimInvolved&&meta.claimComparable?' after '+(meta.lastClaim===meta.currentClaim&&meta.currentClaim>0?'the same '+meta.currentClaim+' lb claim in both races':meta.lastClaim==null||meta.currentClaim==null?'recorded allowances (one claim not confirmed)':(meta.lastClaim>0?meta.lastClaim+' lb claim':'no claim')+' last time and '+(meta.currentClaim>0?meta.currentClaim+' lb today':'no claim today')):'';
+   const usefulMark=changedOR?mark:'';
+   const both=weight?'carries '+weight+allowance+(usefulMark?', with '+usefulMark:''):usefulMark?'has '+usefulMark:'';
    let sentence=step?'Steps up to Class '+meta.currentClass+(both?' and '+both:''):drop?'Drops to Class '+meta.currentClass+(both?' and '+both:''):both;
    if(sentence){
-    if(!meta.sameRaceType&&weight)sentence+=' compared with its last run in another race type';
-    else if(!step&&!drop)sentence+=' compared with last time';
-    if(!weight&&mark)sentence+=' (listed weight change unavailable)';
-    if(excludeFromWatchlist)sentence+='; repeated weak finishes at this level make it a poor fit for the watchlist';
-    else if(lower&&meta.sameRaceType){
-     sentence+='; '+(op?.stronger?'less weight, but the opposition is stronger on recent form':step&&!won?'less weight may help, but the higher class is a test':latestWeak||latestFar||poorRun(last)?'the lower weight may help, but it needs to improve':'the reduced weight is encouraging'+(o>0?' despite the higher OR':''));
-    }else if(significant&&meta.higherWeight)sentence+='; '+(latestWeak||repeatWeak&&!won?'extra weight is a concern given its weak finishes':'the additional weight is a test');
+    if(meta.claimInvolved&&!meta.claimComparable)sentence+='; '+(meta.currentClaim>0?'today’s '+meta.currentClaim+' lb claim, but ':'')+'effective weight comparison unavailable';
+    if(excludeFromWatchlist)sentence+='; repeated weak finishes at this level are a concern';
+    else if(significant&&meta.higherWeight&&(latestWeak||repeatWeak&&!won))sentence+='; extra weight is a concern given its weak finishes';
     else if(step&&meta.favorable&&has('Promising step up in class'))sentence+='; its recent performance and manageable weight support the rise';
-    else if(step)sentence+='; the higher class is a test';
-    else if(o>=4&&w!=null&&w<=0)sentence+='; the higher mark alone does not establish a tougher assignment';
-    else if(o<=-4)sentence+='; the lower OR may help if its form improves';
-    else if(drop&&!won)sentence+='; the lower class may help';
+    else if(step&&latestFar)sentence+='; the higher class is a concern after that defeat';
     add(sentence,excludeFromWatchlist||significant&&meta.higherWeight?'negative':lower?'positive':'context',step?'Steps up to Class '+meta.currentClass:drop?'Drops to Class '+meta.currentClass:changedWeight?'Carries':'');used.add('handicap');if(step||drop)used.add('class');
    }
   }
  }
+ if(entry&&meta.sameRaceType&&meta.claimInvolved&&!meta.claimComparable){const claim=meta.currentClaim;if(claim>0&&!used.has('handicap'))add('Today’s jockey claims '+claim+' lb; last race’s effective weight is unconfirmed','context');}
  // One extra race-specific point, only where it adds evidence not captured by the latest result.
  const points=[];
  const point=(priority,text,tone,key,emphasis='')=>{if(!used.has(key))points.push({priority,text,tone,key,emphasis})};
  if(entry){
-  if(meta.handicapTrend)point(116,meta.handicapTrend.text,meta.handicapTrend.kind==='ahead'?'positive':'negative','handicapTrend');
+  if(meta.claimHistory)point(117,meta.claimHistory.text,'context','claimHistory');
+  if(meta.jockeyComparison)point(108,meta.jockeyComparison.text,'context','jockey');
+  if(meta.handicapTrend&&!meta.claimHistory)point(116,meta.handicapTrend.text,meta.handicapTrend.kind==='ahead'?'positive':'negative','handicapTrend');
   if(meta.oppositionChange?.text)point(110,meta.oppositionChange.text,meta.oppositionChange.tone,'opposition');
 
   if(has('Struggles on this going'))point(106,'The main concern is '+goingPhrase(entry.going)+', which has not suited it before','negative','ground','The main concern');
@@ -1473,6 +1550,7 @@ function composeFormInsight({recent,entry,comparable,tags,strongest,themes,chang
   if(ground)point(81,'Has performed well on '+goingKey(entry.going)+' ground previously','positive','ground');
   if(ability&&!used.has('class')){const earlier=comparable.find(x=>x!==last&&classLevel(x)!=null&&classLevel(x)<=meta.currentClass&&(closeRun(x)||x.position>0&&x.position<=3&&gapForRun(x)==null));if(earlier)point(83,'Earlier form at this level is encouraging'+(earlier.position===1?', including a win':', including a '+ordinal(earlier.position)+'-place finish'),'positive','class')}
  }else{
+  if(meta.claimHistory)point(116,meta.claimHistory.text,'context','claimHistory');
   if(has('Weak finish under higher mark'))point(105,'It struggled late under a higher handicap mark at the same level, suggesting the extra burden may have affected its finish','negative','late');
   else if(has('Higher handicap mark'))point(94,'It has not reproduced its winning form under a higher handicap mark','negative','handicap');
   const best=tags.find(t=>t.label.startsWith('Best on '));if(best)point(80,'Its strongest recorded results have come on '+best.label.slice(8)+' ground','positive','ground');
@@ -1482,12 +1560,13 @@ function composeFormInsight({recent,entry,comparable,tags,strongest,themes,chang
  if(repeatWeak&&!won)point(92,'Repeated weak finishes suggest it may struggle to challenge late','negative','late');
  if(repeatStrong&&!bigWin)point(89,'Repeated strong finishes suggest it can stay competitive late in the race','positive','late');
  if(n<3)point(97,'There is limited recorded form, so the assessment is tentative','context','sample');
+ const earlierIncident=recent.slice(1).find(x=>x.winContext&&validNum(x.winningMargin)>=5);if(earlierIncident&&!last.winContext)point(104,'An earlier '+gapProse(earlierIncident.winningMargin)+' win needs context: '+earlierIncident.winContext.text,'context','lateIncident');
  const theme=patterns.filter(t=>!['finish','battle','fade','pace'].includes(t.key)&&t.kind==='negative').sort((a,b)=>b.priority-a.priority)[0];
  if(theme)point(theme.n>=3?88:79,theme.text,'negative','behaviour');
  points.sort((a,b)=>b.priority-a.priority);
  // Trainer change must remain visible; reserve the final slot for it when applicable.
- const keyPoints=points.filter(p=>p.priority>=110).length,groundConcern=keyPoints>0&&points.some(p=>p.key==='ground'&&p.priority>=100),limit=keyPoints?Math.min(4,Math.max(changed&&nowTrainer?2:3,parts.length+keyPoints+Number(groundConcern))):changed&&nowTrainer?2:3;
- for(const p of points){if(parts.length>=limit)break;if(!used.has(p.key)){add(p.text,p.tone,p.emphasis);used.add(p.key)}if(parts.length>=2&&!points.some(v=>!used.has(v.key)&&(v.priority>=110||groundConcern&&v.key==='ground')))break}
+ const keyPoints=points.filter(p=>p.priority>=108).length,groundConcern=keyPoints>0&&points.some(p=>p.key==='ground'&&p.priority>=100),limit=keyPoints?Math.min(5,Math.max(changed&&nowTrainer?2:3,parts.length+keyPoints+Number(groundConcern))):changed&&nowTrainer?2:3;
+ for(const p of points){if(parts.length>=limit)break;if(!used.has(p.key)){add(p.text,p.tone,p.emphasis);used.add(p.key)}if(parts.length>=2&&!points.some(v=>!used.has(v.key)&&(v.priority>=108||groundConcern&&v.key==='ground')))break}
  if(changed&&nowTrainer)add('Now trained by '+nowTrainer+(last.trainer&&last.trainer.toLowerCase()!==nowTrainer.toLowerCase()?'; the latest run was for '+last.trainer: '; some earlier form was for '+changed.trainer)+'.','context','Now trained by');
  const typed=sameTypeNote(last,entry,comparable);if(typed)add(typed,'context','Last '+typeKey(entry.type).toLowerCase());
  // If there is no material race-specific concern and the latest result stands on its own, stop there.
@@ -1495,7 +1574,7 @@ function composeFormInsight({recent,entry,comparable,tags,strongest,themes,chang
  return {summary,watchText,parts}
 }
 function insightMarkup(a,short=false){
- const parts=a.parts?.length?(short?a.parts.slice(0,a.comparison?.handicapTrend||a.comparison?.oppositionChange?.text?3:2):a.parts):[{text:short?a.watchText||a.summary:a.summary,tone:'context'}];
+ const parts=a.parts?.length?(short?a.parts.slice(0,a.comparison?.handicapTrend||a.comparison?.oppositionChange?.text||a.comparison?.claimHistory||a.comparison?.claimInvolved?4:2):a.parts):[{text:short?a.watchText||a.summary:a.summary,tone:'context'}];
  return parts.map(p=>{const match=p.emphasis&&p.text.toLowerCase().startsWith(p.emphasis.toLowerCase())?p.text.slice(0,p.emphasis.length):'';
   return match?'<strong class="insight-emphasis '+p.tone+'">'+esc(match)+'</strong>'+esc(p.text.slice(match.length)):esc(p.text)
  }).join(' ')
@@ -1525,7 +1604,7 @@ function assessForm(h,entry=null,context={}){
  const themes=commentThemes(recent,entry);score+=themes.impact;
  for(const t of themes.patterns)tags.push(t);
  if(themes.count<short)add('context','','Some race reports are missing; conclusions about finishing strength are based only on the available descriptions.',0,25);
- const strongest=last.position===1&&validNum(last.winningMargin)!=null?last:recent.filter(x=>x.position===1&&validNum(x.winningMargin)!=null).sort((x,y)=>y.winningMargin-x.winningMargin)[0];
+ const strongest=last.position===1&&credibleWinMargin(last)!=null?last:recent.filter(x=>x.position===1&&credibleWinMargin(x)!=null).sort((x,y)=>y.winningMargin-x.winningMargin)[0];
  if(strongest&&strongest.winningMargin>=4)add('positive','Big winning distance','Won by '+strongest.winningMargin+' lengths'+(strongest.raceClass?' in a Class '+strongest.raceClass+' race':'')+'.',Math.min(strongest.winningMargin,20)*.003*(strongest===last?1:.6),79);
  const nowTrainer=clean(entry?.trainer||h.trainer),changed=usableRuns(context.trainerRuns||h.runs,entry).slice(0,6).find(x=>x.trainer&&clean(x.trainer).toLowerCase()!==nowTrainer.toLowerCase());
  if(nowTrainer&&changed)add('context','Trainer change','Was trained by '+changed.trainer+' on '+dateText(changed.date)+' and is now trained by '+nowTrainer+'.',0,83);
@@ -1552,7 +1631,7 @@ function assessForm(h,entry=null,context={}){
   const higher=entry.handicap===true&&markDelta!=null&&markDelta>=4;
   const higherWeight=sameRaceType&&weightDelta!=null&&weightDelta>=5;
   const ref=sameRaceType?last:comparable[0],refCompare=ref?compareLastRace(ref,entry):comparison;
-  const opposition=oppositionChange(entry.opposition,ref?.opposition,refCompare),trend=handicapTrend(recent,entry);
+  const opposition=oppositionChange(entry.opposition,ref?.opposition,refCompare),trend=handicapTrend(recent,entry),claimPattern=claimHistory(comparable,entry),jockeyPattern=jockeyComparison(comparable,entry,context.jockeySample);
   const lowerWeight=sameRaceType&&weightDelta!=null&&weightDelta<=-5;
   const favorable=entry.handicap===true&&!higherWeight&&(lowerWeight&&!opposition.stronger||!higher&&(markDelta!=null?markDelta<=1&&(weightDelta==null||weightDelta<=3):weightDelta!=null&&weightDelta<=-4));
   const noWinAtClass=sameClass.length>=3&&!countWin(sameClass);
@@ -1560,15 +1639,20 @@ function assessForm(h,entry=null,context={}){
   const markLoad=higher?Math.min(.09,markDelta*.005)*(lowerWeight?(opposition.stronger?.45:0):1):0;
   const weightLoad=higherWeight?Math.min(.16,weightDelta*.008)*(sameClassLatest?1:.65)*(entry.handicap===true?1:.65):0;
   const load=Math.max(markLoad,weightLoad);
-  Object.assign(meta,comparison,{targetClass,steppingUp,dropping:targetClass!=null&&known.length>0&&known.every(x=>classLevel(x)<targetClass),sameClass:sameClass.length,higher,higherWeight,favorable,load,oppositionChange:opposition,handicapTrend:trend});
-  score+=opposition.impact+(trend?.impact||0);
+  Object.assign(meta,comparison,{targetClass,steppingUp,dropping:targetClass!=null&&known.length>0&&known.every(x=>classLevel(x)<targetClass),sameClass:sameClass.length,higher,higherWeight,favorable,load,oppositionChange:opposition,handicapTrend:trend,claimHistory:claimPattern,jockeyComparison:jockeyPattern});
+  score+=opposition.impact+(trend?.impact||0)+(jockeyPattern?.impact||0);
+  if(claimPattern)add('context','Claim and weight history',claimPattern.text,0,117);
+  if(jockeyPattern)add('context','Jockey record on this horse',jockeyPattern.text,0,108);
   if(trend)add(trend.kind==='ahead'?'positive':'negative',trend.kind==='ahead'?'Potentially ahead of handicap':'Potential handicap ceiling',trend.text,0,120);
   if(opposition.text)add(opposition.tone,'Opposition context',opposition.text,0,110);
-  if(lowerWeight)add('positive','Carries less weight','Listed weight is '+(-weightDelta)+' lb lower than last time.',Math.min(.07,-weightDelta*.005)*(opposition.stronger?.4:1),90);
+  const weightCredit=lowerWeight?Math.min(.07,-weightDelta*.005)*(opposition.stronger?.4:1):0;
+  const historyCredit=claimPattern?.relief&&!trend&&weightDelta!=null&&weightDelta<=0?.045*(opposition.stronger?.4:1):0;
+  if(weightCredit||historyCredit)add('positive','Carries less weight','Effective weight is lower or close to its earlier winning weight.',Math.max(weightCredit,historyCredit),90);
+  if(claimPattern&&!claimPattern.relief&&!trend&&load===0&&!lowerWeight)score-=.035;
   if(targetClass!=null&&known.length){
    if(atLevel.some(closeRun)||atLevel.some(x=>x.position<=3&&x.position>0&&gapForRun(x)==null))add('positive','Proven at this class','Has been competitive at Class '+targetClass+' or in tougher races.',.055,83);
    else if(atLevel.length>=3)add('negative','Struggled at this class','Its runs at this level or higher have not shown enough to suggest it can challenge.',-.07,91);
-   else if(steppingUp){const gap=Math.min(...known.map(x=>classLevel(x)-targetClass)),big=known.find(x=>x.position===1&&validNum(x.winningMargin)>=5),promising=closeRun(last)&&sameRaceType&&((repeatStrong||big)||(known.filter(closeRun).length>=3));
+   else if(steppingUp){const gap=Math.min(...known.map(x=>classLevel(x)-targetClass)),big=known.find(x=>x.position===1&&credibleWinMargin(x)>=5),promising=closeRun(last)&&sameRaceType&&((repeatStrong||big)||(known.filter(closeRun).length>=3));
     add('negative','Steps up in class','Class '+targetClass+' is tougher than its recent races.'+(big?' Its '+big.winningMargin+'-length Class '+big.raceClass+' win is encouraging.':''),-Math.min(.15,gap*.045)+(big?Math.min(.08,big.winningMargin*.007):0),88);
     if(promising&&favorable)add('positive','Promising step up in class','Competitive recent form'+(big?', including a convincing '+big.winningMargin+'-length win':'')+(repeatStrong?', and repeated strong finishes':'')+', together with a favourable handicap, make this worth considering in stronger company, rather than automatically ruling it out because of the class rise.',.12,108);
     else if(promising&&repeatStrong)add('positive','Strong finishes at lower level','Its finishing strength makes it worth considering at this tougher level, though the handicap and stronger rivals remain a test.',.04,87)
@@ -1577,7 +1661,7 @@ function assessForm(h,entry=null,context={}){
   if(load>0){
    const weights=weightComparisonText(meta),amount=(weights.weight?'Listed weight: '+weights.weight:'')+(weights.mark?(weights.weight?'; ':'')+weights.mark:'')+' versus the last race.';
    if(repeatWeak&&noWinAtClass&&sameClassLatest&&last.position!==1&&(higherWeight||!lowerWeight&&trend?.kind==='ceiling'&&trend.sustained&&!trend.relief)){add('negative','Weak finishes, tougher handicap',amount+' Repeated weak finishes at this level without winning make the increased burden a poor fit.',-(trend?.kind==='ceiling'?.10:.20)-load,125);excludeFromWatchlist=true}
-   else if(last.position===1&&validNum(last.winningMargin)>=5){add('negative',higher?'Higher handicap mark':'Carries more weight',amount+' A convincing latest win suggests capacity to cope, but extra weight or a higher mark remains a test.',-load*.65,103)}
+   else if(last.position===1&&credibleWinMargin(last)>=5){add('negative',higher?'Higher handicap mark':'Carries more weight',amount+' A convincing latest win suggests capacity to cope, but extra weight or a higher mark remains a test.',-load*.65,103)}
    else if(repeatStrong){add('negative',higher?'Higher handicap mark':'Carries more weight',amount+' Repeated strong finishes offer some encouragement, but the increase remains a test.',-load*.75,103)}
    else if(themes.latestWeak&&sameClassLatest&&last.position!==1){add('negative','Weak finish, tougher handicap',amount+' It struggled to finish its latest race strongly, making the increase a concern.',-Math.min(.25,load+.065),112)}
    else add('negative',higher?'Higher handicap mark':'Carries more weight',amount+' The increase makes the task harder.',-load,98)
@@ -1595,7 +1679,7 @@ function assessForm(h,entry=null,context={}){
   if(combo)add('positive','Horse + trainer match','Both the horse and its trainer have a good record here, a particularly encouraging combination.',.045,100);
   if(short<3){score=(score+.45)/2;add('context','Limited recent form','There is limited recent form, so conclusions are tentative.',0,85)}
  }else{
-  const comparableLatest=all.filter(x=>sameType(x,last)),older=comparableLatest.slice(1,6),lastClass=classLevel(last),priorClass=classLevel(older[0]);
+  const comparableLatest=all.filter(x=>sameType(x,last));meta.claimHistory=claimHistory(comparableLatest.slice(1),last,true);const older=comparableLatest.slice(1,6),lastClass=classLevel(last),priorClass=classLevel(older[0]);
   if(lastClass!=null&&priorClass!=null&&lastClass<priorClass)add(last.position>3?'negative':'context','Moved up in class','Its latest race was Class '+lastClass+', tougher than its previous Class '+priorClass+' race'+(last.position>3?', and it finished outside the first three.':'.'),0,78);
   const prevSame=older.find(x=>classLevel(x)!=null&&classLevel(x)===lastClass&&validNum(x.rating)!=null),lastMark=validNum(last.rating);
   if(prevSame&&last.handicap===true&&lastMark!=null&&lastMark-validNum(prevSame.rating)>=4&&last.position!==1&&themes.latestWeak)add('negative','Weak finish under higher mark','It weakened or struggled to challenge in its last race at the same class despite a higher handicap mark. That is a warning if asked to carry more again.',0,105);
@@ -1607,10 +1691,29 @@ function assessForm(h,entry=null,context={}){
  const written=composeFormInsight({recent,entry,comparable,tags,strongest,themes,changed,nowTrainer,combo,meta,excludeFromWatchlist});
  return finish(written.summary,'',written.watchText,combo,written.parts)
 }
+function sampledJockeyResults(rec,r,horseId){
+ if(!rec?.results)return new Map();
+ const cacheKey=[rec.results.size,r.raceId,r.date,r.type,r.raceClass].join(':');
+ if(rec.jockeyStatCache?.key!==cacheKey){
+  const total=new Map(),byHorse=new Map();const push=(map,k,m)=>{const v=map.get(k)||{starts:0,merit:0};v.starts++;v.merit+=m;map.set(k,v)};
+  for(const data of rec.results.values()){
+   const summary=data.race_summary||{},stub={date:summary.date,time:summary.time,type:inferRaceType(summary,true),raceClass:summary.race_class,distance:summary.distance};
+   if(!beforeRace(stub,r)||!sameType(stub,r)||classLevel(stub)==null||classLevel(r)==null||Math.abs(classLevel(stub)-classLevel(r))>1||dayDiff(r.date,stub.date)>365)continue;
+   for(const x of data.rides||[]){
+    if(isNonRunner(x)||!jockeyName(x))continue;
+    const n=Number(x.finish_position),merit=runMerit({...stub,position:n,reason:x.casualty?.reason,runnerCount:summary.ride_count??data.rides.length,...fullMargins(x,data.rides),winContext:raceWinContext(x,data.rides,stub)});
+    if(merit==null)continue;const key=jockeyKey(x),hid=idOf(x.horse);push(total,key,merit);if(!byHorse.has(hid))byHorse.set(hid,new Map());push(byHorse.get(hid),key,merit);
+   }
+  }
+  rec.jockeyStatCache={key:cacheKey,total,byHorse};
+ }
+ const {total,byHorse}=rec.jockeyStatCache,own=byHorse.get(horseId)||new Map();
+ return new Map([...total].map(([k,v])=>[k,{starts:v.starts-(own.get(k)?.starts||0),merit:v.merit-(own.get(k)?.merit||0)}]));
+}
 function analysisForRunner(x,r,rec,courseStats){
- const runs=recentFormRuns(x,r),id=idOf(x.horse),trainerKey=personKey(x.trainer),entry={...r,trainer:x.trainer?.name||'',weight:x.handicap,rating:x.official_rating,opposition:opponentField(rec?.data?.rides||[],id,r,true)};
+ const runs=recentFormRuns(x,r),id=idOf(x.horse),trainerKey=personKey(x.trainer),entry={...r,trainer:x.trainer?.name||'',weight:x.handicap,...sourceWeights(x,true),jockey:jockeyName(x),rating:x.official_rating,opposition:opponentField(rec?.data?.rides||[],id,r,true)};
  let priorRun=null;for(const rid of priorFixtureIds(rec?.data)){const d=rec?.results.get(rid),ride=d?.rides?.find(y=>idOf(y.horse)===id&&!isNonRunner(y));if(ride&&Number(ride.finish_position)>0){priorRun={position:Number(ride.finish_position),margin:rideMargin(ride,d.rides)};break}}
- return assessForm({id,name:x.horse?.name,trainer:x.trainer?.name,runs},entry,{prior:priorWinners(rec?.data),priorRun,trainerKey,trainerStats:courseStats?.get(trainerKey)});
+ return assessForm({id,name:x.horse?.name,trainer:x.trainer?.name,runs},entry,{prior:priorWinners(rec?.data),priorRun,trainerKey,trainerStats:courseStats?.get(trainerKey),jockeySample:sampledJockeyResults(rec,r,id)});
 }
 function watchlistRank(field,r,rec){
  const courseStats=resultSample(rec,r,'course-type','all');
@@ -1654,9 +1757,9 @@ async function startRaceAnalysis(raceId,data){
  const profiles=field.filter(x=>!rec.profileDone.has(idOf(x.horse)));
  const finished=await batchMap(profiles,async x=>{const hid=idOf(x.horse);let p=runnerProfiles.get(hid);try{const profile=await profileData(hid);p={data:profile,loading:false};runnerProfiles.set(hid,p)}catch{if(!p?.data)runnerProfiles.set(hid,{error:true,loading:false,data:null})}finally{rec.profileDone.add(hid);if(!runnerProfiles.get(hid)?.data)rec.formCoverage.failed++}},alive);
  if(!finished){rec.status='paused';if(alive())startRaceAnalysis(id,data);return}
- const perHorse=field.map(x=>{const runs=recentFormRuns(x,r),recent=runs.slice(0,6),historical=runs.slice(6).filter(run=>sameType(run,r)&&sameCourse(run,r)&&nearTrip(run,r,220)).sort((a,b)=>Number(b.position===1)-Number(a.position===1)||orderRuns(a,b)).slice(0,2);const latestSame=runs.find(run=>sameType(run,r));return [...recent,...historical,...(latestSame&&!recent.includes(latestSame)&&!historical.includes(latestSame)?[latestSame]:[])]});
+ const perHorse=field.map(x=>{const runs=recentFormRuns(x,r),recent=runs.slice(0,12),historical=runs.slice(12).filter(run=>sameType(run,r)&&sameCourse(run,r)&&nearTrip(run,r,220)).sort((a,b)=>Number(b.position===1)-Number(a.position===1)||orderRuns(a,b)).slice(0,2);const latestSame=runs.find(run=>sameType(run,r));return [...recent,...historical,...(latestSame&&!recent.includes(latestSame)&&!historical.includes(latestSame)?[latestSame]:[])]});
  // Interleave newest runs across all runners before moving to older runs.
- const jobs=priorFixtureIds(data);for(let n=0;n<9;n++)for(const runs of perHorse){if(runs[n]?.raceId)jobs.push(runs[n].raceId)}
+ const jobs=priorFixtureIds(data);for(let n=0;n<15;n++)for(const runs of perHorse){if(runs[n]?.raceId)jobs.push(runs[n].raceId)}
  const unique=[...new Set(jobs)].filter(x=>x&&x!==id).slice(0,120);
  const remaining=unique.filter(x=>!rec.attempted.has(x));let n=0;
  const completed=await batchMap(remaining,async rid=>{const d=await analysisRaceData(rid);rec.attempted.add(rid);if(d){rec.results.set(rid,d);rec.formCoverage.loaded++}else rec.formCoverage.failed++;n++},alive);
@@ -1678,13 +1781,13 @@ function makeInsight(h,entry){return assessForm(h,entry).summary}
 function ordinal(n){return n+([11,12,13].includes(n%100)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'))}
 async function getJSON(path,timeout=16000){const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),timeout);try{const res=await fetch(API+path,{signal:ctrl.signal,credentials:'omit',headers:{accept:'application/json'}});if(!res.ok)throw Error('Data provider returned '+res.status);return await res.json()}finally{clearTimeout(timer)}}
 function raceData(id){if(!id)return Promise.resolve(null);if(cachedRaces.has(id))return cachedRaces.get(id);const p=getJSON('/race/'+encodeURIComponent(id)).catch(()=>null);cachedRaces.set(id,p);return p}
-function simplify(r){return {raceId:String(r.race_id??''),date:r.date||'',time:r.time||'',course:r.course_name||'',courseCode:r.course_shortcode||'',country:typeof r.country==='string'?r.country:r.country?.long_name||r.course_country?.long_name||'',countryCode:r.country?.short_name||r.course_country?.short_name||'',distance:r.distance||'',type:titleCase(r.run_type),weight:r.weight_in_stone||r.weight||'',position:r.position==null?null:Number(r.position),reason:r.casualty?.reason||'',runnerCount:r.runner_count??null,rating:r.or??r.bha??null,raceClass:r.race_class||'',raceName:r.race_name||'',handicap:handicapValue(r),going:r.going||'',jockey:r.jockey_name||'',finishDistance:r.finish_distance||'',margin:marginText(r.finish_distance),commentary:clean(r.ride_description),trainer:typeof r.trainer==='string'?r.trainer:r.trainer?.name||r.trainer_name||'',winningMargin:validNum(r.winning_margin),beatenMargin:validNum(r.beaten_margin),stage:'',status:''}}
-function enrich(r,race,id){if(!race)return r;const summary=race.race_summary||{},ride=(race.rides||[]).find(x=>idOf(x.horse)===id);r.course=summary.course_name||r.course;r.time=summary.time||r.time;r.date=summary.date||r.date;r.raceName=summary.name||r.raceName;r.distance=summary.distance||r.distance;r.going=summary.going||r.going;r.runnerCount=summary.ride_count??r.runnerCount;r.raceClass=summary.race_class||r.raceClass;r.ageRestriction=summary.age||'';r.surface=titleCase(summary.course_surface?.surface);r.handicap=typeof summary.has_handicap==='boolean'?summary.has_handicap:handicapValue(r);r.courseCode=summary.course_shortcode||r.courseCode;r.stage=summary.race_stage||'';r.firstPrize=race.prizes?.prize?.find(x=>x.position===1)?.prize||'';if(ride){r.jockey=ride.jockey?.name||r.jockey;r.weight=ride.handicap||r.weight;r.rating=ride.official_rating??r.rating;r.draw=ride.draw_number??null;r.cloth=ride.cloth_number??null;r.status=ride.ride_status||'';r.finishDistance=ride.finish_distance||'';r.margin=rideMargin(ride,race.rides||[]);r.commentary=clean(ride.ride_description)||r.commentary;r.trainer=ride.trainer?.name||r.trainer;r.sourceComment=sourcePlain(ride.commentary);Object.assign(r,Object.fromEntries(Object.entries(fullMargins(ride,race.rides||[])).filter(([k,v])=>v!=null)));r.silk=validSilk(ride.silk_filename);r.previousSilk=validSilk(ride.previous_silk_filename);}r.opposition=opponentField(race.rides||[],id,{...r,date:summary.date||r.date,time:summary.time||r.time});r.field=(race.rides||[]).map(x=>({name:x.horse?.name||'',id:idOf(x.horse),jockey:x.jockey?.name||'',trainer:x.trainer?.name||'',weight:x.handicap||'',rating:x.official_rating??null,status:x.ride_status||'',silk:validSilk(x.silk_filename),previousSilk:validSilk(x.previous_silk_filename)})).filter(x=>x.name);return r}
+function simplify(r){return {raceId:String(r.race_id??''),date:r.date||'',time:r.time||'',course:r.course_name||'',courseCode:r.course_shortcode||'',country:typeof r.country==='string'?r.country:r.country?.long_name||r.course_country?.long_name||'',countryCode:r.country?.short_name||r.course_country?.short_name||'',distance:r.distance||'',type:titleCase(r.run_type),weight:r.weight_in_stone||r.weight||'',...sourceWeights(r),position:r.position==null?null:Number(r.position),reason:r.casualty?.reason||'',runnerCount:r.runner_count??null,rating:r.or??r.bha??null,raceClass:r.race_class||'',raceName:r.race_name||'',handicap:handicapValue(r),going:r.going||'',jockey:jockeyName(r),finishDistance:r.finish_distance||'',margin:marginText(r.finish_distance),commentary:clean(r.ride_description),trainer:typeof r.trainer==='string'?r.trainer:r.trainer?.name||r.trainer_name||'',winningMargin:validNum(r.winning_margin),beatenMargin:validNum(r.beaten_margin),stage:'',status:''}}
+function enrich(r,race,id){if(!race)return r;const summary=race.race_summary||{},ride=(race.rides||[]).find(x=>idOf(x.horse)===id);r.course=summary.course_name||r.course;r.time=summary.time||r.time;r.date=summary.date||r.date;r.raceName=summary.name||r.raceName;r.distance=summary.distance||r.distance;r.going=summary.going||r.going;r.runnerCount=summary.ride_count??r.runnerCount;r.raceClass=summary.race_class||r.raceClass;r.ageRestriction=summary.age||'';r.surface=titleCase(summary.course_surface?.surface);r.handicap=typeof summary.has_handicap==='boolean'?summary.has_handicap:handicapValue(r);r.courseCode=summary.course_shortcode||r.courseCode;r.stage=summary.race_stage||'';r.firstPrize=race.prizes?.prize?.find(x=>x.position===1)?.prize||'';if(ride){r.jockey=ride.jockey?.name||r.jockey;r.weight=ride.handicap||r.weight;Object.assign(r,sourceWeights(ride,true));r.winContext=raceWinContext(ride,race.rides,r);r.rating=ride.official_rating??r.rating;r.draw=ride.draw_number??null;r.cloth=ride.cloth_number??null;r.status=ride.ride_status||'';r.finishDistance=ride.finish_distance||'';r.margin=rideMargin(ride,race.rides||[]);r.commentary=clean(ride.ride_description)||r.commentary;r.trainer=ride.trainer?.name||r.trainer;r.sourceComment=sourcePlain(ride.commentary);Object.assign(r,Object.fromEntries(Object.entries(fullMargins(ride,race.rides||[])).filter(([k,v])=>v!=null)));r.silk=validSilk(ride.silk_filename);r.previousSilk=validSilk(ride.previous_silk_filename);}r.opposition=opponentField(race.rides||[],id,{...r,date:summary.date||r.date,time:summary.time||r.time});r.field=(race.rides||[]).map(x=>({name:x.horse?.name||'',id:idOf(x.horse),jockey:x.jockey?.name||'',trainer:x.trainer?.name||'',weight:x.handicap||'',rating:x.official_rating??null,status:x.ride_status||'',silk:validSilk(x.silk_filename),previousSilk:validSilk(x.previous_silk_filename)})).filter(x=>x.name);return r}
 function profileData(id,allowCache=true){const cached=profileCache.get(id);if(allowCache&&cached&&Date.now()-cached.at<5*60*1000)return cached.promise;const promise=getJSON('/horse/'+encodeURIComponent(id)).catch(e=>{profileCache.delete(id);throw e});profileCache.set(id,{at:Date.now(),promise});return promise}
 async function loadHorse(id,base,allowCache=false){const p=await profileData(id,allowCache);if(!p?.name||idOf(p)!==id)throw Error('Horse record is not available');const h={...normaliseSummary(p),owner:typeof p.owner==='string'?p.owner:p.owner?.name||'',trainer:p.trainer?.name||'',sire:p.sire?.name||'',dam:p.dam?.name||'',runs:(p.previous_results||[]).map(simplify).sort(orderRuns),entries:(p.future_entries||[]).map(simplify).filter(inFuture).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),updatedAt:new Date().toISOString(),error:'',enrichmentPending:false};
  // The public profile does not always include jockeys or race conditions. Use the matching public race card for recent rides and future entries.
- const jobs=[...h.entries.map(async r=>{enrich(r,await raceData(r.raceId),id)}),...h.runs.slice(0,6).map(async r=>{enrich(r,await raceData(r.raceId),id);delete r.field})];
- await Promise.allSettled(jobs);h.entries=h.entries.filter(inFuture).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));Object.assign(h,silkFromRuns({...base,...h}),{silksCheckedAt:new Date().toISOString()});return h}
+ const jobs=h.entries.map(async r=>{enrich(r,await raceData(r.raceId),id)});
+ await Promise.allSettled(jobs);await batchMap(h.runs.slice(0,12),async r=>{enrich(r,await raceData(r.raceId),id);delete r.field});h.entries=h.entries.filter(inFuture).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));Object.assign(h,silkFromRuns({...base,...h}),{silksCheckedAt:new Date().toISOString()});return h}
 function raceKey(raceId,id){return String(raceId)+':'+String(id)}
 function runnerHidden(raceId,horseId){return state.hiddenRunners.some(x=>x.raceId===String(raceId)&&x.horseId===String(horseId))}
 function toggleHiddenRunner(raceId,horseId,hide=true){
@@ -1716,6 +1819,16 @@ function recentFormRuns(x,r){
 }
 function formChips(runs,n=6){const list=runs.slice(0,n);return list.length?'<span class="chips" aria-label="Last '+list.length+' runs, latest first">'+list.map(r=>'<span class="chip '+outcomeClass(r)+'" title="'+attr(dateText(r.date)+' · '+r.course+' · '+outcome(r))+'">'+esc(outcome(r))+'</span>').join('')+'</span>':'<span class="muted">No form listed</span>'}
 function runnerFormPanel(x,r){const id=idOf(x.horse),key=raceKey(r.raceId,id),runs=recentFormRuns(x,r),kind=typeKey(r.type||inferRaceType({name:r.raceName,course_surface:{surface:r.surface}})),filter=runnerFormFilters.get(key)||'all',shown=filter==='all'?runs:runs.filter(run=>typeKey(run.type)===filter),expanded=runnerFormOpen.has(key),more=runnerFormMore.has(key),profile=runnerProfiles.get(id);return '<div class="runner-form"><div class="runner-form-summary"><span class="form-label">Last six</span>'+formChips(runs)+'<button type="button" class="text-toggle" data-runner-form="'+attr(key)+'" data-form-horse="'+attr(id)+'" aria-expanded="'+expanded+'">'+(expanded?'Hide form':'View form')+' <span class="caret" aria-hidden="true"></span></button></div>'+(expanded?'<div class="form-expanded"><div class="form-toolbar"><label for="form-filter-'+attr(r.raceId+'-'+id)+'">Race type</label><select id="form-filter-'+attr(r.raceId+'-'+id)+'" data-runner-form-filter="'+attr(key)+'"><option value="all">All race types</option>'+[...new Set([kind,...runs.map(run=>typeKey(run.type))].filter(Boolean))].map(k=>'<option value="'+attr(k)+'"'+(filter===k?' selected':'')+'>'+esc(k)+(k===kind?' (same as this race)':'')+'</option>').join('')+'</select></div>'+(shown.length?formTable(more?shown:shown.slice(0,6),id)+formLegend():'<p class="muted">No recorded runs for this selection.</p>')+(shown.length>6?'<button type="button" class="text-toggle" data-form-more="'+attr(key)+'">'+(more?'Show last six':'Show earlier runs ('+(shown.length-6)+')')+'</button>':'')+(profile?.loading?'<p class="muted">Loading full recorded form…</p>':profile?.error?'<p class="muted">Full profile unavailable; racecard form shown.</p>':'')+'</div>':'')+'</div>'}
+async function loadEarlierRunnerForm(key){
+ const id=key.split(':').slice(1).join(':'),rid=key.split(':')[0],rec=raceAnalyses.get(rid),r=getTodayRace(rid),x=rec?.data?.rides?.find(y=>idOf(y.horse)===id);if(!rec||!r||!x)return;
+ const jobs=recentFormRuns(x,r).filter(run=>!rec.results.has(run.raceId)&&!rec.attempted.has(run.raceId));
+ await batchMap(jobs,async run=>{const d=await analysisRaceData(run.raceId);rec.attempted.add(run.raceId);if(d)rec.results.set(run.raceId,d)},()=>activeAnalysis(rid));if(activeAnalysis(rid))renderToday();
+}
+async function loadEarlierSavedForm(id){
+ const h=findHorse(id);if(!h)return;
+ const jobs=h.runs.filter(run=>!run.weightBasis||run.weightBasis==='listed');
+ await batchMap(jobs,async run=>{enrich(run,await raceData(run.raceId),id);delete run.field});save();renderPast();if(openHorse&&$('detailDialog').open)renderDetail(openHorse);
+}
 async function toggleRunnerForm(key,id){if(runnerFormOpen.has(key)){runnerFormOpen.delete(key);renderToday();return}runnerFormOpen.add(key);renderToday();if(runnerProfiles.has(id))return;const rec={loading:true,data:null};runnerProfiles.set(id,rec);renderToday();try{rec.data=await profileData(id)}catch{rec.error=true}finally{rec.loading=false;renderToday()}}
 function marginText(value){
  const s=clean(value);if(!s)return '';const short=s.toLowerCase().replace(/[.\s]+/g,'');
@@ -1779,10 +1892,10 @@ function formTable(runs,horseId){
  const dateShort=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(2,4):'—';
  return '<div class="form-table-wrap" role="region" aria-label="Race history"><table class="form-table priority-form-table"><colgroup><col class="date-col"><col class="class-col"><col class="finish-col"><col class="weight-col"><col class="going-col"></colgroup><thead><tr><th scope="col">Date</th><th scope="col">Class</th><th scope="col">Pos</th><th scope="col">Wt</th><th scope="col">Going</th></tr></thead><tbody>'+runs.map(r=>{
  const hc=handicapValue(r),fin=r.position?String(r.position)+(r.runnerCount?'/'+r.runnerCount:''):outcome(r),course=r.courseCode||r.course||'—',type=typeKey(r.type),typeShort=({Hurdle:'Hdl',Chase:'Chs',Flat:'Flat','NH Flat':'NHF'})[type]||type,margin=formMargin(r),resultButton=horseId&&r.raceId?'<button type="button" class="form-result-link" data-go-race="'+attr(r.raceId)+'" data-go-horse="'+attr(horseId)+'" data-go-date="'+attr(r.date)+'" data-go-past="true" title="View full result">'+esc(fin)+'</button>':'<span class="form-finish">'+esc(fin)+'</span>';
- return '<tr'+(horseId&&r.raceId?' class="form-click-row" title="View full race result" data-form-race="'+attr(r.raceId)+'" data-form-horse="'+attr(horseId)+'" data-form-date="'+attr(r.date)+'"':'')+'><td class="form-date" title="'+attr([r.date,r.course].filter(Boolean).join(' · '))+'"><span>'+esc(dateShort(r.date))+'</span>'+sub(course,r.course)+'</td><td>'+esc(r.raceClass||'—')+sub([typeShort,hc===true?'Hcp':hc===false?'Non-Hcp':''].filter(Boolean).join(' · '),[type,hc===true?'Handicap':hc===false?'Non-handicap':'Handicap not supplied'].filter(Boolean).join(' · '))+'</td><td>'+resultButton+sub(margin,margin)+'</td><td>'+esc(r.weight&&r.weight!=='0-0'?r.weight:'—')+sub(r.rating!=null?'OR '+r.rating:'','Official rating')+'</td><td class="form-going" title="'+attr(r.going||'Not listed')+'">'+esc(shortGoing(r.going))+sub(r.distance,'Distance')+'</td></tr>'
+ return '<tr'+(horseId&&r.raceId?' class="form-click-row" title="View full race result" data-form-race="'+attr(r.raceId)+'" data-form-horse="'+attr(horseId)+'" data-form-date="'+attr(r.date)+'"':'')+'><td class="form-date" title="'+attr([r.date,r.course].filter(Boolean).join(' · '))+'"><span>'+esc(dateShort(r.date))+'</span>'+sub(course,r.course)+'</td><td>'+esc(r.raceClass||'—')+sub([typeShort,hc===true?'Hcp':hc===false?'Non-Hcp':''].filter(Boolean).join(' · '),[type,hc===true?'Handicap':hc===false?'Non-handicap':'Handicap not supplied'].filter(Boolean).join(' · '))+'</td><td>'+resultButton+sub(margin,margin)+(r.winContext?sub('Late fall',r.winContext.text):'')+'</td><td>'+esc(poundsLabel(effectiveWeight(r))||r.weight&&r.weight!=='0-0'&&r.weight||'—')+sub(weightInfo(r).claim>0?'Claim '+weightInfo(r).claim+' lb'+(weightInfo(r).verified?'':' *'):'','Jockey allowance')+sub(r.rating!=null?'OR '+r.rating:'','Official rating')+'</td><td class="form-going" title="'+attr(r.going||'Not listed')+'">'+esc(shortGoing(r.going))+sub(r.distance,'Distance')+'</td></tr>'
  }).join('')+'</tbody></table></div>'
 }
-function formLegend(){return '<div class="form-legend">Pos = finish / runners · Margins are from winner · L = lengths · ≈ = approximate · — = unknown · Wt = st-lb · OR = rating · Hcp = handicap · * = going detail</div>'}
+function formLegend(){return '<div class="form-legend">Pos = finish / runners · Margins are from winner · L = lengths · ≈ = approximate · — = unknown · Wt = st-lb after claim where verified · Claim * = weight unconfirmed · OR = rating · Hcp = handicap · * = going detail</div>'}
 function bannerFacts(r,stage,meetingGoing=null){const st=stage||raceStageInfo(r.stage),facts=[r.type&&r.type!=='Not listed'?r.type:'',r.handicap&&!/handicap|hcp/i.test(r.type||'')?'Hcp':'',r.distance,meetingGoing===null?(r.going||'Going TBC'):r.going&&clean(r.going).toLowerCase()!==clean(meetingGoing).toLowerCase()?r.going:'',r.raceClass?'Cl '+r.raceClass:'',r.runnerCount!=null?r.runnerCount+' runners':'',st.label!=='Scheduled'?st.label:''].filter(Boolean);return facts.map(f=>'<span'+(f===st.label?' class="race-state '+(st.label==='Result'?'result':st.color)+'"':'')+'>'+esc(f)+'</span>').join('')}
 
 function render(){
@@ -1838,7 +1951,6 @@ function clothNumber(x){return Number(x.cloth_number)>0?Number(x.cloth_number):I
 function finishNumber(x){return Number(x.finish_position)>0?Number(x.finish_position):Infinity}
 function orderedRides(rides,result){const mode=result?'finish':rides.some(x=>!isNonRunner(x)&&Number.isFinite(oddsValue(x)))?'odds':'number',numberSort=(a,b)=>clothNumber(a)-clothNumber(b)||clean(a.horse?.name).localeCompare(clean(b.horse?.name));return {mode,rides:rides.slice().sort((a,b)=>Number(isNonRunner(a))-Number(isNonRunner(b))||(mode==='finish'?finishNumber(a)-finishNumber(b):mode==='odds'?oddsValue(a)-oddsValue(b):0)||numberSort(a,b))}}
 function raceDetailData(summary,race){const r={...summary},s=race?.race_summary||{};r.raceName=s.name||r.raceName;r.time=s.time||r.time;r.offTime=s.off_time||r.offTime;r.winningTime=s.winning_time||r.winningTime;r.going=s.going||r.going;r.raceClass=s.race_class||r.raceClass;r.distance=s.distance||r.distance;r.surface=tidySurface(s.course_surface?.surface)||r.surface;r.runnerCount=s.ride_count??r.runnerCount;r.stage=s.race_stage||r.stage;r.ageRestriction=s.age||r.ageRestriction;r.handicap=s.has_handicap??r.handicap;r.type=r.type||inferRaceType(s, true);r.course=s.course_name||r.course;r.date=s.date||r.date;r.firstPrize=race?.prizes?.prize?.find(p=>p.position===1)?.prize||'';return r}
-function inlineNoteForm(raceId,id,name){const notes=combinedNotes(raceId,id),textareaId='raceNote-'+raceId+'-'+id,key=raceKey(raceId,id);return '<form class="inline-note" data-race-note-form data-horse-id="'+attr(id)+'" data-race-id="'+attr(raceId)+'"><label for="'+attr(textareaId)+'">Notes for '+esc(name)+'</label><p>'+(!findHorse(id)?'For this race only. Adding the horse later keeps these notes in My Notes.':'This note will be saved with this race in My Notes.')+'</p>'+noteListCompact(notes)+'<textarea name="note" id="'+attr(textareaId)+'" placeholder="Add a race observation…" maxlength="10000" required>'+esc(noteDrafts.get(key)||'')+'</textarea><div class="inline-actions"><button type="button" class="btn secondary small" data-cancel-race-note>Close</button><button type="submit" class="btn small">Save note</button></div></form>'}
 function renderRaceInline(r,record){
  const result=raceStageInfo(r.stage).label==='Result',field=record?.data?.rides||[],ordered=orderedRides(field,result),analysis=raceAnalyses.get(r.raceId)||{data:record?.data,results:new Map()},courseStats=!result?resultSample(analysis,r,'course-type','all'):null;
 
@@ -1849,11 +1961,12 @@ function renderRaceInline(r,record){
  const quote=clean(x.betting?.current_odds),n=Number(x.cloth_number)>0?String(x.cloth_number):'–',finish=Number(x.finish_position)>0?ordinal(Number(x.finish_position)):outcome({reason:x.casualty?.reason});
  const pos=nr?'NR':ordered.mode==='finish'?finish:ordered.mode==='odds'?(Number.isFinite(oddsValue(x))?quote:'–'):n;
  const assessment=!result&&!nr&&analysis.status!=='loading'?analysisForRunner(x,r,analysis,courseStats):null;
- const meta=[ordered.mode!=='number'&&n!=='–'?'No. '+n:'',result&&quote?'Odds '+quote:'',...weightRatingLabels(x.handicap,x.official_rating,assessment?.comparison)].filter(Boolean);
+ const meta=[ordered.mode!=='number'&&n!=='–'?'No. '+n:'',result&&quote?'Odds '+quote:'',...weightRatingLabels(x.handicap,x.official_rating,{currentWeight:poundsLabel(weightInfo({weight:x.handicap,...sourceWeights(x,true)}).usable),currentClaim:sourceWeights(x,true).jockeyClaim,...assessment?.comparison})].filter(Boolean);
  const selected=result&&raceFocus?.id===r.raceId&&raceFocus.horseId===id;const expanded=runnerExpanded.has(r.raceId+':'+id),key=r.raceId+':'+id,description=clean(x.ride_description||x.horse?.previous_results?.find(p=>String(p.race_id)===r.raceId)?.ride_description),distance=rideMargin(x,field);
- const btns=id?'<div class="runner-actions"><button type="button" class="btn '+(saved?'added':'')+'" data-race-track="'+attr(id)+'" data-race-id="'+attr(r.raceId)+'" aria-pressed="'+Boolean(saved)+'" aria-label="'+attr((saved?'Remove ':'Add ')+name+(saved?' from':' to')+' My horses')+'" title="'+(saved?'Click to remove':'Add to My horses')+'">'+(saved?'✓ Added':'+ Add')+'</button><button type="button" class="btn flag-button '+(flag?'flagged':'')+'" data-race-flag="'+attr(id)+'" data-race-id="'+attr(r.raceId)+'" aria-pressed="'+Boolean(flag)+'">'+(flag?'⚑ Flagged':'⚑ Flag')+'</button><button type="button" class="btn secondary note-button'+(count?' has-notes':'')+'" data-race-note="'+attr(id)+'" data-race-id="'+attr(r.raceId)+'" aria-expanded="'+Boolean(inlineNote?.raceId===r.raceId&&inlineNote?.horseId===id)+'">Note'+(count?' ('+count+')':'')+'</button>'+(result?'<button type="button" class="btn secondary performance-toggle" data-runner-performance="'+attr(key)+'" aria-expanded="'+expanded+'" aria-controls="performance-'+attr(r.raceId+'-'+id)+'">'+(expanded?'Hide run':'How it ran')+' <span class="caret" aria-hidden="true"></span></button>':'<button type="button" class="btn secondary hide-runner-button" data-hide-runner="'+attr(id)+'" data-race-id="'+attr(r.raceId)+'" aria-label="Hide '+attr(name)+' from this racecard">Hide</button>')+'</div>':'<div></div>';
- const raceRun=result&&expanded?'<div class="runner-performance" id="performance-'+attr(r.raceId+'-'+id)+'"><div class="performance-title">Race performance</div><p>'+esc(nr?'Non-runner':Number(x.finish_position)>0?'Finished '+ordinal(Number(x.finish_position))+(r.runnerCount?' of '+r.runnerCount:''):x.casualty?.reason?titleCase(x.casualty.reason.replace(/([a-z])([A-Z])/g,'$1 $2')):'No finishing position recorded')+(distance?' · '+distance:'')+'</p>'+(description?'<p>'+esc(description)+'</p><small>Race commentary · Sporting Life</small>':'<p class="muted">No race commentary was published for this horse.</p>')+'</div>':'';
- return '<div class="runner-row'+markClass(saved)+(flag?' race-flag-mark':'')+(selected?' selected-result':'')+'" data-runner-id="'+attr(id)+'"><div class="runner-pos '+(result&&!nr?outcomeClass({position:Number(x.finish_position),reason:x.casualty?.reason}):'')+'" title="'+attr(nr?'Non-runner':result?(x.casualty?.reason?titleCase(x.casualty.reason.replace(/([a-z])([A-Z])/g,'$1 $2')):finish==='–'?'Finishing position not listed':finish):ordered.mode==='odds'?'Quoted odds':'Horse number')+'">'+esc(pos)+(result&&distance?'<small class="finish-margin" title="'+attr(distance)+'">'+esc(distance)+'</small>':'')+'</div><div class="runner-main"><div class="runner-name-line"><div class="runner-name">'+silkImage(x.silk_filename,x.previous_silk_filename)+'<span>'+esc(name)+'</span></div>'+'<span class="runner-bookmarks">'+bookmark(saved,true)+flagMark(flag,true)+(selected?'<span class="selected-horse-label">Selected horse</span>':'')+'</span></div><div class="runner-connections">'+(trainer?'<span>T: '+esc(trainer)+'</span>':'')+(jockey?'<span>J: '+esc(jockey)+'</span>':'')+'</div>'+(meta.length?'<div class="runner-meta">'+esc(meta.join(' · '))+'</div>':'')+'</div>'+btns+(!result?runnerFormPanel(x,r)+runnerInsightHTML(x,r,analysis,assessment):'')+raceRun+(inlineNote?.raceId===r.raceId&&inlineNote.horseId===id?inlineNoteForm(r.raceId,id,name):'')+'</div>'
+ const btns=id?'<div class="runner-actions"><button type="button" class="btn '+(saved?'added':'')+'" data-race-track="'+attr(id)+'" data-race-id="'+attr(r.raceId)+'" aria-pressed="'+Boolean(saved)+'" aria-label="'+attr((saved?'Remove ':'Add ')+name+(saved?' from':' to')+' My horses')+'" title="'+(saved?'Click to remove':'Add to My horses')+'">'+(saved?'✓ Added':'+ Add')+'</button><button type="button" class="btn flag-button '+(flag?'flagged':'')+'" data-race-flag="'+attr(id)+'" data-race-id="'+attr(r.raceId)+'" aria-pressed="'+Boolean(flag)+'">'+(flag?'⚑ Flagged':'⚑ Flag')+'</button><button type="button" class="btn secondary note-button'+(count?' has-notes':'')+'" data-race-note="'+attr(id)+'" data-race-id="'+attr(r.raceId)+'" aria-haspopup="dialog">Note'+(count?' ('+count+')':'')+'</button>'+(result?'<button type="button" class="btn secondary performance-toggle" data-runner-performance="'+attr(key)+'" aria-expanded="'+expanded+'" aria-controls="performance-'+attr(r.raceId+'-'+id)+'">'+(expanded?'Hide run':'How it ran')+' <span class="caret" aria-hidden="true"></span></button>':'<button type="button" class="btn secondary hide-runner-button" data-hide-runner="'+attr(id)+'" data-race-id="'+attr(r.raceId)+'" aria-label="Hide '+attr(name)+' from this racecard">Hide</button>')+'</div>':'<div></div>';
+ const resultContext=result&&expanded?raceWinContext(x,field,r):null;
+ const raceRun=result&&expanded?'<div class="runner-performance" id="performance-'+attr(r.raceId+'-'+id)+'"><div class="performance-title">Race performance</div><p>'+esc(nr?'Non-runner':Number(x.finish_position)>0?'Finished '+ordinal(Number(x.finish_position))+(r.runnerCount?' of '+r.runnerCount:''):x.casualty?.reason?titleCase(x.casualty.reason.replace(/([a-z])([A-Z])/g,'$1 $2')):'No finishing position recorded')+(distance?' · '+distance:'')+'</p>'+(description?'<p>'+esc(description)+'</p><small>Race commentary · Sporting Life</small>':'<p class="muted">No race commentary was published for this horse.</p>')+(resultContext?'<p class="unified-insight">'+esc(resultContext.text)+'</p>':'')+'</div>':'';
+ return '<div class="runner-row'+markClass(saved)+(flag?' race-flag-mark':'')+(selected?' selected-result':'')+'" data-runner-id="'+attr(id)+'"><div class="runner-pos '+(result&&!nr?outcomeClass({position:Number(x.finish_position),reason:x.casualty?.reason}):'')+'" title="'+attr(nr?'Non-runner':result?(x.casualty?.reason?titleCase(x.casualty.reason.replace(/([a-z])([A-Z])/g,'$1 $2')):finish==='–'?'Finishing position not listed':finish):ordered.mode==='odds'?'Quoted odds':'Horse number')+'">'+esc(pos)+(result&&distance?'<small class="finish-margin" title="'+attr(distance)+'">'+esc(distance)+'</small>':'')+'</div><div class="runner-main"><div class="runner-name-line"><div class="runner-name">'+silkImage(x.silk_filename,x.previous_silk_filename)+'<span>'+esc(name)+'</span></div>'+'<span class="runner-bookmarks">'+bookmark(saved,true)+flagMark(flag,true)+(selected?'<span class="selected-horse-label">Selected horse</span>':'')+'</span></div><div class="runner-connections">'+(trainer?'<span>T: '+esc(trainer)+'</span>':'')+(jockey?'<span>J: '+esc(jockey)+'</span>':'')+'</div>'+(meta.length?'<div class="runner-meta">'+esc(meta.join(' · '))+'</div>':'')+'</div>'+btns+(!result?runnerFormPanel(x,r)+runnerInsightHTML(x,r,analysis,assessment):'')+raceRun+'</div>'
 
  }).join('');
  const warning=record?.error?'<div class="notice warning">Race details could not be refreshed. <button type="button" class="btn secondary small" data-race-retry="'+attr(r.raceId)+'">Retry</button></div>':'';
@@ -1915,17 +2028,32 @@ async function loadToday(force=false){
 async function openRaceDetail(id){
  const r=getTodayRace(id);if(!r)return;await navigateRace(id,'',r.date,raceStageInfo(r.stage).label==='Result');
 }
-function openInlineNote(raceId,id){if(!raceHorseRecords.has(id))return;if(inlineNote?.raceId===raceId&&inlineNote?.horseId===id){inlineNote=null;renderToday();return}inlineNote={raceId,horseId:id};renderToday();if(!combinedNotes(raceId,id).length)$('raceNote-'+raceId+'-'+id)?.focus?.()}
-function toggleRaceHorse(raceId,id){if(findHorse(id)){if(inlineNote?.horseId===id)inlineNote=null;removeHorse(id);return}const base=raceHorseRecords.get(id);if(!base)return;inlineNote={raceId,horseId:id};addHorse(id,null,base);$('raceNote-'+raceId+'-'+id)?.focus()}
-function saveInlineRaceNote(form){const id=form.dataset.horseId,raceId=form.dataset.raceId,text=clean(form.querySelector('textarea').value),base=raceHorseRecords.get(id)||findHorse(id),r=getTodayRace(raceId);if(!text||!base||!r)return;const n={id:crypto.randomUUID?.()||String(Date.now())+Math.random(),horseId:id,horseName:base.name,text,createdAt:new Date().toISOString(),raceId:String(raceId),raceDate:r.date,raceCourse:r.course};(findHorse(id)?state.notes:state.raceNotes).push(n);if(!findHorse(id)&&!flagFor(raceId,id))state.raceFlags.push({raceId:String(raceId),horseId:id,horseName:base.name,raceDate:r.date,raceCourse:r.course,raceTime:r.time,createdAt:n.createdAt});noteDrafts.delete(raceKey(raceId,id));save();render();toast(findHorse(id)?'Race note saved to My Notes':'Note saved for this race only')}
+let popupNote=null;
+function showNotePopup(id,raceId=''){
+ const base=findHorse(id)||raceHorseRecords.get(id);if(!base)return;
+ const dialog=$('noteDialog');popupNote={id,raceId,scroll:window.scrollY||0,detailScroll:$('dialogBody').scrollTop||0};
+ const notes=raceId?combinedNotes(raceId,id):allHorseNotes(id),key=raceId?raceKey(raceId,id):id;
+ $('noteDialogTitle').textContent='Notes · '+base.name;
+ $('noteDialogBody').innerHTML='<form class="note-form popup-note-form" '+(raceId?'data-race-note-form data-race-id="'+attr(raceId)+'"':'data-note-form')+' data-horse-id="'+attr(id)+'">'+(raceId&&!findHorse(id)?'<p class="muted">Race-only note</p>':'')+(notes.length?'<div class="popup-existing-notes">'+noteListCompact(notes)+'</div>':'')+'<label for="popupNoteText">Add note</label><textarea id="popupNoteText" name="note" placeholder="Write an observation…" maxlength="10000" required>'+esc(noteDrafts.get(key)||'')+'</textarea><div class="popup-note-actions"><button type="button" class="btn secondary" data-close-note>Cancel</button><button type="submit" class="btn">Save note</button></div></form>';
+ if(!dialog.open)dialog.showModal();$('closeNoteDialog').focus?.({preventScroll:true});
+}
+function closeNotePopup(){
+ const dialog=$('noteDialog'),old=popupNote;popupNote=null;
+ if(old)noteDrafts.delete(old.raceId?raceKey(old.raceId,old.id):old.id);
+ if(dialog.open)dialog.close();$('noteDialogBody').innerHTML='';
+ if(old){const restore=()=>{window.scrollTo?.(0,old.scroll);if($('detailDialog').open)$('dialogBody').scrollTop=old.detailScroll};restore();if(typeof requestAnimationFrame==='function')requestAnimationFrame(restore)}
+}
+function openInlineNote(raceId,id){showNotePopup(id,raceId)}
+function toggleRaceHorse(raceId,id){if(findHorse(id)){removeHorse(id);return}const base=raceHorseRecords.get(id);if(!base)return;addHorse(id,null,base)}
+function saveInlineRaceNote(form){const id=form.dataset.horseId,raceId=form.dataset.raceId,text=clean(form.querySelector('textarea').value),base=raceHorseRecords.get(id)||findHorse(id),r=getTodayRace(raceId);if(!text||!base||!r)return;const n={id:crypto.randomUUID?.()||String(Date.now())+Math.random(),horseId:id,horseName:base.name,text,createdAt:new Date().toISOString(),raceId:String(raceId),raceDate:r.date,raceCourse:r.course};(findHorse(id)?state.notes:state.raceNotes).push(n);if(!findHorse(id)&&!flagFor(raceId,id))state.raceFlags.push({raceId:String(raceId),horseId:id,horseName:base.name,raceDate:r.date,raceCourse:r.course,raceTime:r.time,createdAt:n.createdAt});noteDrafts.delete(raceKey(raceId,id));save();render();if(popupNote)closeNotePopup();toast(findHorse(id)?'Race note saved to My Notes':'Note saved for this race only')}
 function renderUpcoming(){
  const selected=$('upcomingFilter').value,items=allEntries().filter(r=>!selected||r.horseId===selected);let oldDate='';
  $('upcomingList').innerHTML=items.length?items.map(r=>{
  const group=r.date!==oldDate?'<div class="dategroup">'+esc(dateText(r.date))+'</div>':'';oldDate=r.date;const h=findHorse(r.horseId),insight=assessForm(h,{...r,trainer:h.trainer});
- return group+'<article class="card compact-card upcoming-compact'+markClass(h)+'"><div class="compact-heading upcoming-heading"><div class="compact-title"><span class="compact-name">'+horseSilk(h,r)+'<strong>'+esc(h.name)+'</strong></span><span>'+esc(timeText(r.time)+' · '+(r.course||'Course TBC'))+'</span></div>'+bookmark(h,true)+'</div><div class="upcoming-race-name">'+esc(r.raceName||'Race details pending')+'</div><div class="compact-race-actions"><button type="button" class="btn secondary small" data-go-race="'+attr(r.raceId)+'" data-go-horse="'+attr(h.id)+'" data-go-date="'+attr(r.date)+'" data-go-past="false">View racecard</button><button type="button" class="btn secondary small" data-add-note="'+attr(h.id)+'">Add note</button><span class="muted">'+esc([r.distance,r.type,r.raceClass?'Class '+r.raceClass:'',r.going,...weightRatingLabels(r.weight,r.rating,insight.comparison)].filter(Boolean).join(' · '))+'</span></div><div class="upcoming-insight"><p class="unified-insight"><strong class="insight-label">Form insight</strong> '+insightMarkup(insight)+'</p>'+(r.sourceComment?'<p class="source-comment"><strong>Sporting Life</strong> '+esc(r.sourceComment)+'</p>':'')+'</div>'+notesDisclosure(h.id,'upcoming-'+r.raceId)+'</article>'
+ return group+'<article class="card compact-card upcoming-compact'+markClass(h)+'"><div class="compact-heading upcoming-heading"><div class="compact-title"><span class="compact-name">'+horseSilk(h,r)+'<strong>'+esc(h.name)+'</strong></span><span>'+esc(timeText(r.time)+' · '+(r.course||'Course TBC'))+'</span></div>'+bookmark(h,true)+'</div><div class="upcoming-race-name">'+esc(r.raceName||'Race details pending')+'</div><div class="compact-race-actions"><button type="button" class="btn secondary small" data-go-race="'+attr(r.raceId)+'" data-go-horse="'+attr(h.id)+'" data-go-date="'+attr(r.date)+'" data-go-past="false">View racecard</button><button type="button" class="btn secondary small" data-add-note="'+attr(h.id)+'">Add note</button><span class="muted">'+esc([r.distance,r.type,r.raceClass?'Class '+r.raceClass:'',r.going,...weightRatingLabels(r.weight,r.rating,{currentWeight:poundsLabel(effectiveWeight(r)),currentClaim:weightInfo(r).claim,...insight.comparison})].filter(Boolean).join(' · '))+'</span></div><div class="upcoming-insight"><p class="unified-insight"><strong class="insight-label">Form insight</strong> '+insightMarkup(insight)+'</p>'+(r.sourceComment?'<p class="source-comment"><strong>Sporting Life</strong> '+esc(r.sourceComment)+'</p>':'')+'</div>'+notesDisclosure(h.id,'upcoming-'+r.raceId)+'</article>'
  }).join(''):empty('','No upcoming entries found',state.horses.length?'No future entries are currently listed for these horses.':'Add horses to see their future race entries.','<button class="btn secondary" data-tab="horses">My horses</button>')
 }
-function pastCard(h,detail=false){const all=h.runs||[],filter=pastFormFilters.get(h.id)||'all',runs=filter==='all'?all:all.filter(r=>typeKey(r.type)===filter),insight=assessForm({...h,runs},null,{trainerRuns:all}),more=pastFormMore.has(h.id),types=[...new Set(all.map(r=>typeKey(r.type)).filter(Boolean))];return '<div class="past-form-content"><div class="past-form-toolbar"><label>Race type <select data-past-form-filter="'+attr(h.id)+'"><option value="all">All types</option>'+types.map(t=>'<option value="'+attr(t)+'"'+(t===filter?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label><span>'+runs.length+' run'+(runs.length===1?'':'s')+'</span></div>'+formTable(more?runs:runs.slice(0,6),h.id)+(runs.length>6?'<button class="text-toggle earlier-form" type="button" data-past-more="'+attr(h.id)+'">'+(more?'Show last six':'Show earlier ('+(runs.length-6)+')')+'</button>':'')+formLegend()+'<p class="unified-insight past-insight"><strong class="insight-label">Form insight</strong> '+insightMarkup(insight)+'</p><div class="past-source"><a target="_blank" rel="noopener" href="'+attr(sourceHorse(h))+'">Full source form</a></div></div>'}
+function pastCard(h,detail=false){const all=h.runs||[],filter=pastFormFilters.get(h.id)||'all',runs=filter==='all'?all:all.filter(r=>typeKey(r.type)===filter),insight=assessForm({...h,runs},null,{trainerRuns:all}),more=pastFormMore.has(h.id),types=[...new Set(all.map(r=>typeKey(r.type)).filter(Boolean))];return '<div class="past-form-content"><div class="past-form-toolbar"><label>Race type <select data-past-form-filter="'+attr(h.id)+'"><option value="all">All types</option>'+types.map(t=>'<option value="'+attr(t)+'"'+(t===filter?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label><span>'+runs.length+' run'+(runs.length===1?'':'s')+'</span></div>'+formTable(more?runs:runs.slice(0,6),h.id)+(runs.length>6?'<button class="text-toggle earlier-form" type="button" data-past-more="'+attr(h.id)+'">'+(more?'Show last six':'Show earlier ('+(runs.length-6)+')')+'</button>':'')+formLegend()+'<p class="unified-insight past-insight"><strong class="insight-label">Form insight</strong> '+insightMarkup(insight)+'</p><div class="past-source"><button type="button" class="btn secondary small" data-add-note="'+attr(h.id)+'">Add note</button><a target="_blank" rel="noopener" href="'+attr(sourceHorse(h))+'">Full source form</a></div></div>'}
 function renderPast(){
  const filter=$('pastFilter').value,horses=sortedHorses(state.horses.filter(h=>!filter||filter===h.id),'last');
  $('pastList').innerHTML=horses.length?horses.map(h=>{const last=h.runs?.[0],st=runStats(h),open=pastExpanded.has(h.id);return '<article class="card past-overview'+markClass(h)+(open?' expanded':'')+'"><button type="button" class="past-toggle" data-past-toggle="'+attr(h.id)+'" aria-expanded="'+open+'" aria-controls="past-'+attr(h.id)+'"><span class="past-title"><span class="compact-name">'+horseSilk(h)+'<strong>'+esc(h.name)+'</strong></span><span class="past-last">'+esc(last?dateText(last.date)+' · '+last.course:'No previous race listed')+'</span></span>'+bookmark(h,true)+'<span class="caret" aria-hidden="true"></span><span class="past-stats">'+esc(st.wins+' wins · '+st.count+' recorded runs')+'</span><span class="past-chips">'+formChips(h.runs||[])+'</span></button>'+notesDisclosure(h.id,'past')+(open?'<div class="past-body" id="past-'+attr(h.id)+'">'+pastCard(h,true)+'</div>':'')+'</article>'}).join(''):empty('','No past form to display','Add horses to see their recorded results and recent form.','<button class="btn" data-tab="horses">Add a horse</button>');
@@ -1980,8 +2108,8 @@ async function refreshAll(auto=false){if(isRefreshing)return;isRefreshing=true;c
 async function refreshHorse(id,button){const h=findHorse(id);if(!h||trackTokens.has(id))return;button.disabled=true;button.textContent='Refreshing…';cachedRaces.clear();profileCache.delete(id);await refreshOne(h);save();render();toast(findHorse(id)?.error||'Horse data refreshed')}
 function openDetail(id){if(!findHorse(id))return;openHorse=id;$('dialogBody').innerHTML='';renderDetail(id);if(!$('detailDialog').open)$('detailDialog').showModal();$('dialogBody').scrollTop=0;$('closeDialog').focus()}
 function closeDetail(){openHorse=null;if($('detailDialog').open)$('detailDialog').close();$('dialogBody').innerHTML=''}
-function goNote(id){if($('detailDialog').open)closeDetail();notesEdit=null;setTab('notes');$('notesFilter').value=id;renderNotes();$('noteText')?.focus();$('notesPanel').scrollIntoView({behavior:'smooth',block:'start'})}
-function saveNote(form){const id=form.dataset.horseId,text=clean(form.querySelector('textarea').value);if(!text||!findHorse(id))return;let existing=form.dataset.edit?state.notes.find(n=>n.id===form.dataset.edit):null;if(existing){existing.text=text;existing.horseId=id;existing.horseName=horseName(id);existing.editedAt=new Date().toISOString()}else state.notes.push({id:crypto.randomUUID?.()||String(Date.now())+Math.random(),horseId:id,horseName:horseName(id),text,createdAt:new Date().toISOString()});if(existing)noteDrafts.delete('edit:'+existing.id);noteDrafts.delete(id);notesEdit=null;form.querySelector('textarea').value='';save();render();toast(existing?'Note updated':'Note saved')}
+function goNote(id){showNotePopup(id)}
+function saveNote(form){const id=form.dataset.horseId,text=clean(form.querySelector('textarea').value);if(!text||!findHorse(id))return;let existing=form.dataset.edit?state.notes.find(n=>n.id===form.dataset.edit):null;if(existing){existing.text=text;existing.horseId=id;existing.horseName=horseName(id);existing.editedAt=new Date().toISOString()}else state.notes.push({id:crypto.randomUUID?.()||String(Date.now())+Math.random(),horseId:id,horseName:horseName(id),text,createdAt:new Date().toISOString()});if(existing)noteDrafts.delete('edit:'+existing.id);noteDrafts.delete(id);notesEdit=null;form.querySelector('textarea').value='';save();render();if(popupNote)closeNotePopup();toast(existing?'Note updated':'Note saved')}
 function exportBackup(){const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),horses:state.horses,notes:state.notes,raceFlags:state.raceFlags,raceNotes:state.raceNotes,hiddenRunners:state.hiddenRunners,lastSync:state.lastSync,horseSort},null,2)],{type:'application/json'});const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download='heaths-picks-backup-'+todayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Backup downloaded')}
 async function importBackup(file){try{const p=JSON.parse(await file.text());if(p.version!==1||!Array.isArray(p.horses)||!Array.isArray(p.notes)||!p.horses.every(validHorse)||!p.notes.every(n=>n&&typeof n.id==='string'&&typeof n.horseId==='string'&&typeof n.text==='string'&&typeof n.createdAt==='string'))throw Error('Invalid file');if(!confirm('Merge this backup with your watchlist? Existing horses and notes will be kept.'))return;for(const h of p.horses){const existing=findHorse(h.id);if(!existing)state.horses.push({...h,runs:Array.isArray(h.runs)?h.runs:[],entries:Array.isArray(h.entries)?h.entries:[]});else if(h.favourite)existing.favourite=true}for(const n of p.notes)if(!state.notes.some(x=>x.id===n.id))state.notes.push(n);for(const x of Array.isArray(p.hiddenRunners)?p.hiddenRunners:[])if(x&&typeof x.raceId==='string'&&typeof x.horseId==='string'&&!runnerHidden(x.raceId,x.horseId))state.hiddenRunners.push(x);for(const f of Array.isArray(p.raceFlags)?p.raceFlags:[])if(f&&typeof f.raceId==='string'&&typeof f.horseId==='string'&&!flagFor(f.raceId,f.horseId))state.raceFlags.push(f);for(const n of Array.isArray(p.raceNotes)?p.raceNotes:[])if(n&&typeof n.id==='string'&&typeof n.raceId==='string'&&typeof n.horseId==='string'&&typeof n.createdAt==='string'&&typeof n.text==='string'&&![...state.raceNotes,...state.notes].some(x=>x.id===n.id))state.raceNotes.push(n);for(const h of state.horses)promoteRaceNotes(h.id);save();render();toast('Backup imported')}catch{toast('Could not import this file. Choose a valid Heath’s Picks JSON backup.')}finally{$('importFile').value=''}}
 document.addEventListener('error',e=>{const img=e.target;if(!img?.classList?.contains('silk-icon'))return;const fallback=img.dataset?.silkFallback;if(fallback){delete img.dataset.silkFallback;img.title='Previous race silks';img.src=fallback}else img.hidden=true},true);
@@ -2012,11 +2140,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
  if(b.dataset.scanCourse)scanCourseHistory(b.dataset.scanCourse);
  if(b.dataset.watchHorse){const card=Array.from(document.querySelectorAll('[data-runner-id]')).find(x=>x.dataset.runnerId===b.dataset.watchHorse);card?.scrollIntoView?.({behavior:'smooth',block:'start'});}
  if(b.dataset.runnerForm)toggleRunnerForm(b.dataset.runnerForm,b.dataset.formHorse);
- if(b.dataset.pastMore){const k=b.dataset.pastMore;pastFormMore.has(k)?pastFormMore.delete(k):pastFormMore.add(k);renderPast();if(openHorse&&$('detailDialog').open)renderDetail(openHorse)}
- if(b.dataset.formMore){const k=b.dataset.formMore;runnerFormMore.has(k)?runnerFormMore.delete(k):runnerFormMore.add(k);renderToday()}
+ if(b.dataset.pastMore){const k=b.dataset.pastMore;pastFormMore.has(k)?pastFormMore.delete(k):pastFormMore.add(k);renderPast();if(pastFormMore.has(k))loadEarlierSavedForm(k);if(openHorse&&$('detailDialog').open)renderDetail(openHorse)}
+ if(b.dataset.formMore){const k=b.dataset.formMore;runnerFormMore.has(k)?runnerFormMore.delete(k):runnerFormMore.add(k);renderToday();if(runnerFormMore.has(k))loadEarlierRunnerForm(k)}
  if(b.dataset.raceNote)openInlineNote(b.dataset.raceId,b.dataset.raceNote);
  if(b.dataset.raceRetry)fetchTodayRace(b.dataset.raceRetry,true);
- if(b.hasAttribute('data-cancel-race-note')){inlineNote=null;renderToday()}
+ if(b.hasAttribute('data-close-note'))closeNotePopup();
+ if(b.hasAttribute('data-cancel-race-note'))closeNotePopup();
  if(b.hasAttribute('data-refresh-today'))loadToday(true);
  if(b.dataset.detail)openDetail(b.dataset.detail);
  if(b.dataset.addNote)goNote(b.dataset.addNote);
@@ -2027,6 +2156,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
  if(b.hasAttribute('data-cancel-edit')){if(notesEdit)noteDrafts.delete('edit:'+notesEdit);notesEdit=null;renderNotes()}
 
 });
+$('closeNoteDialog').addEventListener('click',closeNotePopup);$('noteDialog').addEventListener('cancel',e=>{e.preventDefault();closeNotePopup()});
 $('searchForm').addEventListener('submit',e=>{e.preventDefault();searchHorse($('searchInput').value)});
 $('clearSearch').addEventListener('click',()=>{closeSearch(true);$('searchInput').blur?.()});
 $('searchInput').addEventListener('input',()=>{if(clean($('searchInput').value)!==searchQuery){closeSearch();searchToken++;searchQuery='';searchItems=[];searchBusy=false;searchError='';$('searchBtn').disabled=false}});
