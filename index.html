@@ -1063,28 +1063,154 @@ header .tabs button[aria-selected=true]{background:#f6d38b;color:#17362b;border-
 .popup-note-actions{display:flex;gap:8px;justify-content:flex-end;position:sticky;bottom:0;background:#fff;padding:6px 0 2px}
 .popup-existing-notes{max-height:140px;overflow:auto}
 .past-source{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+/* My Stable: collector album + compact list; performance dashboards */
+.stable-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #b8cbbd;border-radius:9px;overflow:hidden;background:#f5f7f2;margin:0 0 10px}
+.stable-overview>div{padding:10px 8px;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:3px;border-right:1px solid #d6e0d5}
+.stable-overview>div:last-child{border:0}
+.stable-overview strong{font-size:24px;line-height:1;color:#254d36;font-weight:700;font-variant-numeric:tabular-nums}
+.stable-overview>div:nth-child(2) strong{color:#987025}
+.stable-overview span{font-size:12px;color:#4f6156;text-align:center;font-weight:600}
+.stable-filter-line{display:flex;align-items:center;justify-content:flex-end;margin:6px 0 9px}
+.favourite-switch{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:650;color:#324d3c;min-height:35px;position:relative}
+.favourite-switch input{position:absolute;inline-size:40px;block-size:26px;opacity:0;margin:0;cursor:pointer}
+.switch-track{width:42px;height:24px;border-radius:20px;background:#d8dfdb;border:1px solid #b7c3bc;position:relative;transition:background .15s}
+.switch-track:after{content:"";display:block;width:18px;height:18px;position:absolute;left:2px;top:2px;border-radius:50%;background:white;box-shadow:0 1px 3px #344b4340;transition:transform .15s}
+.favourite-switch input:checked+.switch-track{background:#326444;border-color:#326444}
+.favourite-switch input:checked+.switch-track:after{transform:translateX(18px)}
+.favourite-switch input:focus-visible+.switch-track{outline:2px solid #2e694e;outline-offset:3px}
+.favourite-button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;min-width:38px;border-radius:5px;padding:0}
+.favourite-button .bookmark{display:inline-flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:5px;line-height:1.2;padding:4px 6px}
+.favourite-button .bookmark-icon{display:flex;align-items:center;justify-content:center;line-height:1;font-size:11px;width:12px;height:16px;padding:0;flex:none}
+.favourite-button .star-empty{font-size:13px;background:#326444;color:#fff}
+.stable-collection{border:1px solid #a3b9ab;border-radius:10px;background:#f4f5ef;padding:0;margin:11px 0 14px;overflow:hidden;min-width:0}
+.stable-collection[hidden],#collectionContent[hidden],.collector-silk-art[hidden],.collector-photo[hidden],.performance-controls[hidden],#bestOnlyControls[hidden]{display:none!important}
+.collection-header{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#234b35;color:white;padding:10px 13px}
+.collection-header h3{font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:650;margin:0;line-height:1.2}
+.collection-header p{font-size:12px;color:#dce8dd;margin:2px 0 0}
+.collection-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid #809b88;border-radius:6px;color:white;background:#315a43;cursor:pointer;padding:7px 9px;font-size:13px;white-space:nowrap;min-height:35px}
+.collection-toggle .caret{border-color:#e0e9e1}
+.collection-toggle[aria-expanded=false] .caret{transform:rotate(-45deg)}
+.collection-rail{display:flex;align-items:stretch;gap:11px;padding:12px 12px 7px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:12px;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#9aae9d transparent;-webkit-overflow-scrolling:touch;min-width:0}
+.collection-card{scroll-snap-align:start;flex:0 0 min(340px,calc(100% - 30px));min-width:0;display:flex;flex-direction:column;background:#fffdf8;border:2px solid #426e50;border-radius:11px;overflow:hidden;box-shadow:0 2px 6px #26452c18}
+.collection-card.gold-edition{border-color:#bb923e;background:#fffaf0;box-shadow:0 0 0 1px #ead6a5,0 2px 7px #8a67221c}
+.collector-top{display:flex;align-items:center;gap:5px;justify-content:space-between;padding:9px 10px;background:#edf2e9;border-bottom:1px solid #b5c8b8}
+.gold-edition .collector-top{background:#f2e7c8;border-color:#d9c285}
+.collector-name{display:flex;flex-direction:column;background:transparent;border:0;color:#224432;text-align:left;gap:3px;padding:0;min-width:0;flex:1;cursor:pointer}
+.collector-name>span{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:18px;line-height:1.18;overflow-wrap:anywhere}
+.collector-name small{font-size:12px;font-weight:500;color:#526254;line-height:1.3}
+.collector-top .favourite-button .bookmark>span:last-child{display:none}
+.collector-art{display:block;position:relative;width:calc(100% - 16px);margin:8px 8px 0;aspect-ratio:1.9;border:1px solid #c2cdbd;background:#e7ede1;border-radius:7px;overflow:hidden;padding:0;cursor:pointer}
+.collector-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.collector-silk-art{display:flex;align-items:center;justify-content:center;flex-direction:column;position:absolute;inset:0;gap:5px;background:linear-gradient(145deg,#e3eadc,#f7f4e9);padding:12px 12px 30px}
+.collector-silk-art .silk-icon{width:96px;height:76px;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 2px 2px #25432b32)}
+.collector-silk-art>span:last-child{font-size:12px;color:#526553;font-weight:600}
+.collector-monogram[hidden]{display:none!important}.collector-monogram{display:flex;align-items:center;justify-content:center;width:65px;height:65px;border:1px solid #a8bca6;border-radius:50%;font-family:Georgia,serif;font-size:29px;color:#35583d;background:#f9faf6}
+.collector-achievement{position:absolute;bottom:0;left:0;right:0;background:#284d37ed;color:#fff;font-weight:650;text-align:center;padding:5px 6px;font-size:12px;line-height:1.2}
+.gold-edition .collector-achievement{background:#72581eea;color:#fff9eb}
+.collector-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 8px 0;border:1px solid #d1ddd0;border-radius:7px;overflow:hidden;background:#f4f7ef}
+.collector-stats>div{display:flex;flex-direction:column;align-items:center;padding:6px 3px;gap:2px;text-align:center;border-right:1px solid #d1ddd0;min-width:0}
+.collector-stats>div:last-child{border:0}
+.collector-stats span{font-size:11px;color:#536257;font-weight:600}
+.collector-stats b{font-size:19px;color:#214b32;font-variant-numeric:tabular-nums;font-weight:750;line-height:1.15}
+.collector-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;padding:9px 10px 0}
+.collector-fields>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.collector-fields span{font-size:11px;color:#657269;font-weight:550}
+.collector-fields b{font-weight:650;font-size:13px;color:#273c2e;overflow-wrap:anywhere;line-height:1.28}
+.collector-breeding,.collector-summary{font-size:12px;line-height:1.4;color:#526254;padding:0 10px;margin:8px 0 0;overflow-wrap:anywhere}
+.collector-summary{font-size:13px;color:#253a2d;padding:8px 10px;border-top:1px solid #e0e6d8;margin-top:9px}
+.collector-bottom{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;padding:7px 10px;margin-top:auto;border-top:1px solid #e2e6df;background:#f4f5ef}
+.collector-bottom span{font-size:11px;color:#667267}
+.collector-bottom .text-toggle{font-size:12px;min-height:29px;color:#315c40;padding:3px 0}
+.collection-controls{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 12px 10px}
+.collection-controls .btn{min-height:34px;font-size:13px}
+.collection-controls span{font-variant-numeric:tabular-nums;color:#4d6253;font-weight:650;font-size:13px}
+.collection-empty{padding:10px;font-size:14px;color:#526553}
+.stable-list-heading h3{font-size:15px;color:#43594c;margin:10px 0 6px;font-weight:650}
+.past-subtabs{display:flex;gap:3px;border:1px solid #b8c8ba;background:#eef3ec;border-radius:8px;padding:3px;margin:0 0 9px}
+.past-subtabs button{flex:1;min-width:0;border:0;border-radius:5px;padding:9px 5px;min-height:43px;cursor:pointer;background:transparent;font-size:14px;line-height:1.2;font-weight:650;color:#4b5e50}
+.past-subtabs button[aria-selected=true]{background:#315b40;color:#fff;box-shadow:0 1px 2px #19392125}
+.performance-controls{display:flex;align-items:flex-end;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.performance-controls label{display:flex;flex:1 1 120px;min-width:0;flex-direction:column;gap:3px;font-size:12px;font-weight:650;color:#506258}
+.performance-controls select{width:100%;border:1px solid #c1cec5;border-radius:5px;background:white;padding:7px 8px;min-height:36px;font-size:14px;color:#284735}
+#bestOnlyControls{display:flex;flex:2 1 240px;min-width:0;gap:7px}
+.analytics-card{margin:0 0 8px;padding:9px 11px!important;min-width:0}
+.analytics-row{display:flex;align-items:center;gap:8px;padding:0;background:transparent;border:0;width:100%;text-align:left;min-height:42px;cursor:pointer;color:inherit}
+.analytics-name{display:flex;align-items:center;gap:7px;flex:1;min-width:0}
+.analytics-name>span{display:flex;flex-direction:column;min-width:0;gap:2px}
+.analytics-name strong{font-size:16px;color:#22382b;font-weight:650;overflow-wrap:anywhere}
+.analytics-name small{font-size:12px;color:#627067}
+.analytics-rank{min-width:21px;text-align:center;font-size:14px;font-weight:650;color:#617168;font-variant-numeric:tabular-nums}
+.analytics-row .bookmark{flex:none}.analytics-row .caret{flex:none;margin-right:3px}
+.performance-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 2px}
+.performance-metrics>div>span{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:#526557;gap:4px}
+.performance-metrics b{font-size:15px;font-variant-numeric:tabular-nums;color:#305b3b}
+.metric-track{width:100%;height:7px;border-radius:8px;overflow:hidden;background:#e2e8e3;margin-top:4px}
+.metric-track i{height:100%;display:block;background:#4e7957;border-radius:8px}
+.metric-track.top-three i{background:#b39855}
+.trend-row{gap:6px}
+.trend-label{font-size:12px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;border-radius:4px;background:#edf0ee;color:#5d6961;padding:4px 6px}
+.trend-label.improving{background:#e4f1e5;color:#2a663c}
+.trend-label.declining{background:#f7e9e6;color:#8a3f35}
+.trend-label.limited{background:#f2eee4;color:#7a653d}
+.trend-bar-row{display:grid;grid-template-columns:80px minmax(0,1fr) 32px;align-items:center;gap:8px;margin:6px 0;color:#4c6252;font-size:12px}
+.trend-bar-row .metric-track{margin:0;height:8px}
+.trend-bar-row strong{font-variant-numeric:tabular-nums;text-align:right;font-size:13px;color:#274831}
+.trend-bar-row.previous .metric-track i{background:#a5b0a6}
+.trend-caption{display:flex;justify-content:space-between;gap:8px;color:#68756a;font-size:12px;margin:8px 0}
+.trend-caption b{color:#2b4d36}
+.trend-formline{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#617168;font-size:12px;flex-wrap:wrap}
+.trend-reason{color:#3f5043;font-size:13px;margin:7px 0 0;line-height:1.45}
+.trend-insufficient{font-size:13px;color:#667367;padding:6px 0}
+@media(min-width:760px){
+ .collection-card{flex-basis:310px}
+ .collection-rail{padding-inline:16px;scroll-padding-inline:16px}
+ #pastList:has(.analytics-card){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #pastList:has(.analytics-card) .analytics-card{margin:0}
+ #pastList .analytics-card:has(.past-body){grid-column:1/-1}
+}
+@media(max-width:520px){
+ .collector-name>span{font-size:17px}
+ .collection-card{flex-basis:calc(100% - 24px)}
+ .collection-header h3{font-size:19px}
+ .past-subtabs button{font-size:13px}
+ .analytics-name .silk-icon{width:30px;height:24px}
+ .analytics-name strong{font-size:15px}
+ .favourite-button .bookmark>span:last-child{display:none}
+}
+@media(prefers-reduced-motion:reduce){.switch-track,.switch-track:after{transition:none}}
+
+.collection-rail:has(.collection-card:nth-child(2))::after{content:"";flex:0 0 max(0px,calc(100% - min(340px,calc(100% - 30px)) - 11px));scroll-snap-align:none;pointer-events:none}
+@media(min-width:760px){.collection-rail:has(.collection-card:nth-child(2))::after{flex-basis:max(0px,calc(100% - 310px - 11px))}}
+@media(max-width:520px){.collection-rail:has(.collection-card:nth-child(2))::after{flex-basis:13px}}
+.trend-method{font-size:13px;color:#4d6253;margin:0 0 9px;border:1px solid #ced8ce;border-radius:6px;background:#f8faf7;padding:7px 9px}.trend-method[hidden]{display:none!important}.trend-method summary{cursor:pointer;font-weight:650}.trend-method p{margin:6px 0 0;line-height:1.5}
+.favourite-button .bookmark-icon{padding-bottom:3px}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <div class="headrow"><div class="brand"><div class="brandmark" aria-hidden="true">H</div><div><h1>Heath's Picks</h1></div></div><div class="datehead"><b id="today"></b></div></div>
 <nav class="tabs" role="tablist" aria-label="Watchlist navigation">
-<button role="tab" aria-selected="true" data-tab="horses">My horses <span class="tab-count" id="tabHorses">0</span></button>
+<button role="tab" aria-selected="true" data-tab="horses">My Stable <span class="tab-count" id="tabHorses">0</span></button>
 <button role="tab" aria-selected="false" data-tab="today" id="todayTab">Racecards</button>
 <button role="tab" aria-selected="false" data-tab="upcoming">Upcoming <span class="tab-count" id="tabUpcoming">0</span></button>
-<button role="tab" aria-selected="false" data-tab="past">Past form</button>
+<button role="tab" aria-selected="false" data-tab="past">Past performance</button>
 <button role="tab" aria-selected="false" data-tab="notes">My notes <span class="tab-count" id="tabNotes">0</span></button>
 </nav>
 </div></header>
 <main class="wrap">
 <div class="statusbar"><div id="syncStatus" role="status">Sporting Life · Ready</div><button class="btn secondary small" id="refreshBtn">↻ Refresh</button></div>
 <div id="horsesPanel" role="tabpanel">
- <div class="section-head first-section"><div><h2>My horses</h2><p id="horseSubtitle">0 horses saved</p></div><div class="sort-control"><label for="sortHorses">Sort</label><select id="sortHorses"><option value="alpha">A–Z</option><option value="added">Recently added</option><option value="last">Last race · newest</option><option value="next">Next race · soonest</option></select></div></div>
+ <div class="section-head first-section"><div><h2>My Stable</h2><p id="horseSubtitle">0 horses saved</p></div><div class="sort-control"><label for="sortHorses">Sort</label><select id="sortHorses"><option value="alpha">A–Z</option><option value="added">Recently added</option><option value="last">Last race · newest</option><option value="next">Next race · soonest</option></select></div></div>
+ <div class="stable-overview" aria-label="Stable overview"><div><strong id="stableTotal">0</strong><span>In the stable</span></div><div><strong id="stableFaves">0</strong><span>Favourites</span></div><div><strong id="stableEntered">0</strong><span>Upcoming</span></div></div>
  <div class="searcharea">
  <form id="searchForm"><label for="searchInput">Find a horse</label><div class="searchrow"><input type="search" id="searchInput" placeholder="Enter horse name" autocomplete="off" required maxlength="100"><button class="btn" type="submit" id="searchBtn">Search</button><button type="button" class="btn secondary" id="clearSearch" aria-label="Clear search">Clear</button></div></form>
  <div id="searchStatus" class="live" role="status" hidden></div><div id="searchResults" class="results" hidden></div>
  </div>
+ <div class="stable-filter-line"><label class="favourite-switch"><input type="checkbox" id="favouritesOnly"><span class="switch-track" aria-hidden="true"></span><span>Favourites only</span></label></div>
  <div class="horse-filters" aria-label="Filter saved horses"><label for="horseTrainerFilter">Trainer</label><select id="horseTrainerFilter"><option value="">All trainers</option></select><label for="horseOwnerFilter">Owner</label><select id="horseOwnerFilter"><option value="">All owners</option></select></div>
+ <section id="stableCollection" class="stable-collection" hidden><div class="collection-header"><div><h3>Stable Collection</h3><p>Swipe to browse your horses</p></div><button type="button" class="collection-toggle" id="collectionToggle" aria-controls="collectionContent" aria-expanded="true"><span id="collectionToggleLabel">Collapse</span><span class="caret" aria-hidden="true"></span></button></div><div id="collectionContent"><div id="stableAlbumRail" class="collection-rail" tabindex="0" aria-label="Horse collection cards"></div><div class="collection-controls"><button class="btn secondary small" id="collectionPrev" type="button" data-collection-move="-1">Previous</button><span id="collectionCount" aria-live="polite">0 of 0</span><button class="btn secondary small" id="collectionNext" type="button" data-collection-move="1">Next</button></div></div></section>
+ <input type="file" id="collectionPhotoInput" accept="image/*" hidden>
+ <div class="stable-list-heading"><h3>Horse list</h3></div>
  <div id="horseList" class="cardgrid"></div>
 </div>
 <div id="todayPanel" role="tabpanel" aria-labelledby="todayTab" hidden>
@@ -1099,7 +1225,7 @@ header .tabs button[aria-selected=true]{background:#f6d38b;color:#17362b;border-
  <div class="section-head"><div><h2>Upcoming races</h2><p>Earliest first · UK time for GB &amp; Irish meetings</p></div><div class="filters"><label class="sr-only" for="upcomingFilter">Filter horse</label><select id="upcomingFilter"></select></div></div><div class="notice warning">Entries can change, and early entries are not confirmed runners. Check the racecard on race day.</div><div id="upcomingList"></div>
 </div>
 <div id="pastPanel" role="tabpanel" hidden>
- <div class="section-head"><div><h2>Past performance</h2><p>Most recent runs first.</p></div><div class="filters"><label class="sr-only" for="pastFilter">Filter horse</label><select id="pastFilter"></select></div></div><div id="pastList"></div>
+ <div class="section-head"><div><h2>Past performance</h2><p id="pastIntro">Most recent runs first.</p></div><div class="filters"><label class="sr-only" for="pastFilter">Filter horse</label><select id="pastFilter"></select></div></div><div class="past-subtabs" role="tablist" aria-label="Past performance views"><button type="button" role="tab" aria-selected="true" data-past-view="latest">Latest runs</button><button type="button" role="tab" aria-selected="false" data-past-view="best">Best performers</button><button type="button" role="tab" aria-selected="false" data-past-view="up">On the up</button></div><div id="performanceControls" class="performance-controls" hidden><label>Race type<select id="performanceType"></select></label><div id="bestOnlyControls"><label>Period<select id="performancePeriod"><option value="career">Recorded career</option><option value="year">Last 12 months</option><option value="six">Last six starts</option></select></label><label>Sort by<select id="performanceSort"><option value="winsPct">Win %</option><option value="topPct">Top 3 %</option><option value="wins">Total wins</option></select></label></div></div><details class="trend-method" id="trendMethod" hidden><summary>How the form score is calculated</summary><p>Finish position and distance from the winner carry most weight. Class, opposition, effective carried weight, finishing comments and late-race incidents refine each score. Missing evidence is treated neutrally. At least six recorded starts in the same race type are needed.</p></details><div id="pastList"></div>
 </div>
 <div id="notesPanel" role="tabpanel" hidden>
  <div class="section-head"><div><h2>My notes</h2><p>Newest first · Date and time recorded</p></div><div class="filters"><label class="sr-only" for="notesFilter">Filter horse</label><select id="notesFilter"></select></div></div>
@@ -1131,7 +1257,13 @@ const colourNames={b:'Bay',ch:'Chestnut',br:'Brown',gr:'Grey',bl:'Black','gr/ro'
 const reasonNames={Fell:'F',UnseatedRider:'UR',PulledUp:'PU',BroughtDown:'BD',Refused:'R',RanOut:'RO',SlippedUp:'SU',Disqualified:'DSQ',NonRunner:'NR'};
 const initial=s=>clean(s).split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'H';
 const idOf=p=>String(p?.horse_reference?.id??'');
-function normaliseSummary(p){return {id:idOf(p),name:clean(p.name),age:p.age??null,sex:sexNames[p.sex?.type]||p.sex?.type||'',colour:colourNames[p.colour]||titleCase(p.colour),foaled:p.foaled||'',slug:p.slug||''}}
+function safeHorsePhoto(v){
+ const text=clean(typeof v==='object'?v?.url||v?.src:v);
+ if(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(text)&&text.length<180000)return text;
+ return /^https:\/\/[A-Za-z0-9.-]+(?::443)?\/[^\s<>"']{1,1400}$/.test(text)?text:'';
+}
+function providerHorsePhoto(p){return safeHorsePhoto(p.photo_url||p.horse_photo_url||p.image_url||p.photo||p.image)}
+function normaliseSummary(p){return {id:idOf(p),name:clean(p.name),age:p.age??null,sex:sexNames[p.sex?.type]||p.sex?.type||'',colour:colourNames[p.colour]||titleCase(p.colour),foaled:p.foaled||'',slug:p.slug||'',sourcePhoto:providerHorsePhoto(p)}}
 function validHorse(h){return h&&typeof h.id==='string'&&typeof h.name==='string'&&h.id.length<100}
 let saved;
 try{saved=JSON.parse(localStorage.getItem(STORAGE)||'null')}catch{}
@@ -1139,6 +1271,8 @@ let state={horses:Array.isArray(saved?.horses)?saved.horses.filter(validHorse):[
 let horseSort=saved?.horseSortVersion===2&&['added','alpha','last','next'].includes(saved?.horseSort)?saved.horseSort:'alpha',searchOpen=false,searchQuery='',activeTab='horses',isRefreshing=false,openHorse=null,searchItems=[],searchToken=0,searchBusy=false,searchError='',searchVisible=8,searchTotal=0,notesEdit=null;
 const noteDrafts=new Map(),profileCache=new Map(),trackTokens=new Map(),raceHorseRecords=new Map(),todayRaceDetails=new Map();
 let inlineNote=null;
+let favouritesOnly=saved?.favouritesOnly===true,collectionOpen=saved?.collectionOpen!==false,collectionId='',collectionHorses=[],collectionMarkup='',photoTarget='';
+let pastView=['latest','best','up'].includes(saved?.pastView)?saved.pastView:'latest',performanceType='',performancePeriod='career',performanceSort='winsPct';
 const hiddenRunnerOpen=new Set(),pastExpanded=new Set(),runnerExpanded=new Set(),raceDayCache=new Map(),horseExpanded=new Set(),noteExpanded=new Set(),runnerFormOpen=new Set(),runnerFormMore=new Set(),runnerFormFilters=new Map(),runnerProfiles=new Map();
 let raceFocus=null,justAddedId=null;
 let selectedRaceDate=todayKey(),raceDayMode='today',raceDayToken=0;
@@ -1148,7 +1282,7 @@ const TODAY_STORAGE='heaths-picks-today-v1',TODAY_TTL=5*60*1000;
 try{const c=JSON.parse(localStorage.getItem(TODAY_STORAGE)||'null');if(c?.date===todayKey()&&Array.isArray(c.meetings)){todayData=c;raceDayCache.set(c.date,c)}}catch{}
 const cachedRaces=new Map();
 const refreshTTL=60*60*1000;
-function save(){try{localStorage.setItem(STORAGE,JSON.stringify({...state,horseSort,horseSortVersion:2}))}catch{toast('Storage is full or unavailable. Export a backup to keep your notes.')}}
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify({...state,horseSort,horseSortVersion:2,favouritesOnly,collectionOpen,pastView}));return true}catch{toast('Storage is full or unavailable. Export a backup to keep your notes.');return false}}
 function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').hidden=true,4000)}
 function findHorse(id){return state.horses.find(h=>h.id===String(id))}
 function markClass(h){return h?(h.favourite?' favourite-mark':' saved-mark'):''}
@@ -1231,7 +1365,7 @@ function fullMargins(ride,field){
 function goingKey(v){
  const s=clean(v).toLowerCase().replace(/[-–—]/g,' ').replace(/\s+/g,' ').trim();
  if(!s||/^(not listed|unknown|tbc|to be confirmed|n\/a|—)$/.test(s))return '';
- const m=s.match(/^(standard to slow|standard to fast|good to firm|good to soft|good to yielding|yielding to soft|yielding to heavy|very soft|standard|good|firm|soft|heavy|yielding|slow|fast)\b/);
+ const m=s.match(/^(standard to slow|standard to fast|good to firm|good to soft|good to yielding|yielding to soft|yielding to heavy|soft to heavy|very soft|standard|good|firm|hard|soft|heavy|yielding|slow|fast)\b/);
  return m?m[1]:s.replace(/\s*\(.*$/,'').trim();
 }
 function goingPhrase(v){const raw=clean(v).toLowerCase(),base=goingKey(v);if(!base)return 'the reported ground';// primary going plus place-specific qualifiers
@@ -1239,6 +1373,44 @@ function goingPhrase(v){const raw=clean(v).toLowerCase(),base=goingKey(v);if(!ba
  return base+' ground'+(rest&&/in places|patches/.test(rest)?' ('+rest.replace(/^[-–\s]+/,'')+')':'')
 }
 
+const goingBands={'hard':0,'firm':1,'good to firm':2,'good':3,'good to yielding':3.5,'good to soft':4,'yielding':4,'yielding to soft':4.5,'soft':5,'very soft':5.5,'soft to heavy':5.5,'yielding to heavy':5.5,'heavy':6,'fast':1,'standard to fast':2,'standard':3,'standard to slow':4,'slow':5};
+function goingProfile(value){
+ const text=clean(value).toLowerCase().replace(/[-–—]/g,' ').replace(/\s+/g,' '),primary=goingKey(value);
+ if(!(primary in goingBands))return null;
+ const surface=/standard|^slow$|^fast$/.test(primary)?'aw':'turf';
+ const terms=[...text.matchAll(/\b(standard to slow|standard to fast|good to firm|good to soft|good to yielding|yielding to soft|yielding to heavy|soft to heavy|very soft|standard|good|firm|hard|soft|heavy|yielding|slow|fast)\b/g)].map(m=>m[1]);
+ const bands=[...new Set([primary,...terms].filter(x=>x in goingBands&&(/standard|^slow$|^fast$/.test(x)?'aw':'turf')===surface))];
+ return {primary,surface,bands,values:bands.map(b=>goingBands[b])};
+}
+function goingSimilarity(a,b){
+ const x=goingProfile(a),y=goingProfile(b);if(!x||!y||x.surface!==y.surface)return 0;
+ if(x.primary===y.primary)return 1;
+ if(x.bands.some(v=>y.bands.includes(v)))return .88;
+ const d=Math.min(...x.values.flatMap(v=>y.values.map(w=>Math.abs(v-w))));
+ return d===0?.86:d<=.5?.75:d<=1?.52:0;
+}
+function groundAssessment(runs,target){
+ const now=goingProfile(target);if(!now)return {kind:'unknown',text:'',impact:0};
+ const known=runs.filter(r=>goingProfile(r.going)?.surface===now.surface),similar=known.map((r,i)=>({r,i,match:goingSimilarity(r.going,target)})).filter(x=>x.match>0),strong=similar.filter(x=>closeRun(x.r)||x.r.position>0&&x.r.position<=3&&gapForRun(x.r)==null);
+ const proven=strong.filter(x=>x.match>=.75),exact=similar.filter(x=>x.match>=.75),bad=exact.filter(x=>poorRun(x.r));
+ const recent=similar.slice(0,8),total=recent.reduce((a,x,i)=>a+x.match/(1+i*.2),0),merit=total?recent.reduce((a,x,i)=>a+(runMerit(x.r)??.5)*x.match/(1+i*.2),0)/total:null;
+ let impact=merit==null?0:(merit-.5)*.10*Math.min(1,total/2.5),kind='context',text='';
+ const best=proven[0]||strong[0],won=strong.some(x=>x.r.position===1),convincing=won||strong.length>=2;
+ if(bad.length>=3&&bad.length>proven.length*2&&proven.length){kind='context';text='Mixed form on ground similar to today’s '+now.primary+' going.';impact=0}
+ else if(convincing&&best){
+  const historical=goingProfile(best.r.going),overlap=best.match>=.75,primaryDiff=now.values[0]-historical.values[0];
+  const solidPrimary=strong.some(x=>goingProfile(x.r.going)?.primary===now.primary);
+  const label=historical.primary;
+  if(solidPrimary){kind='positive';text='Has shown good form on '+now.primary+' ground.'}
+  else if(overlap){kind='positive';text='Previous '+label+' form suggests today’s '+(now.bands.length>1?'mixed ground':'going')+' should suit.';if(primaryDiff<=-.5&&!solidPrimary)text+=now.bands.length>1?' May prefer it slightly softer if the ground dries.':' May prefer conditions a little softer.'}
+  else{kind='context';text='Previous '+label+' form is encouraging, though today’s '+now.primary+' ground is '+(primaryDiff<0?'firmer':'softer')+'.';if(primaryDiff<0&&strong.length>=2)text+=' May prefer it a little softer.';impact*=.65}
+ }else if(bad.length>=3&&!proven.length){kind='negative';text='Has struggled repeatedly on ground similar to today’s '+now.primary+' going.'}
+ else if(!similar.length){kind='untested';text=known.length?'Suitability for '+now.primary+' ground remains untested.':'No recorded going form to judge today’s ground.';impact=0}
+ else if(best){const hist=goingProfile(best.r.going);kind='context';text='A previous run on '+hist.primary+' ground offers some encouragement.'}
+ // A limited number of poor runs on adjacent ground is not proof of a dislike.
+ if(kind!=='negative'&&impact<0)impact=0;
+ return {kind,text,impact,similar:similar.length,proven:proven.length};
+}
 function sameCourse(a,b){return !!(a?.course&&b?.course&&clean(a.course).toLowerCase()===clean(b.course).toLowerCase())}
 function sameType(a,b){return !!(typeKey(a?.type)&&typeKey(a.type)===typeKey(b?.type))}
 function nearTrip(a,b,tolerance=110){const d=distanceYards(a?.distance),e=distanceYards(b?.distance);return d!==null&&e!==null&&Math.abs(d-e)<=tolerance}
@@ -1416,7 +1588,7 @@ function oppositionChange(now,prior,comparison){
  const material=diff!=null&&Math.abs(diff)>=4,formMaterial=form!=null&&Math.abs(form)>=.13;
  let text='',tone='context',impact=0;
  if(material){
-  const higher=diff>0,ratings='average opponent OR '+Math.round(prior.avgOR)+' to '+Math.round(now.avgOR)+' ('+(diff>0?'+':'')+Math.round(diff)+' pts)';
+  const higher=diff>0,ratings='average opponent OR '+Math.round(prior.avgOR)+' to '+Math.round(now.avgOR)+' ('+(diff>0?'+':'')+(Math.round(now.avgOR)-Math.round(prior.avgOR))+' pts)';
   if(formMaterial&&Math.sign(form)!==Math.sign(diff)){text='Faces '+(higher?'higher':'lower')+'-rated rivals ('+ratings+'), but their recent form is '+(form<0?'weaker':'stronger');impact=form<0?.015:-.015}
   else if(formMaterial){text='Faces '+(higher?'stronger':'weaker')+' opposition ('+ratings+')';tone=higher?'negative':'positive';impact=higher?-.065:.065}
   else {text='Faces '+(higher?'higher':'lower')+'-rated opposition ('+ratings+')'+(now.higherWeak>=2?', although several higher-rated rivals have been struggling':' on paper');impact=higher?-.025:.025}
@@ -1538,8 +1710,9 @@ function composeFormInsight({recent,entry,comparable,tags,strongest,themes,chang
   if(meta.handicapTrend&&!meta.claimHistory)point(116,meta.handicapTrend.text,meta.handicapTrend.kind==='ahead'?'positive':'negative','handicapTrend');
   if(meta.oppositionChange?.text)point(110,meta.oppositionChange.text,meta.oppositionChange.tone,'opposition');
 
-  if(has('Struggles on this going'))point(106,'The main concern is '+goingPhrase(entry.going)+', which has not suited it before','negative','ground','The main concern');
-  if(has('Ground untested'))point(100,(last.position>0&&(won||latestClose)?'Suitability for '+goingKey(entry.going)+' ground remains untested':'Needs to improve, with limited evidence of suitability for '+goingKey(entry.going)+' ground'),'context','ground');
+  if(meta.groundFit?.text){
+   const g=meta.groundFit;point(g.kind==='negative'?106:g.kind==='positive'?102:g.kind==='untested'?100:94,g.text,g.kind==='positive'?'positive':g.kind==='negative'?'negative':'context','ground');
+  }
   if(has('Struggled at this class'))point(98,'It has yet to show convincing form at this level or higher','negative','class');
   if(has('Last year’s winner'))point(99,'It also won last year’s running of this race','positive','course');
   if(courseDistance&&!latestCourse)point(96,'An earlier win over this course and distance is another positive','positive','course');
@@ -1547,7 +1720,7 @@ function composeFormInsight({recent,entry,comparable,tags,strongest,themes,chang
   if(has('Struggles at distance'))point(94,'Previous runs over this distance have been disappointing','negative','trip');
   if(has('Poor at this course'))point(90,'Its previous appearances here have been disappointing','negative','course');
   if(combo)point(96,'The trainer also has a good record here, reinforcing the horse’s course form','positive','trainerRecord');
-  if(ground)point(81,'Has performed well on '+goingKey(entry.going)+' ground previously','positive','ground');
+
   if(ability&&!used.has('class')){const earlier=comparable.find(x=>x!==last&&classLevel(x)!=null&&classLevel(x)<=meta.currentClass&&(closeRun(x)||x.position>0&&x.position<=3&&gapForRun(x)==null));if(earlier)point(83,'Earlier form at this level is encouraging'+(earlier.position===1?', including a win':', including a '+ordinal(earlier.position)+'-place finish'),'positive','class')}
  }else{
   if(meta.claimHistory)point(116,meta.claimHistory.text,'context','claimHistory');
@@ -1613,15 +1786,15 @@ function assessForm(h,entry=null,context={}){
   if(targetType&&!comparable.length)add('negative','New race type','Has no recorded '+targetType.toLowerCase()+' races, so it is hard to judge how it will cope.',-.13,97);
   else if(targetType){const sameRecent=comparable.slice(0,6),q=weightedMerit(sameRecent);if(q!=null)score+=(q-.5)*.10;if(sameRecent.length>=2&&countTop(sameRecent)>=Math.ceil(sameRecent.length/2))add('positive','Suits race type','In '+targetType.toLowerCase()+' races it '+statsSentence(sameRecent)+'.',0,69);else if(sameRecent.length>=3&&countTop(sameRecent)===0&&!sameRecent.some(closeRun))add('negative','Poor at race type','Its recent '+targetType.toLowerCase()+' results give little evidence of competitiveness.',0,82)}
   const courses=comparable.filter(x=>sameCourse(x,entry)),trips=comparable.filter(x=>nearTrip(x,entry,220)),cd=comparable.filter(x=>sameCourse(x,entry)&&nearTrip(x,entry,110)),cdWins=countWin(cd),courseWins=countWin(courses);
-  const fitGoing=goingKey(entry.going),goings=fitGoing?comparable.filter(x=>goingKey(x.going)===fitGoing):[];
+  const fitGoing=goingKey(entry.going),groundFit=groundAssessment(comparable,entry.going);meta.groundFit=groundFit;
   const support=(rs,weight)=>rs.length?((weightedMerit(rs.slice(0,6))??.5)-.5)*weight*Math.min(1,rs.length/3):0;
-  score+=support(courses,.10)+support(trips,.085)+support(goings,.10)+support(cd,.075);
+  score+=support(courses,.10)+support(trips,.085)+groundFit.impact+support(cd,.075);
   if(cdWins)add('positive','Course & distance winner','Has won at '+entry.course+' over about this distance'+(cd.some(x=>x.position===1&&!recent.includes(x))?', including older races.':'.'),Math.min(cdWins,3)*.025,96);
   else if(courseWins)add('positive','Course winner','Has won at '+entry.course+', but not over about this distance.',.025,80);
   else if(courses.length>=3&&countTop(courses)===0&&!courses.some(closeRun))add('negative','Poor at this course','Previous appearances here have not produced a competitive result.',0,82);
   else if(courses.length)add('context','Course experience','At this course it '+statsSentence(courses)+'.',0,49);
   if(trips.length&&!cdWins){const well=trips.length>=3&&trips.filter(x=>closeRun(x)||gapForRun(x)==null&&x.position>0&&x.position<=3).length>=Math.max(2,Math.ceil(trips.length/2)),poor=trips.length>=3&&countTop(trips)===0&&!trips.some(closeRun);add(well?'positive':poor?'negative':'context',well?'Suits distance':poor?'Struggles at distance':'Distance experience','Over about this distance it '+statsSentence(trips)+'.',0,well||poor?79:40)}
-  if(fitGoing){if(goings.length){const well=goings.length>=3&&goings.filter(x=>closeRun(x)||gapForRun(x)==null&&x.position>0&&x.position<=3).length>=Math.max(2,Math.ceil(goings.length/2)),poor=goings.length>=3&&countTop(goings)===0&&!goings.some(closeRun);add(well?'positive':poor?'negative':'context',well?'Suits the going':poor?'Struggles on this going':'Going experience','On '+goingPhrase(entry.going)+', it '+statsSentence(goings)+(well?', a good sign.':poor?', giving little reason to expect an improvement on this ground.':'; there is limited evidence.'),0,well||poor?85:45)}else add('context','Ground untested','Has no recorded runs on this reported going.',0,63)}
+  if(fitGoing&&groundFit.text)add(groundFit.kind==='positive'?'positive':groundFit.kind==='negative'?'negative':'context',groundFit.kind==='positive'?'Suits the going':groundFit.kind==='negative'?'Struggles on this going':groundFit.kind==='untested'?'Ground untested':'Going experience',groundFit.text,0,groundFit.kind==='negative'?106:groundFit.kind==='positive'?101:80);
   const targetClass=classLevel(entry),sameRecent=recent.filter(x=>!targetType||sameType(x,entry)),known=sameRecent.filter(x=>classLevel(x)!=null),atLevel=targetClass!=null?known.filter(x=>classLevel(x)<=targetClass):[],sameClass=targetClass!=null?known.filter(x=>classLevel(x)===targetClass):[];
   const steppingUp=targetClass!=null&&known.length>0&&known.every(x=>classLevel(x)>targetClass);
   const sameClassFilter=x=>targetClass!=null&&classLevel(x)===targetClass;
@@ -1784,7 +1957,7 @@ function raceData(id){if(!id)return Promise.resolve(null);if(cachedRaces.has(id)
 function simplify(r){return {raceId:String(r.race_id??''),date:r.date||'',time:r.time||'',course:r.course_name||'',courseCode:r.course_shortcode||'',country:typeof r.country==='string'?r.country:r.country?.long_name||r.course_country?.long_name||'',countryCode:r.country?.short_name||r.course_country?.short_name||'',distance:r.distance||'',type:titleCase(r.run_type),weight:r.weight_in_stone||r.weight||'',...sourceWeights(r),position:r.position==null?null:Number(r.position),reason:r.casualty?.reason||'',runnerCount:r.runner_count??null,rating:r.or??r.bha??null,raceClass:r.race_class||'',raceName:r.race_name||'',handicap:handicapValue(r),going:r.going||'',jockey:jockeyName(r),finishDistance:r.finish_distance||'',margin:marginText(r.finish_distance),commentary:clean(r.ride_description),trainer:typeof r.trainer==='string'?r.trainer:r.trainer?.name||r.trainer_name||'',winningMargin:validNum(r.winning_margin),beatenMargin:validNum(r.beaten_margin),stage:'',status:''}}
 function enrich(r,race,id){if(!race)return r;const summary=race.race_summary||{},ride=(race.rides||[]).find(x=>idOf(x.horse)===id);r.course=summary.course_name||r.course;r.time=summary.time||r.time;r.date=summary.date||r.date;r.raceName=summary.name||r.raceName;r.distance=summary.distance||r.distance;r.going=summary.going||r.going;r.runnerCount=summary.ride_count??r.runnerCount;r.raceClass=summary.race_class||r.raceClass;r.ageRestriction=summary.age||'';r.surface=titleCase(summary.course_surface?.surface);r.handicap=typeof summary.has_handicap==='boolean'?summary.has_handicap:handicapValue(r);r.courseCode=summary.course_shortcode||r.courseCode;r.stage=summary.race_stage||'';r.firstPrize=race.prizes?.prize?.find(x=>x.position===1)?.prize||'';if(ride){r.jockey=ride.jockey?.name||r.jockey;r.weight=ride.handicap||r.weight;Object.assign(r,sourceWeights(ride,true));r.winContext=raceWinContext(ride,race.rides,r);r.rating=ride.official_rating??r.rating;r.draw=ride.draw_number??null;r.cloth=ride.cloth_number??null;r.status=ride.ride_status||'';r.finishDistance=ride.finish_distance||'';r.margin=rideMargin(ride,race.rides||[]);r.commentary=clean(ride.ride_description)||r.commentary;r.trainer=ride.trainer?.name||r.trainer;r.sourceComment=sourcePlain(ride.commentary);Object.assign(r,Object.fromEntries(Object.entries(fullMargins(ride,race.rides||[])).filter(([k,v])=>v!=null)));r.silk=validSilk(ride.silk_filename);r.previousSilk=validSilk(ride.previous_silk_filename);}r.opposition=opponentField(race.rides||[],id,{...r,date:summary.date||r.date,time:summary.time||r.time});r.field=(race.rides||[]).map(x=>({name:x.horse?.name||'',id:idOf(x.horse),jockey:x.jockey?.name||'',trainer:x.trainer?.name||'',weight:x.handicap||'',rating:x.official_rating??null,status:x.ride_status||'',silk:validSilk(x.silk_filename),previousSilk:validSilk(x.previous_silk_filename)})).filter(x=>x.name);return r}
 function profileData(id,allowCache=true){const cached=profileCache.get(id);if(allowCache&&cached&&Date.now()-cached.at<5*60*1000)return cached.promise;const promise=getJSON('/horse/'+encodeURIComponent(id)).catch(e=>{profileCache.delete(id);throw e});profileCache.set(id,{at:Date.now(),promise});return promise}
-async function loadHorse(id,base,allowCache=false){const p=await profileData(id,allowCache);if(!p?.name||idOf(p)!==id)throw Error('Horse record is not available');const h={...normaliseSummary(p),owner:typeof p.owner==='string'?p.owner:p.owner?.name||'',trainer:p.trainer?.name||'',sire:p.sire?.name||'',dam:p.dam?.name||'',runs:(p.previous_results||[]).map(simplify).sort(orderRuns),entries:(p.future_entries||[]).map(simplify).filter(inFuture).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),updatedAt:new Date().toISOString(),error:'',enrichmentPending:false};
+async function loadHorse(id,base,allowCache=false){const p=await profileData(id,allowCache);if(!p?.name||idOf(p)!==id)throw Error('Horse record is not available');const h={...normaliseSummary(p),collectionPhoto:safeHorsePhoto(base?.collectionPhoto),sourcePhoto:providerHorsePhoto(p)||safeHorsePhoto(base?.sourcePhoto),owner:typeof p.owner==='string'?p.owner:p.owner?.name||'',trainer:p.trainer?.name||'',sire:p.sire?.name||'',dam:p.dam?.name||'',runs:(p.previous_results||[]).map(simplify).sort(orderRuns),entries:(p.future_entries||[]).map(simplify).filter(inFuture).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),updatedAt:new Date().toISOString(),error:'',enrichmentPending:false};
  // The public profile does not always include jockeys or race conditions. Use the matching public race card for recent rides and future entries.
  const jobs=h.entries.map(async r=>{enrich(r,await raceData(r.raceId),id)});
  await Promise.allSettled(jobs);await batchMap(h.runs.slice(0,12),async r=>{enrich(r,await raceData(r.raceId),id);delete r.field});h.entries=h.entries.filter(inFuture).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));Object.assign(h,silkFromRuns({...base,...h}),{silksCheckedAt:new Date().toISOString()});return h}
@@ -1805,7 +1978,7 @@ function raceNotesFor(raceId,id){return [...state.raceNotes,...state.notes].filt
 function allHorseNotes(id){return state.notes.filter(n=>n.horseId===id).sort((a,b)=>b.createdAt.localeCompare(a.createdAt))}
 function combinedNotes(raceId,id){const specific=raceNotesFor(raceId,id),seen=new Set(specific.map(n=>n.id));return [...specific,...allHorseNotes(id).filter(n=>!seen.has(n.id))]}
 function flagMark(flag,withLabel=true){return flag?'<span class="bookmark blue"><span class="flag-icon" aria-hidden="true">⚑</span>'+(withLabel?'<span>Race flag</span>':'<span class="sr-only">Race flag</span>')+'</span>':''}
-function favouriteButton(h){return '<button type="button" class="favourite-button '+(h.favourite?'gold':'green')+'" data-favourite="'+attr(h.id)+'" aria-pressed="'+Boolean(h.favourite)+'" aria-label="'+attr((h.favourite?'Unstar ':'Star ')+h.name)+'" title="'+(h.favourite?'Remove from favourites':'Add to favourites')+'">'+bookmark(h,true)+'<span class="star-action" aria-hidden="true">'+(h.favourite?'★':'☆')+'</span></button>'}
+function favouriteButton(h){return '<button type="button" class="favourite-button '+(h.favourite?'gold':'green')+'" data-favourite="'+attr(h.id)+'" aria-pressed="'+Boolean(h.favourite)+'" aria-label="'+attr((h.favourite?'Unstar ':'Star ')+h.name)+'" title="'+(h.favourite?'Remove from favourites':'Add to favourites')+'">'+(h.favourite?bookmark(h,true):'<span class="bookmark green"><span class="bookmark-icon star-empty" aria-hidden="true">☆</span><span>Saved</span></span>')+'</button>'}
 function noteListCompact(notes,context=''){return notes.length?'<div class="compact-notes">'+notes.map(n=>'<div class="compact-note"><div class="compact-note-date">'+esc(stampText(n.createdAt))+(n.raceId?' · Race note'+(n.raceCourse?' · '+esc(n.raceCourse):'')+(n.raceDate?' · '+esc(dateText(n.raceDate)):''):'')+'</div><p>'+esc(n.text)+'</p></div>').join('')+'</div>':'<p class="muted">No notes yet.</p>'}
 function notesDisclosure(id,context){const notes=allHorseNotes(id),key=context+':'+id;if(!notes.length)return '';return '<div class="notes-disclosure"><button class="text-toggle" type="button" data-horse-notes="'+attr(key)+'" data-note-horse="'+attr(id)+'" aria-expanded="'+noteExpanded.has(key)+'">Notes ('+notes.length+') <span class="caret" aria-hidden="true"></span></button>'+(noteExpanded.has(key)?'<div class="notes-box">'+noteListCompact(notes)+'<button class="btn secondary small" data-add-note="'+attr(id)+'">Add note</button></div>':'')+'</div>'}
 function promoteRaceNotes(id){const promotion=state.raceNotes.filter(n=>n.horseId===id),existing=new Set(state.notes.map(n=>n.id));state.notes.push(...promotion.filter(n=>!existing.has(n.id)));state.raceNotes=state.raceNotes.filter(n=>n.horseId!==id)}
@@ -1912,17 +2085,70 @@ function render(){
 function empty(icon,title,message,button=''){return '<div class="empty" style="grid-column:1/-1"><h3>'+esc(title)+'</h3>'+(message?'<p>'+esc(message)+'</p>':'')+button+'</div>'}
 function itemField(name,value){return '<div class="field"><dt>'+esc(name)+'</dt><dd>'+readable(value)+'</dd></div>'}
 function gridField(name,value){return '<div class="gridfield"><dt>'+esc(name)+'</dt><dd>'+readable(value)+'</dd></div>'}
+function collectionStats(h){
+ const runs=usableRuns(h.runs),wins=runs.filter(r=>r.position===1),highest=wins.filter(r=>classLevel(r)!=null).sort((a,b)=>classLevel(a)-classLevel(b))[0],latest=runs.find(r=>ratingNum(r.rating)!=null);
+ const groups=[...new Set(runs.map(r=>typeKey(r.type)).filter(Boolean))].map(type=>({type,rows:runs.filter(r=>typeKey(r.type)===type)})).sort((a,b)=>countWin(b.rows)-countWin(a.rows)||b.rows.length-a.rows.length);
+ const preferred=groups.find(g=>countWin(g.rows)>=2)||groups[0],formRuns=preferred?.rows||runs;
+ const groundGroups=[...new Set(formRuns.map(r=>goingKey(r.going)).filter(Boolean))].map(g=>({g,rs:formRuns.filter(r=>goingKey(r.going)===g)})).filter(x=>x.rs.length>=2).sort((a,b)=>(weightedMerit(b.rs.slice(0,6))??0)-(weightedMerit(a.rs.slice(0,6))??0));
+ const tripGroups=[...new Set(formRuns.map(r=>distanceYards(r.distance)).filter(x=>x!=null))].map(d=>({d,rs:formRuns.filter(r=>Math.abs((distanceYards(r.distance)??-9999)-d)<=110)})).filter(x=>x.rs.length>=2&&x.rs.some(closeRun)).sort((a,b)=>countWin(b.rs)-countWin(a.rs)||b.rs.length-a.rs.length);
+ const bestGround=groundGroups.find(x=>x.rs.some(closeRun)),bestTrip=tripGroups[0]?.rs[0]?.distance;
+ return {runs,wins:wins.length,top:countTop(runs),highest,latest,preferred:preferred?.type||'',bestGround:bestGround?.g||'',bestTrip:bestTrip||''};
+}
+function collectionCard(h){
+ const st=collectionStats(h),last=st.runs[0],j=jockeySummary(h),photo=safeHorsePhoto(h.collectionPhoto)||safeHorsePhoto(h.sourcePhoto),silks=horseSilk(h),hasPhoto=!!photo,cardClass=h.favourite?' gold-edition':'',info=[h.age?h.age+'yo':'',h.colour,h.sex].filter(Boolean).join(' · ');
+ const bio=[h.sire?'Sire: '+h.sire:'',h.dam?'Dam: '+h.dam:''].filter(Boolean).join(' · ');
+ const achievement=st.highest?'Class '+classLevel(st.highest)+' winner':st.wins?'Race winner':st.runs.length?'Recorded form':'New to the stable';
+ const summary=last?latestResultText(last).replace(/^./,c=>c.toUpperCase())+'.':'No race history listed yet.';
+ const field=(k,v)=>'<div><span>'+esc(k)+'</span><b>'+esc(v||'Not listed')+'</b></div>';
+ return '<article class="collection-card'+cardClass+'" data-collection-id="'+attr(h.id)+'"><div class="collector-top"><button class="collector-name" type="button" data-detail="'+attr(h.id)+'"><span>'+esc(h.name)+'</span><small>'+esc(info||'Horse profile')+'</small></button>'+favouriteButton(h)+'</div><button type="button" class="collector-art" data-detail="'+attr(h.id)+'" aria-label="'+attr('Open '+h.name+' profile')+'">'+(hasPhoto?'<img class="collector-photo" loading="lazy" decoding="async" src="'+attr(photo)+'" alt="'+attr(h.name)+'" referrerpolicy="no-referrer">':'')+'<div class="collector-silk-art"'+(hasPhoto?' hidden':'')+'>'+(silks?silks+'<span class="collector-monogram" hidden>'+esc(initial(h.name))+'</span>':'<span class="collector-monogram">'+esc(initial(h.name))+'</span>')+'<span>'+(silks?'Racing silks':'No photo available')+'</span></div><span class="collector-achievement">'+esc(achievement)+'</span></button><div class="collector-stats"><div><span>Rating</span><b>'+esc(st.latest?.rating??'—')+'</b></div><div><span>Wins / runs</span><b>'+st.wins+' / '+st.runs.length+'</b></div><div><span>Top 3</span><b>'+(st.runs.length?Math.round(100*st.top/st.runs.length)+'%':'—')+'</b></div></div><div class="collector-fields">'+field('Trainer',h.trainer)+field('Owner',h.owner)+field('Regular jockey',j.name)+field('Race type',st.preferred)+(st.bestGround?field('Best recorded going',st.bestGround):'')+(st.bestTrip?field('Successful distance',st.bestTrip):'')+'</div>'+(bio?'<p class="collector-breeding">'+esc(bio)+'</p>':'')+'<p class="collector-summary">'+esc(summary)+'</p><div class="collector-bottom"><span>'+(h.addedAt?'Added '+esc(dateText(h.addedAt.slice(0,10))):'My Stable')+'</span><button type="button" class="text-toggle collector-photo-action" data-collection-photo="'+attr(h.id)+'">'+(h.collectionPhoto?'Change photo':'Add photo')+'</button>'+(h.collectionPhoto?'<button type="button" class="text-toggle" data-remove-photo="'+attr(h.id)+'">Remove photo</button>':'')+'</div></article>';
+}
+function collectionCards(){return Array.from($('stableAlbumRail').querySelectorAll?.('[data-collection-id]')||[])}
+function updateCollectionCounter(){
+ const rail=$('stableAlbumRail'),cards=collectionCards(),count=collectionHorses.length;if(!count){$('collectionCount').textContent='0 of 0';$('collectionPrev').disabled=true;$('collectionNext').disabled=true;return}
+ let index=Math.max(0,collectionHorses.findIndex(h=>h.id===collectionId));
+ if(cards.length&&rail.clientWidth>0){const pos=rail.scrollLeft||0,origin=cards[0].offsetLeft;let best=Infinity;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft-origin-pos);if(d<best){best=d;index=i}});collectionId=collectionHorses[index]?.id||''}
+ $('collectionCount').textContent=(index+1)+' of '+count;
+ $('collectionPrev').disabled=cards.length?rail.scrollLeft<=2:index===0;
+ $('collectionNext').disabled=cards.length?rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-3:index>=count-1;
+}
+function moveCollection(delta,animate=true){
+ const rail=$('stableAlbumRail'),cards=collectionCards(),index=Math.max(0,collectionHorses.findIndex(h=>h.id===collectionId)),next=Math.max(0,Math.min(collectionHorses.length-1,index+delta));
+ if(!collectionHorses.length)return;collectionId=collectionHorses[next].id;
+ if(cards[next]&&cards[0]){const left=cards[next].offsetLeft-cards[0].offsetLeft;if(rail.scrollTo)rail.scrollTo({left,behavior:animate?'smooth':'auto'});else rail.scrollLeft=left;if(!animate)updateCollectionCounter()}
+ else updateCollectionCounter();
+}
+function renderCollection(list){
+ const rail=$('stableAlbumRail'),section=$('stableCollection'),oldId=collectionId,oldLeft=rail.scrollLeft||0;
+ $('stableTotal').textContent=state.horses.length;$('stableFaves').textContent=state.horses.filter(h=>h.favourite).length;$('stableEntered').textContent=state.horses.filter(h=>entries(h).length).length;
+ $('favouritesOnly').checked=favouritesOnly;section.hidden=!state.horses.length;collectionHorses=list.slice();
+ $('collectionToggle').setAttribute('aria-expanded',String(collectionOpen));$('collectionToggleLabel').textContent=collectionOpen?'Collapse':'Expand';$('collectionContent').hidden=!collectionOpen;
+ if(!collectionOpen||!state.horses.length){return}
+ const selected=list.findIndex(h=>h.id===oldId);collectionId=list[selected>=0?selected:0]?.id||'';
+ const html=list.length?list.map(collectionCard).join(''):'<p class="collection-empty">No horses match the current filters.</p>';
+ if(collectionMarkup!==html){collectionMarkup=html;rail.innerHTML=html;const cards=collectionCards(),restore=()=>{if(cards.length){const idx=Math.max(0,list.findIndex(h=>h.id===collectionId));rail.scrollLeft=cards[idx].offsetLeft-cards[0].offsetLeft}else rail.scrollLeft=selected>=0?oldLeft:0;updateCollectionCounter()};restore()}
+ else updateCollectionCounter();
+}
+async function setCollectionPhoto(id,file){
+ const h=findHorse(id);if(!h||!file||!/^image\//.test(file.type))return;
+ try{
+  const blob=URL.createObjectURL(file);let img;
+  try{img=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=blob})}finally{URL.revokeObjectURL(blob)}
+  const canvas=document.createElement('canvas'),ratio=Math.min(1,440/Math.max(img.naturalWidth,img.naturalHeight));canvas.width=Math.max(1,Math.round(img.naturalWidth*ratio));canvas.height=Math.max(1,Math.round(img.naturalHeight*ratio));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  let jpg=canvas.toDataURL('image/jpeg',.76);if(jpg.length>110000)jpg=canvas.toDataURL('image/jpeg',.50);if(jpg.length>175000||!safeHorsePhoto(jpg))throw Error('Image too large');
+  const current=findHorse(id);if(!current)return;const old=current.collectionPhoto;current.collectionPhoto=jpg;if(!save()){current.collectionPhoto=old;return}renderHorses();toast('Photo saved for '+current.name)
+ }catch{toast('Could not use this photo. Try another image.')}
+}
 function renderHorses(){
  const filterOptions=(id,key,label)=>{
  const el=$(id),selected=el.value,names=[...new Set(state.horses.map(h=>clean(h[key])).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
  el.innerHTML='<option value="">All '+label+'</option>'+names.map(n=>'<option value="'+attr(n)+'">'+esc(n)+'</option>').join('');
  el.value=names.includes(selected)?selected:'';return el.value;
  };
- const trainer=filterOptions('horseTrainerFilter','trainer','trainers'),owner=filterOptions('horseOwnerFilter','owner','owners'),list=sortedHorses(state.horses.filter(h=>(!trainer||clean(h.trainer)===trainer)&&(!owner||clean(h.owner)===owner)));$('sortHorses').value=horseSort;$('horseSubtitle').textContent=trainer||owner?list.length+' of '+state.horses.length+' horses':list.length+' horse'+(list.length===1?'':'s')+' saved';
+ const trainer=filterOptions('horseTrainerFilter','trainer','trainers'),owner=filterOptions('horseOwnerFilter','owner','owners'),list=sortedHorses(state.horses.filter(h=>(!favouritesOnly||h.favourite)&&(!trainer||clean(h.trainer)===trainer)&&(!owner||clean(h.owner)===owner)));$('sortHorses').value=horseSort;$('horseSubtitle').textContent=trainer||owner||favouritesOnly?list.length+' of '+state.horses.length+' horses':list.length+' horse'+(list.length===1?'':'s')+' saved';renderCollection(list);
  $('horseList').innerHTML=list.length?list.map(h=>{
  const next=entries(h)[0],last=h.runs?.[0],j=jockeySummary(h),open=horseExpanded.has(h.id);
  return '<article class="card horse-card compact-card'+markClass(h)+(justAddedId===h.id?' just-added':'')+'" data-horse-card="'+attr(h.id)+'"><div class="compact-heading"><button type="button" class="compact-title" data-horse-expand="'+attr(h.id)+'" aria-expanded="'+open+'"><span class="compact-name">'+horseSilk(h)+'<strong>'+esc(h.name)+'</strong></span><span>'+esc([h.trainer||'Trainer not listed',h.age?h.age+'yo':''].filter(Boolean).join(' · '))+'</span></button>'+favouriteButton(h)+'<button class="expand-control" data-horse-expand="'+attr(h.id)+'" aria-label="'+(open?'Collapse':'Expand')+' horse details" aria-expanded="'+open+'"><span class="caret" aria-hidden="true"></span></button></div><div class="horse-race-jumps">'+raceJump(last,h,true)+raceJump(next,h,false)+'</div>'+notesDisclosure(h.id,'home')+(open?'<div class="compact-expanded"><dl class="horse-info">'+itemField('Trainer',h.trainer)+itemField('Owner',h.owner)+itemField('Recent jockey',j.name)+itemField('Latest rating',h.runs?.[0]?.rating??'Not listed')+'</dl><div class="formline"><b>Last six runs</b>'+formChips(h.runs||[])+'</div>'+(h.error?'<div class="notice warning">'+esc(h.error)+'</div>':'')+'<div class="horse-actions"><button class="btn secondary" data-detail="'+attr(h.id)+'">Horse details</button><button class="btn secondary" data-add-note="'+attr(h.id)+'">Add note</button><button class="btn danger" data-remove="'+attr(h.id)+'">Remove horse</button></div></div>':'')+'</article>'
- }).join(''):state.horses.length?empty('','No matching horses','Change or clear the trainer and owner filters.','<button class="btn secondary small" data-clear-horse-filters>Clear filters</button>'):empty('','No horses saved','Search by horse name to add a horse.');
+ }).join(''):state.horses.length?empty('','No matching horses','Change or clear the stable filters.','<button class="btn secondary small" data-clear-horse-filters>Clear filters</button>'):empty('','No horses saved','Search by horse name to add a horse.');
 }
 function prizeText(value){if(!value)return '';const m=clean(value).match(/^([\d.]+)\s*(\w+)$/);if(!m)return value;try{return new Intl.NumberFormat('en-GB',{style:'currency',currency:m[2],maximumFractionDigits:0}).format(Number(m[1]))}catch{return value}}
 function raceLink(r,past=false){let slug=s=>clean(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return 'https://www.sportinglife.com/racing/'+(past?'results':'racecards')+'/'+encodeURIComponent(r.date)+'/'+slug(r.course)+'/'+(past?'race':'racecard')+'/'+encodeURIComponent(r.raceId)+'/'+slug(r.raceName)}
@@ -1963,7 +2189,7 @@ function renderRaceInline(r,record){
  const assessment=!result&&!nr&&analysis.status!=='loading'?analysisForRunner(x,r,analysis,courseStats):null;
  const meta=[ordered.mode!=='number'&&n!=='–'?'No. '+n:'',result&&quote?'Odds '+quote:'',...weightRatingLabels(x.handicap,x.official_rating,{currentWeight:poundsLabel(weightInfo({weight:x.handicap,...sourceWeights(x,true)}).usable),currentClaim:sourceWeights(x,true).jockeyClaim,...assessment?.comparison})].filter(Boolean);
  const selected=result&&raceFocus?.id===r.raceId&&raceFocus.horseId===id;const expanded=runnerExpanded.has(r.raceId+':'+id),key=r.raceId+':'+id,description=clean(x.ride_description||x.horse?.previous_results?.find(p=>String(p.race_id)===r.raceId)?.ride_description),distance=rideMargin(x,field);
- const btns=id?'<div class="runner-actions"><button type="button" class="btn '+(saved?'added':'')+'" data-race-track="'+attr(id)+'" data-race-id="'+attr(r.raceId)+'" aria-pressed="'+Boolean(saved)+'" aria-label="'+attr((saved?'Remove ':'Add ')+name+(saved?' from':' to')+' My horses')+'" title="'+(saved?'Click to remove':'Add to My horses')+'">'+(saved?'✓ Added':'+ Add')+'</button><button type="button" class="btn flag-button '+(flag?'flagged':'')+'" data-race-flag="'+attr(id)+'" data-race-id="'+attr(r.raceId)+'" aria-pressed="'+Boolean(flag)+'">'+(flag?'⚑ Flagged':'⚑ Flag')+'</button><button type="button" class="btn secondary note-button'+(count?' has-notes':'')+'" data-race-note="'+attr(id)+'" data-race-id="'+attr(r.raceId)+'" aria-haspopup="dialog">Note'+(count?' ('+count+')':'')+'</button>'+(result?'<button type="button" class="btn secondary performance-toggle" data-runner-performance="'+attr(key)+'" aria-expanded="'+expanded+'" aria-controls="performance-'+attr(r.raceId+'-'+id)+'">'+(expanded?'Hide run':'How it ran')+' <span class="caret" aria-hidden="true"></span></button>':'<button type="button" class="btn secondary hide-runner-button" data-hide-runner="'+attr(id)+'" data-race-id="'+attr(r.raceId)+'" aria-label="Hide '+attr(name)+' from this racecard">Hide</button>')+'</div>':'<div></div>';
+ const btns=id?'<div class="runner-actions"><button type="button" class="btn '+(saved?'added':'')+'" data-race-track="'+attr(id)+'" data-race-id="'+attr(r.raceId)+'" aria-pressed="'+Boolean(saved)+'" aria-label="'+attr((saved?'Remove ':'Add ')+name+(saved?' from':' to')+' My Stable')+'" title="'+(saved?'Click to remove':'Add to My Stable')+'">'+(saved?'✓ Added':'+ Add')+'</button><button type="button" class="btn flag-button '+(flag?'flagged':'')+'" data-race-flag="'+attr(id)+'" data-race-id="'+attr(r.raceId)+'" aria-pressed="'+Boolean(flag)+'">'+(flag?'⚑ Flagged':'⚑ Flag')+'</button><button type="button" class="btn secondary note-button'+(count?' has-notes':'')+'" data-race-note="'+attr(id)+'" data-race-id="'+attr(r.raceId)+'" aria-haspopup="dialog">Note'+(count?' ('+count+')':'')+'</button>'+(result?'<button type="button" class="btn secondary performance-toggle" data-runner-performance="'+attr(key)+'" aria-expanded="'+expanded+'" aria-controls="performance-'+attr(r.raceId+'-'+id)+'">'+(expanded?'Hide run':'How it ran')+' <span class="caret" aria-hidden="true"></span></button>':'<button type="button" class="btn secondary hide-runner-button" data-hide-runner="'+attr(id)+'" data-race-id="'+attr(r.raceId)+'" aria-label="Hide '+attr(name)+' from this racecard">Hide</button>')+'</div>':'<div></div>';
  const resultContext=result&&expanded?raceWinContext(x,field,r):null;
  const raceRun=result&&expanded?'<div class="runner-performance" id="performance-'+attr(r.raceId+'-'+id)+'"><div class="performance-title">Race performance</div><p>'+esc(nr?'Non-runner':Number(x.finish_position)>0?'Finished '+ordinal(Number(x.finish_position))+(r.runnerCount?' of '+r.runnerCount:''):x.casualty?.reason?titleCase(x.casualty.reason.replace(/([a-z])([A-Z])/g,'$1 $2')):'No finishing position recorded')+(distance?' · '+distance:'')+'</p>'+(description?'<p>'+esc(description)+'</p><small>Race commentary · Sporting Life</small>':'<p class="muted">No race commentary was published for this horse.</p>')+(resultContext?'<p class="unified-insight">'+esc(resultContext.text)+'</p>':'')+'</div>':'';
  return '<div class="runner-row'+markClass(saved)+(flag?' race-flag-mark':'')+(selected?' selected-result':'')+'" data-runner-id="'+attr(id)+'"><div class="runner-pos '+(result&&!nr?outcomeClass({position:Number(x.finish_position),reason:x.casualty?.reason}):'')+'" title="'+attr(nr?'Non-runner':result?(x.casualty?.reason?titleCase(x.casualty.reason.replace(/([a-z])([A-Z])/g,'$1 $2')):finish==='–'?'Finishing position not listed':finish):ordered.mode==='odds'?'Quoted odds':'Horse number')+'">'+esc(pos)+(result&&distance?'<small class="finish-margin" title="'+attr(distance)+'">'+esc(distance)+'</small>':'')+'</div><div class="runner-main"><div class="runner-name-line"><div class="runner-name">'+silkImage(x.silk_filename,x.previous_silk_filename)+'<span>'+esc(name)+'</span></div>'+'<span class="runner-bookmarks">'+bookmark(saved,true)+flagMark(flag,true)+(selected?'<span class="selected-horse-label">Selected horse</span>':'')+'</span></div><div class="runner-connections">'+(trainer?'<span>T: '+esc(trainer)+'</span>':'')+(jockey?'<span>J: '+esc(jockey)+'</span>':'')+'</div>'+(meta.length?'<div class="runner-meta">'+esc(meta.join(' · '))+'</div>':'')+'</div>'+btns+(!result?runnerFormPanel(x,r)+runnerInsightHTML(x,r,analysis,assessment):'')+raceRun+'</div>'
@@ -1983,7 +2209,7 @@ function renderToday(){
  status.hidden=!todayLoading&&!todayError;status.className=todayError?'notice warning':'live';status.innerHTML=todayLoading?'<span class="loader"></span>Loading racecards…':todayError?esc(todayError):'';
  const detail=$('raceDetailView'),focusedView=!!raceFocus;$('raceListControls').hidden=focusedView;box.hidden=focusedView;detail.hidden=!focusedView;
  if(focusedView){
- const scroll=window.scrollY||0;const r=raceDetailData(raceFocus.seed,todayRaceDetails.get(raceFocus.id)?.data),record=todayRaceDetails.get(raceFocus.id),backLabel=raceFocus.previous?'Previous race':raceFocus.dialogId?'Horse details':({horses:'My horses',upcoming:'Upcoming',past:'Past form',today:'Racecards',notes:'My notes'})[raceFocus.origin]||'Previous screen';
+ const scroll=window.scrollY||0;const r=raceDetailData(raceFocus.seed,todayRaceDetails.get(raceFocus.id)?.data),record=todayRaceDetails.get(raceFocus.id),backLabel=raceFocus.previous?'Previous race':raceFocus.dialogId?'Horse details':({horses:'My Stable',upcoming:'Upcoming',past:'Past form',today:'Racecards',notes:'My notes'})[raceFocus.origin]||'Previous screen';
  const stage=raceStageInfo(r.stage),fact=(label,value)=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value||'TBC')+'</dd></div>';
  const detailMarkup='<article class="card focused-race-card"><div class="race-sticky-head" id="raceStickyHead"><div class="race-detail-top"><button class="btn return-origin" data-back-race-focus>Back to '+esc(backLabel)+'</button><span>'+esc(dateText(r.date||selectedRaceDate))+'</span></div><div class="focused-race-head"><div class="race-detail-title"><span class="focus-race-venue">'+esc(timeText(r.time)+' · '+(r.course||'Course TBC'))+'</span><span class="race-detail-status">'+esc(stage.label==='Scheduled'?'':stage.label)+'</span></div><h3>'+esc(r.raceName||'Race details')+'</h3><dl class="race-detail-facts">'+fact('Distance',r.distance)+fact('Class',r.raceClass?String(r.raceClass):'')+fact('Going',r.going)+fact('Type',[r.type,r.handicap?'Handicap':''].filter(Boolean).join(' · '))+fact('Runners',r.runnerCount==null?'':String(r.runnerCount))+'</dl></div></div>'+renderRaceInline(r,record||{loading:true})+'</article>';
  if(detail.innerHTML!==detailMarkup)detail.innerHTML=detailMarkup;
@@ -2051,11 +2277,71 @@ function renderUpcoming(){
  $('upcomingList').innerHTML=items.length?items.map(r=>{
  const group=r.date!==oldDate?'<div class="dategroup">'+esc(dateText(r.date))+'</div>':'';oldDate=r.date;const h=findHorse(r.horseId),insight=assessForm(h,{...r,trainer:h.trainer});
  return group+'<article class="card compact-card upcoming-compact'+markClass(h)+'"><div class="compact-heading upcoming-heading"><div class="compact-title"><span class="compact-name">'+horseSilk(h,r)+'<strong>'+esc(h.name)+'</strong></span><span>'+esc(timeText(r.time)+' · '+(r.course||'Course TBC'))+'</span></div>'+bookmark(h,true)+'</div><div class="upcoming-race-name">'+esc(r.raceName||'Race details pending')+'</div><div class="compact-race-actions"><button type="button" class="btn secondary small" data-go-race="'+attr(r.raceId)+'" data-go-horse="'+attr(h.id)+'" data-go-date="'+attr(r.date)+'" data-go-past="false">View racecard</button><button type="button" class="btn secondary small" data-add-note="'+attr(h.id)+'">Add note</button><span class="muted">'+esc([r.distance,r.type,r.raceClass?'Class '+r.raceClass:'',r.going,...weightRatingLabels(r.weight,r.rating,{currentWeight:poundsLabel(effectiveWeight(r)),currentClaim:weightInfo(r).claim,...insight.comparison})].filter(Boolean).join(' · '))+'</span></div><div class="upcoming-insight"><p class="unified-insight"><strong class="insight-label">Form insight</strong> '+insightMarkup(insight)+'</p>'+(r.sourceComment?'<p class="source-comment"><strong>Sporting Life</strong> '+esc(r.sourceComment)+'</p>':'')+'</div>'+notesDisclosure(h.id,'upcoming-'+r.raceId)+'</article>'
- }).join(''):empty('','No upcoming entries found',state.horses.length?'No future entries are currently listed for these horses.':'Add horses to see their future race entries.','<button class="btn secondary" data-tab="horses">My horses</button>')
+ }).join(''):empty('','No upcoming entries found',state.horses.length?'No future entries are currently listed for these horses.':'Add horses to see their future race entries.','<button class="btn secondary" data-tab="horses">My Stable</button>')
 }
-function pastCard(h,detail=false){const all=h.runs||[],filter=pastFormFilters.get(h.id)||'all',runs=filter==='all'?all:all.filter(r=>typeKey(r.type)===filter),insight=assessForm({...h,runs},null,{trainerRuns:all}),more=pastFormMore.has(h.id),types=[...new Set(all.map(r=>typeKey(r.type)).filter(Boolean))];return '<div class="past-form-content"><div class="past-form-toolbar"><label>Race type <select data-past-form-filter="'+attr(h.id)+'"><option value="all">All types</option>'+types.map(t=>'<option value="'+attr(t)+'"'+(t===filter?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label><span>'+runs.length+' run'+(runs.length===1?'':'s')+'</span></div>'+formTable(more?runs:runs.slice(0,6),h.id)+(runs.length>6?'<button class="text-toggle earlier-form" type="button" data-past-more="'+attr(h.id)+'">'+(more?'Show last six':'Show earlier ('+(runs.length-6)+')')+'</button>':'')+formLegend()+'<p class="unified-insight past-insight"><strong class="insight-label">Form insight</strong> '+insightMarkup(insight)+'</p><div class="past-source"><button type="button" class="btn secondary small" data-add-note="'+attr(h.id)+'">Add note</button><a target="_blank" rel="noopener" href="'+attr(sourceHorse(h))+'">Full source form</a></div></div>'}
+function pastCard(h,detail=false,defaultType='all'){const all=h.runs||[],filter=pastFormFilters.get(h.id)||defaultType,runs=filter==='all'?all:all.filter(r=>typeKey(r.type)===filter),insight=assessForm({...h,runs},null,{trainerRuns:all}),more=pastFormMore.has(h.id),types=[...new Set(all.map(r=>typeKey(r.type)).filter(Boolean))];return '<div class="past-form-content"><div class="past-form-toolbar"><label>Race type <select data-past-form-filter="'+attr(h.id)+'"><option value="all">All types</option>'+types.map(t=>'<option value="'+attr(t)+'"'+(t===filter?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label><span>'+runs.length+' run'+(runs.length===1?'':'s')+'</span></div>'+formTable(more?runs:runs.slice(0,6),h.id)+(runs.length>6?'<button class="text-toggle earlier-form" type="button" data-past-more="'+attr(h.id)+'">'+(more?'Show last six':'Show earlier ('+(runs.length-6)+')')+'</button>':'')+formLegend()+'<p class="unified-insight past-insight"><strong class="insight-label">Form insight</strong> '+insightMarkup(insight)+'</p><div class="past-source"><button type="button" class="btn secondary small" data-add-note="'+attr(h.id)+'">Add note</button><a target="_blank" rel="noopener" href="'+attr(sourceHorse(h))+'">Full source form</a></div></div>'}
+function performanceRuns(h,type='',period='career'){
+ let runs=usableRuns(h.runs).filter(r=>!type||typeKey(r.type)===type);
+ if(period==='year')runs=runs.filter(r=>dayDiff(todayKey(),r.date)<=365&&dayDiff(todayKey(),r.date)>=0);
+ if(period==='six')runs=runs.slice(0,6);
+ return runs;
+}
+function bestPerformance(h,type='',period='career'){
+ const runs=performanceRuns(h,type,period),count=runs.length,wins=countWin(runs),top=countTop(runs);
+ return {h,runs,count,wins,top,winsPct:count?wins/count*100:null,topPct:count?top/count*100:null};
+}
+function trendRunQuality(run,baseline,weightComparable){
+ const base=runMerit(run);if(base==null)return null;const cls=classLevel(run),mark=ratingNum(run.rating),weight=effectiveWeight(run),opp=run.opposition?.avgOR;
+ // Place/gap/margin merit is dominant; class and field strength add context only to credible results.
+ const raw=base*.80,performance=Math.max(0,Math.min(1,base)),classContext=cls!=null&&baseline.cls!=null?(baseline.cls-cls)*.026*performance:0;
+ const fieldContext=opp!=null&&baseline.opp!=null?Math.max(-.05,Math.min(.05,(opp-baseline.opp)*.003))*performance:0;
+ const weightContext=weightComparable&&weight!=null&&baseline.weight!=null?Math.max(-.055,Math.min(.055,(weight-baseline.weight)*.004))*performance:0;
+ const markContext=mark!=null&&baseline.or!=null&&fieldContext===0?Math.max(-.025,Math.min(.025,(mark-baseline.or)*.0015))*performance:0;
+ const themes=commentThemes([run],run),finishing=(themes.latestStrong?.045:0)-(themes.latestWeak?.045:0);
+ return Math.max(0,Math.min(100,100*(raw+Math.max(-.09,Math.min(.09,classContext+fieldContext+markContext))+weightContext+finishing)));
+}
+function improvementPerformance(h,type=''){
+ const all=performanceRuns(h),kind=type||typeKey(all[0]?.type),runs=performanceRuns(h,kind).slice(0,6);
+ if(runs.length<6||!kind)return {h,kind,runs,ready:false};
+ const mean=xs=>xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null,valid=xs=>xs.filter(x=>x!=null),claims=runs.some(r=>weightInfo(r).claim>0),weightComparable=!claims||runs.every(r=>weightInfo(r).verified);
+ const baseline={cls:mean(valid(runs.map(classLevel))),opp:mean(valid(runs.map(r=>r.opposition?.avgOR))),weight:weightComparable?mean(valid(runs.map(effectiveWeight))):null,or:mean(valid(runs.map(r=>ratingNum(r.rating))))};
+ const scores=runs.map(r=>trendRunQuality(r,baseline,weightComparable)),avg=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
+ const latest=avg(scores.slice(0,3)),previous=avg(scores.slice(3,6)),overall=avg(scores),delta=latest-previous;
+ const now=runs.slice(0,3),old=runs.slice(3,6),nGap=mean(valid(now.map(gapForRun))),oGap=mean(valid(old.map(gapForRun))),nClass=mean(valid(now.map(classLevel))),oClass=mean(valid(old.map(classLevel))),nWt=weightComparable?mean(valid(now.map(effectiveWeight))):null,oWt=weightComparable?mean(valid(old.map(effectiveWeight))):null;
+ const nOR=mean(valid(now.map(r=>r.opposition?.avgOR))),oOR=mean(valid(old.map(r=>r.opposition?.avgOR)));
+ const nFinish=now.filter(r=>commentThemes([r],r).latestStrong).length,oFinish=old.filter(r=>commentThemes([r],r).latestStrong).length;
+ const details=[];
+ if(countWin(now)>countWin(old))details.push('More wins recently');else if(nGap!=null&&oGap!=null&&oGap-nGap>=2&&now.filter(r=>gapForRun(r)!=null).length>=2&&old.filter(r=>gapForRun(r)!=null).length>=2)details.push('Closing the gap to the winner');
+ else if(delta>4)details.push('Better recent race results');
+ if(nClass!=null&&oClass!=null&&oClass-nClass>=.7&&delta>0)details.push('while racing at a higher class');
+ if(nOR!=null&&oOR!=null&&nOR-oOR>=4&&delta>0)details.push('against higher-rated opposition');
+ if(nWt!=null&&oWt!=null&&nWt-oWt>=4&&delta>0)details.push('despite carrying more weight');
+ else if(nWt!=null&&oWt!=null&&oWt-nWt>=4&&delta>0)details.push('with less weight');
+ if(nFinish>=2&&nFinish>oFinish&&delta>0)details.push('finishing strongly more often');
+ return {h,kind,runs,ready:true,latest,previous,overall,delta,reason:details.length?details[0]+(details.length>1?'; '+details.slice(1,3).join(', '):''):delta>=4?'Recent performances have improved':delta<=-4?'Recent performances have declined':'Similar performance across both periods'};
+}
+function performanceExpanded(h,view){
+ const open=pastExpanded.has(h.id),type=performanceType||(view==='up'?typeKey(usableRuns(h.runs)[0]?.type):'')||'all';return notesDisclosure(h.id,'past-'+view)+(open?'<div class="past-body" id="past-'+attr(h.id)+'">'+pastCard(h,true,type)+'</div>':'')
+}
+function percent(v){return v==null?'—':Math.round(v)+'%'}
+function renderBestPerformers(horses){
+ const results=horses.map(h=>bestPerformance(h,performanceType,performancePeriod)).sort((a,b)=>Number(b.count>0)-Number(a.count>0)||(b[performanceSort]??-1)-(a[performanceSort]??-1)||(b.topPct??-1)-(a.topPct??-1)||b.count-a.count||a.h.name.localeCompare(b.h.name));
+ return results.map((r,i)=>{const h=r.h,open=pastExpanded.has(h.id),limited=r.count>0&&r.count<5;return '<article class="card analytics-card'+markClass(h)+'"><button class="analytics-row" data-past-toggle="'+attr(h.id)+'" aria-expanded="'+open+'"><span class="analytics-rank">'+(r.count?i+1:'—')+'</span><span class="analytics-name">'+horseSilk(h)+'<span><strong>'+esc(h.name)+'</strong><small>'+esc(r.count?r.count+' starts · '+r.wins+' wins'+(limited?' · small sample':''):'No recorded starts')+'</small></span></span>'+bookmark(h,false)+'<span class="caret"></span></button><div class="performance-metrics"><div><span>Win rate <b>'+percent(r.winsPct)+'</b></span><div class="metric-track"><i style="width:'+(r.winsPct||0)+'%"></i></div></div><div><span>Top 3 <b>'+percent(r.topPct)+'</b></span><div class="metric-track top-three"><i style="width:'+(r.topPct||0)+'%"></i></div></div></div>'+performanceExpanded(h,'best')+'</article>'}).join('');
+}
+function renderImprovers(horses){
+ const results=horses.map(h=>improvementPerformance(h,performanceType)).sort((a,b)=>Number(b.ready)-Number(a.ready)||(b.delta??-999)-(a.delta??-999)||(b.latest??-999)-(a.latest??-999)||a.h.name.localeCompare(b.h.name)),n=v=>Math.round(v);
+ return results.map(r=>{const h=r.h,open=pastExpanded.has(h.id),tone=!r.ready?'limited':r.delta>=4?'improving':r.delta<=-4?'declining':'steady',change=r.ready?Math.round(r.delta):0;return '<article class="card analytics-card trend-card'+markClass(h)+'"><button type="button" class="analytics-row trend-row" data-past-toggle="'+attr(h.id)+'" aria-expanded="'+open+'"><span class="analytics-name">'+horseSilk(h)+'<span><strong>'+esc(h.name)+'</strong><small>'+esc(r.kind||'Race type unknown')+'</small></span></span><span class="trend-label '+tone+'">'+(r.ready?(change>0?'+':'')+change+' pts':'Limited form')+'</span>'+bookmark(h,false)+'<span class="caret"></span></button>'+(r.ready?'<div class="trend-bar-row"><span>Last 3</span><div class="metric-track"><i style="width:'+r.latest+'%"></i></div><strong>'+n(r.latest)+'</strong></div><div class="trend-bar-row previous"><span>Previous 3</span><div class="metric-track"><i style="width:'+r.previous+'%"></i></div><strong>'+n(r.previous)+'</strong></div><div class="trend-caption"><span>Last 6 avg <b>'+n(r.overall)+'</b></span><span>'+({improving:'Improving',declining:'Declining',steady:'Steady'})[tone]+'</span></div><div class="trend-formline"><span>Latest first</span>'+formChips(r.runs)+'</div><p class="trend-reason">'+esc(r.reason)+'.</p>':'<div class="trend-insufficient">'+esc(r.runs.length+' of 6 comparable starts needed for a reliable trend.')+'</div>')+performanceExpanded(h,'up')+'</article>'}).join('');
+}
+function renderPerformanceControls(){
+ const selector=$('performanceType'),types=[...new Set(state.horses.flatMap(h=>usableRuns(h.runs).map(r=>typeKey(r.type))).filter(Boolean))].sort();
+ selector.innerHTML='<option value="">'+(pastView==='up'?'Latest race type':'All race types')+'</option>'+types.map(t=>'<option value="'+attr(t)+'">'+esc(t)+'</option>').join('');if(performanceType&&!types.includes(performanceType))performanceType='';selector.value=performanceType;
+ $('performancePeriod').value=performancePeriod;$('performanceSort').value=performanceSort;$('performanceControls').hidden=pastView==='latest';$('bestOnlyControls').hidden=pastView!=='best';$('trendMethod').hidden=pastView!=='up';
+ $('pastIntro').textContent=pastView==='latest'?'Most recent runs first.':pastView==='best'?'Recorded starts, including non-finishers. Percentages use these starts only.':'Compare six races of the same type: latest three versus previous three. Form score is out of 100, not a win probability.';
+ document.querySelectorAll?.('[data-past-view]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.pastView===pastView)));
+}
 function renderPast(){
- const filter=$('pastFilter').value,horses=sortedHorses(state.horses.filter(h=>!filter||filter===h.id),'last');
+ const filter=$('pastFilter').value,horses=sortedHorses(state.horses.filter(h=>!filter||filter===h.id),'last');renderPerformanceControls();
+ if(pastView!=='latest'){$('pastList').innerHTML=horses.length?(pastView==='best'?renderBestPerformers(horses):renderImprovers(horses)):empty('','No horses in My Stable','Add horses to see their recorded form.');return}
  $('pastList').innerHTML=horses.length?horses.map(h=>{const last=h.runs?.[0],st=runStats(h),open=pastExpanded.has(h.id);return '<article class="card past-overview'+markClass(h)+(open?' expanded':'')+'"><button type="button" class="past-toggle" data-past-toggle="'+attr(h.id)+'" aria-expanded="'+open+'" aria-controls="past-'+attr(h.id)+'"><span class="past-title"><span class="compact-name">'+horseSilk(h)+'<strong>'+esc(h.name)+'</strong></span><span class="past-last">'+esc(last?dateText(last.date)+' · '+last.course:'No previous race listed')+'</span></span>'+bookmark(h,true)+'<span class="caret" aria-hidden="true"></span><span class="past-stats">'+esc(st.wins+' wins · '+st.count+' recorded runs')+'</span><span class="past-chips">'+formChips(h.runs||[])+'</span></button>'+notesDisclosure(h.id,'past')+(open?'<div class="past-body" id="past-'+attr(h.id)+'">'+pastCard(h,true)+'</div>':'')+'</article>'}).join(''):empty('','No past form to display','Add horses to see their recorded results and recent form.','<button class="btn" data-tab="horses">Add a horse</button>');
 }
 function noteForm(horseId='',draft='',isDialog=false,editId=null){
@@ -2100,10 +2386,10 @@ function removeHorse(id){const h=findHorse(id);if(!h)return;trackTokens.delete(i
 async function addHorse(id,button,baseOverride){const current=findHorse(id);if(current){removeHorse(id);return}
  const base=baseOverride||searchItems.find(h=>h.id===id)||raceHorseRecords.get(id);if(!base)return;
  const token=Symbol(id);trackTokens.set(id,token);
- const added={...base,runs:[],entries:[],error:'Loading horse data…',addedAt:new Date().toISOString()};state.horses.unshift(added);promoteRaceNotes(id);save();render();toast(base.name+' added to My Horses');
- try{const h=await loadHorse(id,base,true);const index=state.horses.findIndex(x=>x.id===id);if(index>=0&&trackTokens.get(id)===token){state.horses[index]={...h,addedAt:added.addedAt,favourite:!!state.horses[index].favourite};state.lastSync=new Date().toISOString();save()}}catch{const h=findHorse(id);if(h&&trackTokens.get(id)===token){h.error='Profile unavailable. Refresh to try again.';save()}}finally{if(trackTokens.get(id)===token)trackTokens.delete(id);render()}
+ const added={...base,runs:[],entries:[],error:'Loading horse data…',addedAt:new Date().toISOString()};state.horses.unshift(added);promoteRaceNotes(id);save();render();toast(base.name+' added to My Stable');
+ try{const h=await loadHorse(id,base,true);const index=state.horses.findIndex(x=>x.id===id);if(index>=0&&trackTokens.get(id)===token){state.horses[index]={...h,addedAt:added.addedAt,favourite:!!state.horses[index].favourite,collectionPhoto:state.horses[index].collectionPhoto||''};state.lastSync=new Date().toISOString();save()}}catch{const h=findHorse(id);if(h&&trackTokens.get(id)===token){h.error='Profile unavailable. Refresh to try again.';save()}}finally{if(trackTokens.get(id)===token)trackTokens.delete(id);render()}
 }
-async function refreshOne(h){if(trackTokens.has(h.id))return;try{let d=await loadHorse(h.id,h);const i=state.horses.findIndex(x=>x.id===h.id&&x.addedAt===h.addedAt);if(i>=0)state.horses[i]={...d,addedAt:h.addedAt,favourite:!!state.horses[i].favourite}}catch{const current=findHorse(h.id);if(current&&current.addedAt===h.addedAt)current.error='Refresh failed. Keeping the last saved data.'}}
+async function refreshOne(h){if(trackTokens.has(h.id))return;try{let d=await loadHorse(h.id,h);const i=state.horses.findIndex(x=>x.id===h.id&&x.addedAt===h.addedAt);if(i>=0)state.horses[i]={...d,addedAt:h.addedAt,favourite:!!state.horses[i].favourite,collectionPhoto:state.horses[i].collectionPhoto||''}}catch{const current=findHorse(h.id);if(current&&current.addedAt===h.addedAt)current.error='Refresh failed. Keeping the last saved data.'}}
 async function refreshAll(auto=false){if(isRefreshing)return;isRefreshing=true;cachedRaces.clear();profileCache.clear();render();const todayJob=(!auto||activeTab==='today')?loadToday(true):Promise.resolve();const list=state.horses.slice();for(let i=0;i<list.length;i+=2){await Promise.all(list.slice(i,i+2).map(refreshOne));save();render()}await todayJob;if(list.length)state.lastSync=new Date().toISOString();isRefreshing=false;save();render();if(!auto)toast(state.horses.some(h=>h.error&&!h.error.startsWith('Loading'))||todayError?'Refresh complete · some data unavailable':'Racing data refreshed')}
 async function refreshHorse(id,button){const h=findHorse(id);if(!h||trackTokens.has(id))return;button.disabled=true;button.textContent='Refreshing…';cachedRaces.clear();profileCache.delete(id);await refreshOne(h);save();render();toast(findHorse(id)?.error||'Horse data refreshed')}
 function openDetail(id){if(!findHorse(id))return;openHorse=id;$('dialogBody').innerHTML='';renderDetail(id);if(!$('detailDialog').open)$('detailDialog').showModal();$('dialogBody').scrollTop=0;$('closeDialog').focus()}
@@ -2111,13 +2397,17 @@ function closeDetail(){openHorse=null;if($('detailDialog').open)$('detailDialog'
 function goNote(id){showNotePopup(id)}
 function saveNote(form){const id=form.dataset.horseId,text=clean(form.querySelector('textarea').value);if(!text||!findHorse(id))return;let existing=form.dataset.edit?state.notes.find(n=>n.id===form.dataset.edit):null;if(existing){existing.text=text;existing.horseId=id;existing.horseName=horseName(id);existing.editedAt=new Date().toISOString()}else state.notes.push({id:crypto.randomUUID?.()||String(Date.now())+Math.random(),horseId:id,horseName:horseName(id),text,createdAt:new Date().toISOString()});if(existing)noteDrafts.delete('edit:'+existing.id);noteDrafts.delete(id);notesEdit=null;form.querySelector('textarea').value='';save();render();if(popupNote)closeNotePopup();toast(existing?'Note updated':'Note saved')}
 function exportBackup(){const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),horses:state.horses,notes:state.notes,raceFlags:state.raceFlags,raceNotes:state.raceNotes,hiddenRunners:state.hiddenRunners,lastSync:state.lastSync,horseSort},null,2)],{type:'application/json'});const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download='heaths-picks-backup-'+todayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Backup downloaded')}
-async function importBackup(file){try{const p=JSON.parse(await file.text());if(p.version!==1||!Array.isArray(p.horses)||!Array.isArray(p.notes)||!p.horses.every(validHorse)||!p.notes.every(n=>n&&typeof n.id==='string'&&typeof n.horseId==='string'&&typeof n.text==='string'&&typeof n.createdAt==='string'))throw Error('Invalid file');if(!confirm('Merge this backup with your watchlist? Existing horses and notes will be kept.'))return;for(const h of p.horses){const existing=findHorse(h.id);if(!existing)state.horses.push({...h,runs:Array.isArray(h.runs)?h.runs:[],entries:Array.isArray(h.entries)?h.entries:[]});else if(h.favourite)existing.favourite=true}for(const n of p.notes)if(!state.notes.some(x=>x.id===n.id))state.notes.push(n);for(const x of Array.isArray(p.hiddenRunners)?p.hiddenRunners:[])if(x&&typeof x.raceId==='string'&&typeof x.horseId==='string'&&!runnerHidden(x.raceId,x.horseId))state.hiddenRunners.push(x);for(const f of Array.isArray(p.raceFlags)?p.raceFlags:[])if(f&&typeof f.raceId==='string'&&typeof f.horseId==='string'&&!flagFor(f.raceId,f.horseId))state.raceFlags.push(f);for(const n of Array.isArray(p.raceNotes)?p.raceNotes:[])if(n&&typeof n.id==='string'&&typeof n.raceId==='string'&&typeof n.horseId==='string'&&typeof n.createdAt==='string'&&typeof n.text==='string'&&![...state.raceNotes,...state.notes].some(x=>x.id===n.id))state.raceNotes.push(n);for(const h of state.horses)promoteRaceNotes(h.id);save();render();toast('Backup imported')}catch{toast('Could not import this file. Choose a valid Heath’s Picks JSON backup.')}finally{$('importFile').value=''}}
-document.addEventListener('error',e=>{const img=e.target;if(!img?.classList?.contains('silk-icon'))return;const fallback=img.dataset?.silkFallback;if(fallback){delete img.dataset.silkFallback;img.title='Previous race silks';img.src=fallback}else img.hidden=true},true);
+async function importBackup(file){try{const p=JSON.parse(await file.text());if(p.version!==1||!Array.isArray(p.horses)||!Array.isArray(p.notes)||!p.horses.every(validHorse)||!p.notes.every(n=>n&&typeof n.id==='string'&&typeof n.horseId==='string'&&typeof n.text==='string'&&typeof n.createdAt==='string'))throw Error('Invalid file');if(!confirm('Merge this backup with your watchlist? Existing horses and notes will be kept.'))return;for(const h of p.horses){const existing=findHorse(h.id);if(!existing)state.horses.push({...h,runs:Array.isArray(h.runs)?h.runs:[],entries:Array.isArray(h.entries)?h.entries:[]});else {if(h.favourite)existing.favourite=true;if(!existing.collectionPhoto&&safeHorsePhoto(h.collectionPhoto))existing.collectionPhoto=safeHorsePhoto(h.collectionPhoto)}}for(const n of p.notes)if(!state.notes.some(x=>x.id===n.id))state.notes.push(n);for(const x of Array.isArray(p.hiddenRunners)?p.hiddenRunners:[])if(x&&typeof x.raceId==='string'&&typeof x.horseId==='string'&&!runnerHidden(x.raceId,x.horseId))state.hiddenRunners.push(x);for(const f of Array.isArray(p.raceFlags)?p.raceFlags:[])if(f&&typeof f.raceId==='string'&&typeof f.horseId==='string'&&!flagFor(f.raceId,f.horseId))state.raceFlags.push(f);for(const n of Array.isArray(p.raceNotes)?p.raceNotes:[])if(n&&typeof n.id==='string'&&typeof n.raceId==='string'&&typeof n.horseId==='string'&&typeof n.createdAt==='string'&&typeof n.text==='string'&&![...state.raceNotes,...state.notes].some(x=>x.id===n.id))state.raceNotes.push(n);for(const h of state.horses)promoteRaceNotes(h.id);save();render();toast('Backup imported')}catch{toast('Could not import this file. Choose a valid Heath’s Picks JSON backup.')}finally{$('importFile').value=''}}
+document.addEventListener('error',e=>{const img=e.target;if(img?.classList?.contains('collector-photo')){img.hidden=true;const fallback=img.parentElement?.querySelector('.collector-silk-art');if(fallback)fallback.hidden=false;return}if(!img?.classList?.contains('silk-icon'))return;const fallback=img.dataset?.silkFallback;if(fallback){delete img.dataset.silkFallback;img.title='Previous race silks';img.src=fallback}else {img.hidden=true;const monogram=img.parentElement?.querySelector('.collector-monogram');if(monogram)monogram.hidden=false}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){const row=e.target.closest('[data-form-race]');if(row)navigateRace(row.dataset.formRace,row.dataset.formHorse,row.dataset.formDate,true);return}
  if(b.dataset.tab)setTab(b.dataset.tab);
+ if(b.dataset.pastView&&['latest','best','up'].includes(b.dataset.pastView)){pastView=b.dataset.pastView;save();renderPast()}
+ if(b.dataset.collectionMove)moveCollection(Number(b.dataset.collectionMove));
+ if(b.dataset.collectionPhoto){photoTarget=b.dataset.collectionPhoto;$('collectionPhotoInput').click()}
+ if(b.dataset.removePhoto){const h=findHorse(b.dataset.removePhoto);if(h&&h.collectionPhoto){delete h.collectionPhoto;save();renderHorses()}}
  if(b.hasAttribute('data-focus-search'))focusSearch();
  if(b.dataset.search){$('searchInput').value=b.dataset.search;searchHorse(b.dataset.search)}
- if(b.dataset.track){const id=b.dataset.track,adding=!findHorse(id),base=searchItems.find(h=>h.id===id);if(adding){justAddedId=id;$('horseTrainerFilter').value='';$('horseOwnerFilter').value=''}addHorse(id,b,base);if(adding){closeSearch(true);$('searchInput').blur?.();const highlight=()=>{const card=Array.from(document.querySelectorAll?.('[data-horse-card]')||[]).find(c=>c.dataset.horseCard===id);card?.scrollIntoView?.({behavior:'smooth',block:'nearest'});};if(typeof requestAnimationFrame==='function')requestAnimationFrame(highlight);else highlight();setTimeout(()=>{if(justAddedId===id){justAddedId=null;renderHorses()}},1900)}}
+ if(b.dataset.track){const id=b.dataset.track,adding=!findHorse(id),base=searchItems.find(h=>h.id===id);if(adding){justAddedId=id;favouritesOnly=false;$('horseTrainerFilter').value='';$('horseOwnerFilter').value=''}addHorse(id,b,base);if(adding){closeSearch(true);$('searchInput').blur?.();const highlight=()=>{const card=Array.from(document.querySelectorAll?.('[data-horse-card]')||[]).find(c=>c.dataset.horseCard===id);card?.scrollIntoView?.({behavior:'smooth',block:'nearest'});};if(typeof requestAnimationFrame==='function')requestAnimationFrame(highlight);else highlight();setTimeout(()=>{if(justAddedId===id){justAddedId=null;renderHorses()}},1900)}}
  if(b.hasAttribute('data-more-search')){searchVisible+=8;loadVisibleSearchDetails()}
  if(b.dataset.todayRace)openRaceDetail(b.dataset.todayRace);
  if(b.dataset.raceDay)chooseRaceDate(b.dataset.raceDay,b.dataset.raceDate);
@@ -2132,7 +2422,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
  if(b.dataset.hiddenRunners){const k=b.dataset.hiddenRunners;hiddenRunnerOpen.has(k)?hiddenRunnerOpen.delete(k):hiddenRunnerOpen.add(k);renderToday()}
  if(b.dataset.goRace)navigateRace(b.dataset.goRace,b.dataset.goHorse,b.dataset.goDate,b.dataset.goPast==='true');
  if(b.hasAttribute('data-back-race-focus'))closeRaceFocus();
- if(b.hasAttribute('data-clear-horse-filters')){$('horseTrainerFilter').value='';$('horseOwnerFilter').value='';renderHorses()}
+ if(b.hasAttribute('data-clear-horse-filters')){$('horseTrainerFilter').value='';$('horseOwnerFilter').value='';favouritesOnly=false;save();renderHorses()}
  if(b.dataset.horseExpand){const id=b.dataset.horseExpand;horseExpanded.has(id)?horseExpanded.delete(id):horseExpanded.add(id);renderHorses()}
  if(b.dataset.horseNotes){const k=b.dataset.horseNotes;noteExpanded.has(k)?noteExpanded.delete(k):noteExpanded.add(k);renderHorses();renderUpcoming();renderPast()}
  if(b.dataset.sourceVerdict){const k=b.dataset.sourceVerdict;sourceOpen.has(k)?sourceOpen.delete(k):sourceOpen.add(k);renderToday()}
@@ -2169,6 +2459,14 @@ document.addEventListener('change',e=>{if(e.target.dataset?.trainerPeriod||e.tar
 document.addEventListener('submit',e=>{if(e.target.matches('[data-race-note-form]')){e.preventDefault();saveInlineRaceNote(e.target)}else if(e.target.matches('[data-note-form]')){e.preventDefault();saveNote(e.target)}});
 document.addEventListener('input',e=>{if(e.target.matches('textarea[name=note]')){const f=e.target.closest('[data-note-form],[data-race-note-form]');if(f)noteDrafts.set(f.dataset.edit?'edit:'+f.dataset.edit:f.dataset.raceId?raceKey(f.dataset.raceId,f.dataset.horseId):f.dataset.horseId,e.target.value)}});
 $('upcomingFilter').addEventListener('change',renderUpcoming);$('pastFilter').addEventListener('change',renderPast);$('notesFilter').addEventListener('change',()=>{notesEdit=null;renderNotes()});
+$('favouritesOnly').addEventListener('change',()=>{favouritesOnly=$('favouritesOnly').checked;save();renderHorses()});
+$('collectionToggle').addEventListener('click',()=>{collectionOpen=!collectionOpen;save();renderHorses()});
+$('stableAlbumRail').addEventListener('scroll',updateCollectionCounter,{passive:true});
+$('stableAlbumRail').addEventListener('keydown',e=>{if(e.target===$('stableAlbumRail')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();moveCollection(e.key==='ArrowRight'?1:-1)}});
+$('collectionPhotoInput').addEventListener('change',()=>{const f=$('collectionPhotoInput').files?.[0],id=photoTarget;photoTarget='';$('collectionPhotoInput').value='';if(f&&id)setCollectionPhoto(id,f)});
+$('performanceType').addEventListener('change',()=>{performanceType=$('performanceType').value;renderPast()});
+$('performancePeriod').addEventListener('change',()=>{performancePeriod=$('performancePeriod').value;renderPast()});
+$('performanceSort').addEventListener('change',()=>{performanceSort=$('performanceSort').value;renderPast()});
 $('horseTrainerFilter').addEventListener('change',renderHorses);$('horseOwnerFilter').addEventListener('change',renderHorses);$('sortHorses').addEventListener('change',()=>{horseSort=$('sortHorses').value;save();renderHorses()});$('refreshBtn').addEventListener('click',()=>refreshAll());$('closeDialog').addEventListener('click',closeDetail);$('detailDialog').addEventListener('close',()=>{openHorse=null;$('dialogBody').innerHTML=''});$('detailDialog').addEventListener('click',e=>{if(e.target===$('detailDialog'))closeDetail()});
 $('backupBtn').addEventListener('click',exportBackup);$('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',()=>{if($('importFile').files[0])importBackup($('importFile').files[0])});
 $('today').textContent=countryDate.format(new Date());render();
