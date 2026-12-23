@@ -1184,6 +1184,88 @@ header .tabs button[aria-selected=true]{background:#f6d38b;color:#17362b;border-
 @media(max-width:520px){.collection-rail:has(.collection-card:nth-child(2))::after{flex-basis:13px}}
 .trend-method{font-size:13px;color:#4d6253;margin:0 0 9px;border:1px solid #ced8ce;border-radius:6px;background:#f8faf7;padding:7px 9px}.trend-method[hidden]{display:none!important}.trend-method summary{cursor:pointer;font-weight:650}.trend-method p{margin:6px 0 0;line-height:1.5}
 .favourite-button .bookmark-icon{padding-bottom:3px}
+
+.runner-row{scroll-margin-top:40px}
+/* v16 — compact collection, four tabs, consistent performance controls */
+.tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+nav.tabs button{min-width:0;white-space:nowrap;font-size:clamp(11px,3.1vw,14px);padding-inline:4px}
+nav.tabs .tab-count{font-size:10px;padding-inline:4px;min-width:0}
+.stable-overview{background:#fff;border-color:#c6d3ca;border-radius:6px;margin-bottom:8px}
+.stable-overview>button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;border:0;border-right:1px solid #d6e0d5;background:#fff;color:inherit;padding:7px 3px;cursor:pointer;min-height:54px;border-radius:0}
+.stable-overview>button:last-child{border:0}
+.stable-overview>button[aria-pressed=true]{background:#f0f5ef}
+.stable-overview>button:hover{background:#e9f0e9}
+.stable-overview>button:focus-visible{outline:2px solid #356249;outline-offset:-3px}
+.stable-overview>button:nth-child(2) strong{color:#987025}
+.stable-overview strong{font-size:20px}
+.stable-overview span{font-size:12px}
+.stable-collection{background:#f6f7f4;border:1px solid #c5d1c8;border-radius:7px;margin:8px 0 11px}
+.collection-header{background:#fff;color:#264c34;padding:7px 9px;border-bottom:1px solid #dbe2db}
+.collection-header h3{font:650 15px/1.3 system-ui,sans-serif}
+.collection-toggle{padding:4px 7px;min-height:32px;font-size:12px;background:#fff;color:#345940;border-color:#bac9bd;border-radius:4px}
+.collection-toggle .caret{border-color:#345940}
+.collection-rail{gap:8px;padding:8px 9px 5px;scroll-padding-inline:9px}
+.collection-card{flex-basis:min(302px,calc(100% - 22px));border:1px solid #b5c8ba;border-radius:7px;box-shadow:none;background:#fff;min-width:0}
+.collection-card.gold-edition{border:1px solid #bc974b;background:#fffdf8;box-shadow:0 0 0 1px #e5d2a5}
+.collection-rail:has(.collection-card:nth-child(2))::after{flex-basis:max(0px,calc(100% - min(302px,calc(100% - 22px)) - 8px))}
+.collector-top{padding:6px 8px;gap:6px;background:transparent;border-color:#e2e8e1}
+.gold-edition .collector-top{background:#fbf4df;border-color:#e9d9ab}
+.collector-name>span{font:700 16px/1.2 system-ui,sans-serif}
+.collector-name small{font-size:11px}
+.collector-art{aspect-ratio:auto;height:94px;width:calc(100% - 12px);margin:6px 6px 0;border:0;border-radius:4px;background:#f0f3ee}
+.collector-silk-art{background:#f0f3ee;padding:5px 5px 22px;gap:2px}
+.silk-icon{mix-blend-mode:multiply}
+.collector-silk-art .silk-icon{width:62px;height:48px;filter:none}
+.collector-silk-art>span:last-child{font-size:10px;line-height:1.1}
+.collector-monogram{width:40px;height:40px;font-size:19px;border-color:#c3cfc3}
+.collector-achievement{left:auto;right:4px;bottom:4px;background:#fff;color:#395b43;padding:3px 6px;font-size:10px;line-height:1.2;border:1px solid #d4dfd2;border-radius:3px}
+.gold-edition .collector-achievement{background:#fff9e7;color:#72581e;border-color:#e6d5a9}
+.collector-stats{background:transparent;border:0;border-bottom:1px solid #e0e6df;border-radius:0;margin:5px 8px 0}
+.collector-stats>div{padding:4px 3px 6px;border-color:#e0e6df;gap:1px}
+.collector-stats b{font-size:16px}.collector-stats span{font-size:10px}
+.collector-fields{gap:5px 8px;padding:6px 8px 0}
+.collector-fields>div{gap:1px}.collector-fields span{font-size:10px}.collector-fields b{font-size:12px;line-height:1.25}
+.collector-breeding{font-size:11px;margin:5px 0 0;padding:0 8px}
+.collector-summary{font-size:12px;padding:6px 8px;margin:5px 0 0;line-height:1.35}
+.collector-bottom{background:#fff;padding:3px 8px;gap:5px}.collector-bottom .text-toggle{min-height:29px}
+.collection-controls{padding:3px 8px 6px;gap:9px}.collection-controls .btn{min-height:30px;font-size:12px;padding:3px 8px}
+.collection-controls span{font-size:12px}
+/* only conditions remain pinned; the title and origin scroll normally */
+#raceDetailView .race-sticky-head.race-condition-strip{background:#173e30;color:#fff;border:0;border-radius:0;box-shadow:0 2px 4px #17362b20;position:sticky;top:0;z-index:15}
+#raceDetailView .race-condition-strip .race-detail-facts{display:flex;align-items:center;justify-content:center;gap:0;padding:6px 3px;border:0;margin:0;white-space:nowrap;min-height:31px;font-size:12px}
+#raceDetailView .race-condition-strip .race-detail-facts>div{flex:0 1 auto;padding:0 9px;border-right:1px solid #618372;min-width:0}
+#raceDetailView .race-condition-strip .race-detail-facts>div:last-child{border:0}
+#raceDetailView .race-condition-strip dd{margin:0;font-size:clamp(11px,2.9vw,14px);font-weight:600;line-height:1.2;color:#fff;white-space:nowrap;overflow-wrap:normal}
+.condition-short{display:none}
+.race-going-detail{font-size:12px;color:#526553;padding:4px 10px;margin:0;border-bottom:1px solid #e2e9e3}
+.race-bottom-back{display:flex;justify-content:flex-start;padding:8px;border-top:1px solid #e2e9e3}
+.race-bottom-back .return-origin{min-height:36px}
+#raceDetailView .focused-race-head h3{margin-bottom:0}
+.performance-heading{min-height:30px;margin:12px 0 8px;display:flex;align-items:center}
+.performance-heading h2{font-size:20px;line-height:1.2;font-weight:700}
+.performance-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.performance-controls label{min-width:0;gap:2px}
+.performance-controls select{font-size:13px;min-height:36px;padding:5px 19px 5px 7px;text-overflow:ellipsis}
+.trend-method{margin:8px 0}
+.compact-note-head{display:flex;gap:5px 10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.note-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+.note-actions .text-toggle{font-size:12px;min-height:29px;padding:3px 0;color:#315c40}
+.note-actions .note-delete{color:#984439}
+.popup-note-actions{position:static}
+.popup-existing-notes{margin-top:5px}
+@media(max-width:640px){
+ .performance-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #raceDetailView .race-condition-strip .race-detail-facts>div{padding-inline:5px}
+ #raceDetailView .race-condition-strip .condition-full{display:none}
+ #raceDetailView .race-condition-strip .condition-short{display:inline}
+ #raceDetailView .race-condition-strip{margin-inline:calc((100% - 100vw)/2)}
+}
+@media(max-width:360px){
+ nav.tabs .tab-count{display:none}
+ nav.tabs button{font-size:11px}
+ #raceDetailView .race-condition-strip .race-detail-facts>div{padding-inline:4px}
+ #raceDetailView .race-condition-strip dd{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -1193,22 +1275,21 @@ header .tabs button[aria-selected=true]{background:#f6d38b;color:#17362b;border-
 <button role="tab" aria-selected="true" data-tab="horses">My Stable <span class="tab-count" id="tabHorses">0</span></button>
 <button role="tab" aria-selected="false" data-tab="today" id="todayTab">Racecards</button>
 <button role="tab" aria-selected="false" data-tab="upcoming">Upcoming <span class="tab-count" id="tabUpcoming">0</span></button>
-<button role="tab" aria-selected="false" data-tab="past">Past performance</button>
-<button role="tab" aria-selected="false" data-tab="notes">My notes <span class="tab-count" id="tabNotes">0</span></button>
+<button role="tab" aria-selected="false" data-tab="past">Performance</button>
 </nav>
 </div></header>
 <main class="wrap">
 <div class="statusbar"><div id="syncStatus" role="status">Sporting Life · Ready</div><button class="btn secondary small" id="refreshBtn">↻ Refresh</button></div>
 <div id="horsesPanel" role="tabpanel">
  <div class="section-head first-section"><div><h2>My Stable</h2><p id="horseSubtitle">0 horses saved</p></div><div class="sort-control"><label for="sortHorses">Sort</label><select id="sortHorses"><option value="alpha">A–Z</option><option value="added">Recently added</option><option value="last">Last race · newest</option><option value="next">Next race · soonest</option></select></div></div>
- <div class="stable-overview" aria-label="Stable overview"><div><strong id="stableTotal">0</strong><span>In the stable</span></div><div><strong id="stableFaves">0</strong><span>Favourites</span></div><div><strong id="stableEntered">0</strong><span>Upcoming</span></div></div>
+ <div class="stable-overview" aria-label="Stable overview"><button type="button" id="overviewAll" data-stable-overview="all" aria-pressed="true"><strong id="stableTotal">0</strong><span>In the stable</span></button><button type="button" id="overviewFaves" data-stable-overview="favorites" aria-pressed="false"><strong id="stableFaves">0</strong><span>Favourites</span></button><button type="button" data-stable-overview="upcoming"><strong id="stableEntered">0</strong><span>Upcoming</span></button></div>
  <div class="searcharea">
  <form id="searchForm"><label for="searchInput">Find a horse</label><div class="searchrow"><input type="search" id="searchInput" placeholder="Enter horse name" autocomplete="off" required maxlength="100"><button class="btn" type="submit" id="searchBtn">Search</button><button type="button" class="btn secondary" id="clearSearch" aria-label="Clear search">Clear</button></div></form>
  <div id="searchStatus" class="live" role="status" hidden></div><div id="searchResults" class="results" hidden></div>
  </div>
  <div class="stable-filter-line"><label class="favourite-switch"><input type="checkbox" id="favouritesOnly"><span class="switch-track" aria-hidden="true"></span><span>Favourites only</span></label></div>
  <div class="horse-filters" aria-label="Filter saved horses"><label for="horseTrainerFilter">Trainer</label><select id="horseTrainerFilter"><option value="">All trainers</option></select><label for="horseOwnerFilter">Owner</label><select id="horseOwnerFilter"><option value="">All owners</option></select></div>
- <section id="stableCollection" class="stable-collection" hidden><div class="collection-header"><div><h3>Stable Collection</h3><p>Swipe to browse your horses</p></div><button type="button" class="collection-toggle" id="collectionToggle" aria-controls="collectionContent" aria-expanded="true"><span id="collectionToggleLabel">Collapse</span><span class="caret" aria-hidden="true"></span></button></div><div id="collectionContent"><div id="stableAlbumRail" class="collection-rail" tabindex="0" aria-label="Horse collection cards"></div><div class="collection-controls"><button class="btn secondary small" id="collectionPrev" type="button" data-collection-move="-1">Previous</button><span id="collectionCount" aria-live="polite">0 of 0</span><button class="btn secondary small" id="collectionNext" type="button" data-collection-move="1">Next</button></div></div></section>
+ <section id="stableCollection" class="stable-collection" hidden><div class="collection-header"><div><h3>Stable Collection</h3></div><button type="button" class="collection-toggle" id="collectionToggle" aria-controls="collectionContent" aria-expanded="true"><span id="collectionToggleLabel">Collapse</span><span class="caret" aria-hidden="true"></span></button></div><div id="collectionContent"><div id="stableAlbumRail" class="collection-rail" tabindex="0" aria-label="Horse collection cards"></div><div class="collection-controls"><button class="btn secondary small" id="collectionPrev" type="button" data-collection-move="-1">Previous</button><span id="collectionCount" aria-live="polite">0 of 0</span><button class="btn secondary small" id="collectionNext" type="button" data-collection-move="1">Next</button></div></div></section>
  <input type="file" id="collectionPhotoInput" accept="image/*" hidden>
  <div class="stable-list-heading"><h3>Horse list</h3></div>
  <div id="horseList" class="cardgrid"></div>
@@ -1225,11 +1306,10 @@ header .tabs button[aria-selected=true]{background:#f6d38b;color:#17362b;border-
  <div class="section-head"><div><h2>Upcoming races</h2><p>Earliest first · UK time for GB &amp; Irish meetings</p></div><div class="filters"><label class="sr-only" for="upcomingFilter">Filter horse</label><select id="upcomingFilter"></select></div></div><div class="notice warning">Entries can change, and early entries are not confirmed runners. Check the racecard on race day.</div><div id="upcomingList"></div>
 </div>
 <div id="pastPanel" role="tabpanel" hidden>
- <div class="section-head"><div><h2>Past performance</h2><p id="pastIntro">Most recent runs first.</p></div><div class="filters"><label class="sr-only" for="pastFilter">Filter horse</label><select id="pastFilter"></select></div></div><div class="past-subtabs" role="tablist" aria-label="Past performance views"><button type="button" role="tab" aria-selected="true" data-past-view="latest">Latest runs</button><button type="button" role="tab" aria-selected="false" data-past-view="best">Best performers</button><button type="button" role="tab" aria-selected="false" data-past-view="up">On the up</button></div><div id="performanceControls" class="performance-controls" hidden><label>Race type<select id="performanceType"></select></label><div id="bestOnlyControls"><label>Period<select id="performancePeriod"><option value="career">Recorded career</option><option value="year">Last 12 months</option><option value="six">Last six starts</option></select></label><label>Sort by<select id="performanceSort"><option value="winsPct">Win %</option><option value="topPct">Top 3 %</option><option value="wins">Total wins</option></select></label></div></div><details class="trend-method" id="trendMethod" hidden><summary>How the form score is calculated</summary><p>Finish position and distance from the winner carry most weight. Class, opposition, effective carried weight, finishing comments and late-race incidents refine each score. Missing evidence is treated neutrally. At least six recorded starts in the same race type are needed.</p></details><div id="pastList"></div>
-</div>
-<div id="notesPanel" role="tabpanel" hidden>
- <div class="section-head"><div><h2>My notes</h2><p>Newest first · Date and time recorded</p></div><div class="filters"><label class="sr-only" for="notesFilter">Filter horse</label><select id="notesFilter"></select></div></div>
- <div id="notesFormContainer"></div><div id="notesList" class="note-list"></div>
+ <div class="section-head performance-heading"><h2 id="pastTitle">Past Performance</h2></div>
+ <div class="past-subtabs" role="tablist" aria-label="Performance views"><button type="button" role="tab" aria-selected="true" data-past-view="latest">Latest runs</button><button type="button" role="tab" aria-selected="false" data-past-view="best">Best performers</button><button type="button" role="tab" aria-selected="false" data-past-view="up">On the up</button></div>
+ <div id="performanceControls" class="performance-controls"><label>Horse<select id="pastFilter"></select></label><label>Race type<select id="performanceType"></select></label><label>Period<select id="performancePeriod"><option value="career">Recorded career</option><option value="year">Last 12 months</option><option value="six">Last six starts</option></select></label><label>Sort by<select id="performanceSort"></select></label></div>
+ <div id="pastList"></div><details class="trend-method" id="trendMethod" hidden><summary>How the form score is calculated</summary><p>Finish position and distance from the winner carry most weight. Class, opposition, effective carried weight, finishing comments and late-race incidents refine each score. Missing evidence is treated neutrally. At least six recorded starts in the same race type are needed. When all race types are selected, the most recent race type is used for each horse.</p></details>
 </div>
 <footer class="footer"><div>Data: <a href="https://www.sportinglife.com/racing" target="_blank" rel="noopener">Sporting Life</a> · Watchlist and notes saved on this device.</div><div class="inline-actions"><button id="backupBtn">Export backup</button><button id="importBtn">Import backup</button><input type="file" accept="application/json,.json" id="importFile" hidden></div></footer>
 </main>
@@ -1268,11 +1348,11 @@ function validHorse(h){return h&&typeof h.id==='string'&&typeof h.name==='string
 let saved;
 try{saved=JSON.parse(localStorage.getItem(STORAGE)||'null')}catch{}
 let state={horses:Array.isArray(saved?.horses)?saved.horses.filter(validHorse):[],notes:Array.isArray(saved?.notes)?saved.notes.filter(n=>n&&typeof n.text==='string'&&typeof n.horseId==='string'):[],lastSync:saved?.lastSync||null,hiddenRunners:Array.isArray(saved?.hiddenRunners)?saved.hiddenRunners.filter(x=>x&&typeof x.raceId==='string'&&typeof x.horseId==='string'):[],raceFlags:Array.isArray(saved?.raceFlags)?saved.raceFlags.filter(x=>x&&typeof x.raceId==='string'&&typeof x.horseId==='string'):[],raceNotes:Array.isArray(saved?.raceNotes)?saved.raceNotes.filter(n=>n&&typeof n.text==='string'&&typeof n.horseId==='string'&&typeof n.raceId==='string'):[]};
-let horseSort=saved?.horseSortVersion===2&&['added','alpha','last','next'].includes(saved?.horseSort)?saved.horseSort:'alpha',searchOpen=false,searchQuery='',activeTab='horses',isRefreshing=false,openHorse=null,searchItems=[],searchToken=0,searchBusy=false,searchError='',searchVisible=8,searchTotal=0,notesEdit=null;
+let horseSort=saved?.horseSortVersion===2&&['added','alpha','last','next'].includes(saved?.horseSort)?saved.horseSort:'alpha',searchOpen=false,searchQuery='',activeTab='horses',isRefreshing=false,openHorse=null,searchItems=[],searchToken=0,searchBusy=false,searchError='',searchVisible=8,searchTotal=0;
 const noteDrafts=new Map(),profileCache=new Map(),trackTokens=new Map(),raceHorseRecords=new Map(),todayRaceDetails=new Map();
 let inlineNote=null;
 let favouritesOnly=saved?.favouritesOnly===true,collectionOpen=saved?.collectionOpen!==false,collectionId='',collectionHorses=[],collectionMarkup='',photoTarget='';
-let pastView=['latest','best','up'].includes(saved?.pastView)?saved.pastView:'latest',performanceType='',performancePeriod='career',performanceSort='winsPct';
+let pastView=['latest','best','up'].includes(saved?.pastView)?saved.pastView:'latest',performanceType='',performancePeriod='career',performanceSort='winsPct',latestSort='last',trendSort='delta';
 const hiddenRunnerOpen=new Set(),pastExpanded=new Set(),runnerExpanded=new Set(),raceDayCache=new Map(),horseExpanded=new Set(),noteExpanded=new Set(),runnerFormOpen=new Set(),runnerFormMore=new Set(),runnerFormFilters=new Map(),runnerProfiles=new Map();
 let raceFocus=null,justAddedId=null;
 let selectedRaceDate=todayKey(),raceDayMode='today',raceDayToken=0;
@@ -1979,7 +2059,8 @@ function allHorseNotes(id){return state.notes.filter(n=>n.horseId===id).sort((a,
 function combinedNotes(raceId,id){const specific=raceNotesFor(raceId,id),seen=new Set(specific.map(n=>n.id));return [...specific,...allHorseNotes(id).filter(n=>!seen.has(n.id))]}
 function flagMark(flag,withLabel=true){return flag?'<span class="bookmark blue"><span class="flag-icon" aria-hidden="true">⚑</span>'+(withLabel?'<span>Race flag</span>':'<span class="sr-only">Race flag</span>')+'</span>':''}
 function favouriteButton(h){return '<button type="button" class="favourite-button '+(h.favourite?'gold':'green')+'" data-favourite="'+attr(h.id)+'" aria-pressed="'+Boolean(h.favourite)+'" aria-label="'+attr((h.favourite?'Unstar ':'Star ')+h.name)+'" title="'+(h.favourite?'Remove from favourites':'Add to favourites')+'">'+(h.favourite?bookmark(h,true):'<span class="bookmark green"><span class="bookmark-icon star-empty" aria-hidden="true">☆</span><span>Saved</span></span>')+'</button>'}
-function noteListCompact(notes,context=''){return notes.length?'<div class="compact-notes">'+notes.map(n=>'<div class="compact-note"><div class="compact-note-date">'+esc(stampText(n.createdAt))+(n.raceId?' · Race note'+(n.raceCourse?' · '+esc(n.raceCourse):'')+(n.raceDate?' · '+esc(dateText(n.raceDate)):''):'')+'</div><p>'+esc(n.text)+'</p></div>').join('')+'</div>':'<p class="muted">No notes yet.</p>'}
+function findNote(id){return [...state.notes,...state.raceNotes].find(n=>n.id===id)}
+function noteListCompact(notes){return notes.length?'<div class="compact-notes">'+notes.map(n=>'<div class="compact-note"><div class="compact-note-head"><div class="compact-note-date">'+esc(stampText(n.createdAt))+(n.editedAt?' · edited':'')+(n.raceId?' · Race note'+(n.raceCourse?' · '+esc(n.raceCourse):'')+(n.raceDate?' · '+esc(dateText(n.raceDate)):''):'')+'</div><div class="note-actions"><button type="button" class="text-toggle" data-edit-note="'+attr(n.id)+'">Edit</button><button type="button" class="text-toggle note-delete" data-delete-note="'+attr(n.id)+'">Delete</button></div></div><p>'+esc(n.text)+'</p></div>').join('')+'</div>':'<p class="muted">No notes yet.</p>'}
 function notesDisclosure(id,context){const notes=allHorseNotes(id),key=context+':'+id;if(!notes.length)return '';return '<div class="notes-disclosure"><button class="text-toggle" type="button" data-horse-notes="'+attr(key)+'" data-note-horse="'+attr(id)+'" aria-expanded="'+noteExpanded.has(key)+'">Notes ('+notes.length+') <span class="caret" aria-hidden="true"></span></button>'+(noteExpanded.has(key)?'<div class="notes-box">'+noteListCompact(notes)+'<button class="btn secondary small" data-add-note="'+attr(id)+'">Add note</button></div>':'')+'</div>'}
 function promoteRaceNotes(id){const promotion=state.raceNotes.filter(n=>n.horseId===id),existing=new Set(state.notes.map(n=>n.id));state.notes.push(...promotion.filter(n=>!existing.has(n.id)));state.raceNotes=state.raceNotes.filter(n=>n.horseId!==id)}
 function toggleRaceFlag(raceId,id){const existing=flagFor(raceId,id),r=getTodayRace(raceId),h=raceHorseRecords.get(id)||findHorse(id);if(existing){state.raceFlags=state.raceFlags.filter(x=>x!==existing);toast('Race flag removed · notes kept')}else if(h&&r){state.raceFlags.push({raceId:String(raceId),horseId:id,horseName:h.name,raceDate:r.date,raceCourse:r.course,raceTime:r.time,createdAt:new Date().toISOString()});toast(h.name+' flagged for this race')}save();render()}
@@ -2072,13 +2153,13 @@ function formLegend(){return '<div class="form-legend">Pos = finish / runners ·
 function bannerFacts(r,stage,meetingGoing=null){const st=stage||raceStageInfo(r.stage),facts=[r.type&&r.type!=='Not listed'?r.type:'',r.handicap&&!/handicap|hcp/i.test(r.type||'')?'Hcp':'',r.distance,meetingGoing===null?(r.going||'Going TBC'):r.going&&clean(r.going).toLowerCase()!==clean(meetingGoing).toLowerCase()?r.going:'',r.raceClass?'Cl '+r.raceClass:'',r.runnerCount!=null?r.runnerCount+' runners':'',st.label!=='Scheduled'?st.label:''].filter(Boolean);return facts.map(f=>'<span'+(f===st.label?' class="race-state '+(st.label==='Result'?'result':st.color)+'"':'')+'>'+esc(f)+'</span>').join('')}
 
 function render(){
- const hs=state.horses,es=allEntries();$('tabHorses').textContent=hs.length;$('tabUpcoming').textContent=es.length;$('tabNotes').textContent=state.notes.length;
+ const hs=state.horses,es=allEntries();$('tabHorses').textContent=hs.length;$('tabUpcoming').textContent=es.length;
  const failed=hs.filter(h=>h.error&&!h.error.startsWith('Loading')),updated=hs.filter(h=>h.updatedAt);let latest=state.lastSync||updated.map(x=>x.updatedAt).sort().at(-1);
  let txt=isRefreshing?'Refreshing racing data…':failed.length?failed.length+' profile(s) unavailable · saved data shown':activeTab==='today'&&todayData?'Racecards updated '+stampText(todayData.fetchedAt):latest?'Watchlist updated '+stampText(latest):'Sporting Life · Racing data';
  $('syncStatus').textContent=txt;$('refreshBtn').disabled=isRefreshing;$('refreshBtn').innerHTML=isRefreshing?'<span class="loader"></span> Refreshing…':'↻ Refresh';
  const opt='<option value="">All horses</option>'+hs.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(h=>'<option value="'+attr(h.id)+'">'+esc(h.name)+'</option>').join('');
- for(const id of ['upcomingFilter','pastFilter','notesFilter']){const el=$(id),v=el.value;el.innerHTML=opt;el.value=hs.some(h=>h.id===v)?v:''}
- renderHorses();renderToday();renderUpcoming();renderPast();renderNotes();
+ for(const id of ['upcomingFilter','pastFilter']){const el=$(id),v=el.value;el.innerHTML=opt;el.value=hs.some(h=>h.id===v)?v:''}
+ renderHorses();renderToday();renderUpcoming();renderPast();
  if(openHorse&&$('detailDialog').open)renderDetail(openHorse);
  if(searchOpen)searchRender();
 }
@@ -2117,10 +2198,14 @@ function moveCollection(delta,animate=true){
  if(cards[next]&&cards[0]){const left=cards[next].offsetLeft-cards[0].offsetLeft;if(rail.scrollTo)rail.scrollTo({left,behavior:animate?'smooth':'auto'});else rail.scrollLeft=left;if(!animate)updateCollectionCounter()}
  else updateCollectionCounter();
 }
+function applyStableOverview(mode){
+ if(mode==='upcoming'){$('upcomingFilter').value='';setTab('upcoming');window.scrollTo?.(0,0);return}
+ $('horseTrainerFilter').value='';$('horseOwnerFilter').value='';favouritesOnly=mode==='favorites'?!favouritesOnly:false;save();renderHorses();
+}
 function renderCollection(list){
  const rail=$('stableAlbumRail'),section=$('stableCollection'),oldId=collectionId,oldLeft=rail.scrollLeft||0;
  $('stableTotal').textContent=state.horses.length;$('stableFaves').textContent=state.horses.filter(h=>h.favourite).length;$('stableEntered').textContent=state.horses.filter(h=>entries(h).length).length;
- $('favouritesOnly').checked=favouritesOnly;section.hidden=!state.horses.length;collectionHorses=list.slice();
+ $('favouritesOnly').checked=favouritesOnly;$('overviewAll').setAttribute('aria-pressed',String(!favouritesOnly&&!$('horseTrainerFilter').value&&!$('horseOwnerFilter').value));$('overviewFaves').setAttribute('aria-pressed',String(favouritesOnly));section.hidden=!state.horses.length;collectionHorses=list.slice();
  $('collectionToggle').setAttribute('aria-expanded',String(collectionOpen));$('collectionToggleLabel').textContent=collectionOpen?'Collapse':'Expand';$('collectionContent').hidden=!collectionOpen;
  if(!collectionOpen||!state.horses.length){return}
  const selected=list.findIndex(h=>h.id===oldId);collectionId=list[selected>=0?selected:0]?.id||'';
@@ -2209,9 +2294,10 @@ function renderToday(){
  status.hidden=!todayLoading&&!todayError;status.className=todayError?'notice warning':'live';status.innerHTML=todayLoading?'<span class="loader"></span>Loading racecards…':todayError?esc(todayError):'';
  const detail=$('raceDetailView'),focusedView=!!raceFocus;$('raceListControls').hidden=focusedView;box.hidden=focusedView;detail.hidden=!focusedView;
  if(focusedView){
- const scroll=window.scrollY||0;const r=raceDetailData(raceFocus.seed,todayRaceDetails.get(raceFocus.id)?.data),record=todayRaceDetails.get(raceFocus.id),backLabel=raceFocus.previous?'Previous race':raceFocus.dialogId?'Horse details':({horses:'My Stable',upcoming:'Upcoming',past:'Past form',today:'Racecards',notes:'My notes'})[raceFocus.origin]||'Previous screen';
- const stage=raceStageInfo(r.stage),fact=(label,value)=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value||'TBC')+'</dd></div>';
- const detailMarkup='<article class="card focused-race-card"><div class="race-sticky-head" id="raceStickyHead"><div class="race-detail-top"><button class="btn return-origin" data-back-race-focus>Back to '+esc(backLabel)+'</button><span>'+esc(dateText(r.date||selectedRaceDate))+'</span></div><div class="focused-race-head"><div class="race-detail-title"><span class="focus-race-venue">'+esc(timeText(r.time)+' · '+(r.course||'Course TBC'))+'</span><span class="race-detail-status">'+esc(stage.label==='Scheduled'?'':stage.label)+'</span></div><h3>'+esc(r.raceName||'Race details')+'</h3><dl class="race-detail-facts">'+fact('Distance',r.distance)+fact('Class',r.raceClass?String(r.raceClass):'')+fact('Going',r.going)+fact('Type',[r.type,r.handicap?'Handicap':''].filter(Boolean).join(' · '))+fact('Runners',r.runnerCount==null?'':String(r.runnerCount))+'</dl></div></div>'+renderRaceInline(r,record||{loading:true})+'</article>';
+ const scroll=window.scrollY||0;const r=raceDetailData(raceFocus.seed,todayRaceDetails.get(raceFocus.id)?.data),record=todayRaceDetails.get(raceFocus.id),backLabel=raceFocus.previous?'Previous race':raceFocus.dialogId?'Horse details':({horses:'My Stable',upcoming:'Upcoming',past:'Performance',today:'Racecards'})[raceFocus.origin]||'Previous screen';
+ const stage=raceStageInfo(r.stage),go=clean(r.going),baseGoing=goingKey(go),goingShort=shortGoing(baseGoing?titleCase(baseGoing):go)+(baseGoing&&go.toLowerCase().replace(/[-–—]/g,' ').trim()!==baseGoing?'*':''),fact=(label,value,short=value)=>'<div title="'+attr(label+': '+(value||'TBC'))+'"><dt class="sr-only">'+esc(label)+'</dt><dd aria-label="'+attr(value||'TBC')+'"><span class="condition-full" aria-hidden="true">'+esc(value||'TBC')+'</span><span class="condition-short" aria-hidden="true">'+esc(short||'TBC')+'</span></dd></div>';
+ const raceClass=r.raceClass?(/class/i.test(String(r.raceClass))?String(r.raceClass):'Class '+r.raceClass):'Class TBC',raceType=[r.type,r.handicap?'Hcap':''].filter(Boolean).join(' · '),dist=clean(r.distance);
+ const detailMarkup='<article class="card focused-race-card"><div class="race-detail-heading"><div class="race-detail-top"><button class="btn return-origin" data-back-race-focus>Back to '+esc(backLabel)+'</button><span>'+esc(dateText(r.date||selectedRaceDate))+'</span></div><div class="focused-race-head"><div class="race-detail-title"><span class="focus-race-venue">'+esc(timeText(r.time)+' · '+(r.course||'Course TBC'))+'</span><span class="race-detail-status">'+esc(stage.label==='Scheduled'?'':stage.label)+'</span></div><h3>'+esc(r.raceName||'Race details')+'</h3></div></div><div class="race-sticky-head race-condition-strip" id="raceStickyHead"><dl class="race-detail-facts" aria-label="Race conditions">'+fact('Distance',dist,dist.replace(/\s+/g,''))+fact('Type',raceType,[clean(r.type),r.handicap?'Hcp':''].filter(Boolean).join(' ')||'TBC')+fact('Class',raceClass,raceClass.replace(/Class/i,'Cl'))+fact('Going',go.length>24?goingShort:go,goingShort)+'</dl></div>'+(go&&baseGoing&&go.toLowerCase().replace(/[-–—]/g,' ').trim()!==baseGoing?'<p class="race-going-detail">Going: '+esc(go)+'</p>':'')+renderRaceInline(r,record||{loading:true})+'<div class="race-bottom-back"><button class="btn return-origin" data-back-race-focus>Back to '+esc(backLabel)+'</button></div></article>';
  if(detail.innerHTML!==detailMarkup)detail.innerHTML=detailMarkup;
  if(focusId){const input=$(focusId);input?.focus?.({preventScroll:true});if(start!=null&&end!=null)input?.setSelectionRange?.(start,end)}
  if(activeTab==='today')window.scrollTo?.(0,scroll);return;
@@ -2255,23 +2341,24 @@ async function openRaceDetail(id){
  const r=getTodayRace(id);if(!r)return;await navigateRace(id,'',r.date,raceStageInfo(r.stage).label==='Result');
 }
 let popupNote=null;
-function showNotePopup(id,raceId=''){
- const base=findHorse(id)||raceHorseRecords.get(id);if(!base)return;
- const dialog=$('noteDialog');popupNote={id,raceId,scroll:window.scrollY||0,detailScroll:$('dialogBody').scrollTop||0};
- const notes=raceId?combinedNotes(raceId,id):allHorseNotes(id),key=raceId?raceKey(raceId,id):id;
+function showNotePopup(id,raceId='',editId=''){
+ const n=editId?findNote(editId):null,base=findHorse(id)||raceHorseRecords.get(id)||(n?{name:n.horseName}:null);if(!base||editId&&(!n||n.horseId!==id))return;
+ const dialog=$('noteDialog'),old=popupNote,context=old&&old.id===id?old.raceId:raceId;
+ popupNote={id,raceId:context,editId,scroll:old?.scroll??(window.scrollY||0),detailScroll:old?.detailScroll??($('dialogBody').scrollTop||0)};
+ const notes=context?combinedNotes(context,id):allHorseNotes(id),key=editId?'edit:'+editId:context?raceKey(context,id):id,scope=n?n.raceId:context;
  $('noteDialogTitle').textContent='Notes · '+base.name;
- $('noteDialogBody').innerHTML='<form class="note-form popup-note-form" '+(raceId?'data-race-note-form data-race-id="'+attr(raceId)+'"':'data-note-form')+' data-horse-id="'+attr(id)+'">'+(raceId&&!findHorse(id)?'<p class="muted">Race-only note</p>':'')+(notes.length?'<div class="popup-existing-notes">'+noteListCompact(notes)+'</div>':'')+'<label for="popupNoteText">Add note</label><textarea id="popupNoteText" name="note" placeholder="Write an observation…" maxlength="10000" required>'+esc(noteDrafts.get(key)||'')+'</textarea><div class="popup-note-actions"><button type="button" class="btn secondary" data-close-note>Cancel</button><button type="submit" class="btn">Save note</button></div></form>';
+ $('noteDialogBody').innerHTML='<form class="note-form popup-note-form" '+(scope?'data-race-note-form data-race-id="'+attr(scope)+'"':'data-note-form')+' data-horse-id="'+attr(id)+'"'+(editId?' data-edit="'+attr(editId)+'"':'')+'>'+(scope&&!findHorse(id)?'<p class="muted">Race-only note</p>':'')+'<label for="popupNoteText">'+(editId?'Edit note':'Add note')+'</label><textarea id="popupNoteText" name="note" placeholder="Write an observation…" maxlength="10000" required>'+esc(noteDrafts.get(key)??n?.text??'')+'</textarea><div class="popup-note-actions"><button type="button" class="btn secondary" data-close-note>Cancel</button><button type="submit" class="btn">'+(editId?'Save changes':'Save note')+'</button></div>'+(notes.length?'<div class="popup-existing-notes">'+noteListCompact(notes)+'</div>':'')+'</form>';
  if(!dialog.open)dialog.showModal();$('closeNoteDialog').focus?.({preventScroll:true});
 }
 function closeNotePopup(){
  const dialog=$('noteDialog'),old=popupNote;popupNote=null;
- if(old)noteDrafts.delete(old.raceId?raceKey(old.raceId,old.id):old.id);
+ if(old){noteDrafts.delete(old.editId?'edit:'+old.editId:old.raceId?raceKey(old.raceId,old.id):old.id);}
  if(dialog.open)dialog.close();$('noteDialogBody').innerHTML='';
  if(old){const restore=()=>{window.scrollTo?.(0,old.scroll);if($('detailDialog').open)$('dialogBody').scrollTop=old.detailScroll};restore();if(typeof requestAnimationFrame==='function')requestAnimationFrame(restore)}
 }
 function openInlineNote(raceId,id){showNotePopup(id,raceId)}
 function toggleRaceHorse(raceId,id){if(findHorse(id)){removeHorse(id);return}const base=raceHorseRecords.get(id);if(!base)return;addHorse(id,null,base)}
-function saveInlineRaceNote(form){const id=form.dataset.horseId,raceId=form.dataset.raceId,text=clean(form.querySelector('textarea').value),base=raceHorseRecords.get(id)||findHorse(id),r=getTodayRace(raceId);if(!text||!base||!r)return;const n={id:crypto.randomUUID?.()||String(Date.now())+Math.random(),horseId:id,horseName:base.name,text,createdAt:new Date().toISOString(),raceId:String(raceId),raceDate:r.date,raceCourse:r.course};(findHorse(id)?state.notes:state.raceNotes).push(n);if(!findHorse(id)&&!flagFor(raceId,id))state.raceFlags.push({raceId:String(raceId),horseId:id,horseName:base.name,raceDate:r.date,raceCourse:r.course,raceTime:r.time,createdAt:n.createdAt});noteDrafts.delete(raceKey(raceId,id));save();render();if(popupNote)closeNotePopup();toast(findHorse(id)?'Race note saved to My Notes':'Note saved for this race only')}
+function saveInlineRaceNote(form){const id=form.dataset.horseId,raceId=form.dataset.raceId,text=clean(form.querySelector('textarea').value),base=raceHorseRecords.get(id)||findHorse(id),r=getTodayRace(raceId);if(form.dataset.edit){updateExistingNote(form);return}if(!text||!base||!r)return;const n={id:crypto.randomUUID?.()||String(Date.now())+Math.random(),horseId:id,horseName:base.name,text,createdAt:new Date().toISOString(),raceId:String(raceId),raceDate:r.date,raceCourse:r.course};(findHorse(id)?state.notes:state.raceNotes).push(n);if(!findHorse(id)&&!flagFor(raceId,id))state.raceFlags.push({raceId:String(raceId),horseId:id,horseName:base.name,raceDate:r.date,raceCourse:r.course,raceTime:r.time,createdAt:n.createdAt});noteDrafts.delete(raceKey(raceId,id));save();render();if(popupNote)closeNotePopup();toast(findHorse(id)?'Race note saved to horse':'Note saved for this race only')}
 function renderUpcoming(){
  const selected=$('upcomingFilter').value,items=allEntries().filter(r=>!selected||r.horseId===selected);let oldDate='';
  $('upcomingList').innerHTML=items.length?items.map(r=>{
@@ -2279,7 +2366,7 @@ function renderUpcoming(){
  return group+'<article class="card compact-card upcoming-compact'+markClass(h)+'"><div class="compact-heading upcoming-heading"><div class="compact-title"><span class="compact-name">'+horseSilk(h,r)+'<strong>'+esc(h.name)+'</strong></span><span>'+esc(timeText(r.time)+' · '+(r.course||'Course TBC'))+'</span></div>'+bookmark(h,true)+'</div><div class="upcoming-race-name">'+esc(r.raceName||'Race details pending')+'</div><div class="compact-race-actions"><button type="button" class="btn secondary small" data-go-race="'+attr(r.raceId)+'" data-go-horse="'+attr(h.id)+'" data-go-date="'+attr(r.date)+'" data-go-past="false">View racecard</button><button type="button" class="btn secondary small" data-add-note="'+attr(h.id)+'">Add note</button><span class="muted">'+esc([r.distance,r.type,r.raceClass?'Class '+r.raceClass:'',r.going,...weightRatingLabels(r.weight,r.rating,{currentWeight:poundsLabel(effectiveWeight(r)),currentClaim:weightInfo(r).claim,...insight.comparison})].filter(Boolean).join(' · '))+'</span></div><div class="upcoming-insight"><p class="unified-insight"><strong class="insight-label">Form insight</strong> '+insightMarkup(insight)+'</p>'+(r.sourceComment?'<p class="source-comment"><strong>Sporting Life</strong> '+esc(r.sourceComment)+'</p>':'')+'</div>'+notesDisclosure(h.id,'upcoming-'+r.raceId)+'</article>'
  }).join(''):empty('','No upcoming entries found',state.horses.length?'No future entries are currently listed for these horses.':'Add horses to see their future race entries.','<button class="btn secondary" data-tab="horses">My Stable</button>')
 }
-function pastCard(h,detail=false,defaultType='all'){const all=h.runs||[],filter=pastFormFilters.get(h.id)||defaultType,runs=filter==='all'?all:all.filter(r=>typeKey(r.type)===filter),insight=assessForm({...h,runs},null,{trainerRuns:all}),more=pastFormMore.has(h.id),types=[...new Set(all.map(r=>typeKey(r.type)).filter(Boolean))];return '<div class="past-form-content"><div class="past-form-toolbar"><label>Race type <select data-past-form-filter="'+attr(h.id)+'"><option value="all">All types</option>'+types.map(t=>'<option value="'+attr(t)+'"'+(t===filter?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label><span>'+runs.length+' run'+(runs.length===1?'':'s')+'</span></div>'+formTable(more?runs:runs.slice(0,6),h.id)+(runs.length>6?'<button class="text-toggle earlier-form" type="button" data-past-more="'+attr(h.id)+'">'+(more?'Show last six':'Show earlier ('+(runs.length-6)+')')+'</button>':'')+formLegend()+'<p class="unified-insight past-insight"><strong class="insight-label">Form insight</strong> '+insightMarkup(insight)+'</p><div class="past-source"><button type="button" class="btn secondary small" data-add-note="'+attr(h.id)+'">Add note</button><a target="_blank" rel="noopener" href="'+attr(sourceHorse(h))+'">Full source form</a></div></div>'}
+function pastCard(h,detail=false,defaultType='all'){const all=h.runs||[],filter=(pastFormFilters.get(h.id)==='all'||all.some(r=>typeKey(r.type)===pastFormFilters.get(h.id)))?pastFormFilters.get(h.id):defaultType,runs=filter==='all'?all:all.filter(r=>typeKey(r.type)===filter),insight=assessForm({...h,runs},null,{trainerRuns:all}),more=pastFormMore.has(h.id),types=[...new Set(all.map(r=>typeKey(r.type)).filter(Boolean))];return '<div class="past-form-content"><div class="past-form-toolbar"><label>Race type <select data-past-form-filter="'+attr(h.id)+'"><option value="all">All types</option>'+types.map(t=>'<option value="'+attr(t)+'"'+(t===filter?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label><span>'+runs.length+' run'+(runs.length===1?'':'s')+'</span></div>'+formTable(more?runs:runs.slice(0,6),h.id)+(runs.length>6?'<button class="text-toggle earlier-form" type="button" data-past-more="'+attr(h.id)+'">'+(more?'Show last six':'Show earlier ('+(runs.length-6)+')')+'</button>':'')+formLegend()+'<p class="unified-insight past-insight"><strong class="insight-label">Form insight</strong> '+insightMarkup(insight)+'</p><div class="past-source"><button type="button" class="btn secondary small" data-add-note="'+attr(h.id)+'">Add note</button><a target="_blank" rel="noopener" href="'+attr(sourceHorse(h))+'">Full source form</a></div></div>'}
 function performanceRuns(h,type='',period='career'){
  let runs=usableRuns(h.runs).filter(r=>!type||typeKey(r.type)===type);
  if(period==='year')runs=runs.filter(r=>dayDiff(todayKey(),r.date)<=365&&dayDiff(todayKey(),r.date)>=0);
@@ -2300,8 +2387,8 @@ function trendRunQuality(run,baseline,weightComparable){
  const themes=commentThemes([run],run),finishing=(themes.latestStrong?.045:0)-(themes.latestWeak?.045:0);
  return Math.max(0,Math.min(100,100*(raw+Math.max(-.09,Math.min(.09,classContext+fieldContext+markContext))+weightContext+finishing)));
 }
-function improvementPerformance(h,type=''){
- const all=performanceRuns(h),kind=type||typeKey(all[0]?.type),runs=performanceRuns(h,kind).slice(0,6);
+function improvementPerformance(h,type='',period='career'){
+ const all=performanceRuns(h,'',period),kind=type||typeKey(all[0]?.type),runs=performanceRuns(h,kind,period).slice(0,6);
  if(runs.length<6||!kind)return {h,kind,runs,ready:false};
  const mean=xs=>xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null,valid=xs=>xs.filter(x=>x!=null),claims=runs.some(r=>weightInfo(r).claim>0),weightComparable=!claims||runs.every(r=>weightInfo(r).verified);
  const baseline={cls:mean(valid(runs.map(classLevel))),opp:mean(valid(runs.map(r=>r.opposition?.avgOR))),weight:weightComparable?mean(valid(runs.map(effectiveWeight))):null,or:mean(valid(runs.map(r=>ratingNum(r.rating))))};
@@ -2321,7 +2408,7 @@ function improvementPerformance(h,type=''){
  return {h,kind,runs,ready:true,latest,previous,overall,delta,reason:details.length?details[0]+(details.length>1?'; '+details.slice(1,3).join(', '):''):delta>=4?'Recent performances have improved':delta<=-4?'Recent performances have declined':'Similar performance across both periods'};
 }
 function performanceExpanded(h,view){
- const open=pastExpanded.has(h.id),type=performanceType||(view==='up'?typeKey(usableRuns(h.runs)[0]?.type):'')||'all';return notesDisclosure(h.id,'past-'+view)+(open?'<div class="past-body" id="past-'+attr(h.id)+'">'+pastCard(h,true,type)+'</div>':'')
+ const open=pastExpanded.has(h.id),type=performanceType||(view==='up'?typeKey(performanceRuns(h,'',performancePeriod)[0]?.type):'')||'all';return notesDisclosure(h.id,'past-'+view)+(open?'<div class="past-body" id="past-'+attr(h.id)+'">'+pastCard({...h,runs:performanceRuns(h,type==='all'?'':type,performancePeriod)},true,type)+'</div>':'')
 }
 function percent(v){return v==null?'—':Math.round(v)+'%'}
 function renderBestPerformers(horses){
@@ -2329,38 +2416,30 @@ function renderBestPerformers(horses){
  return results.map((r,i)=>{const h=r.h,open=pastExpanded.has(h.id),limited=r.count>0&&r.count<5;return '<article class="card analytics-card'+markClass(h)+'"><button class="analytics-row" data-past-toggle="'+attr(h.id)+'" aria-expanded="'+open+'"><span class="analytics-rank">'+(r.count?i+1:'—')+'</span><span class="analytics-name">'+horseSilk(h)+'<span><strong>'+esc(h.name)+'</strong><small>'+esc(r.count?r.count+' starts · '+r.wins+' wins'+(limited?' · small sample':''):'No recorded starts')+'</small></span></span>'+bookmark(h,false)+'<span class="caret"></span></button><div class="performance-metrics"><div><span>Win rate <b>'+percent(r.winsPct)+'</b></span><div class="metric-track"><i style="width:'+(r.winsPct||0)+'%"></i></div></div><div><span>Top 3 <b>'+percent(r.topPct)+'</b></span><div class="metric-track top-three"><i style="width:'+(r.topPct||0)+'%"></i></div></div></div>'+performanceExpanded(h,'best')+'</article>'}).join('');
 }
 function renderImprovers(horses){
- const results=horses.map(h=>improvementPerformance(h,performanceType)).sort((a,b)=>Number(b.ready)-Number(a.ready)||(b.delta??-999)-(a.delta??-999)||(b.latest??-999)-(a.latest??-999)||a.h.name.localeCompare(b.h.name)),n=v=>Math.round(v);
+ const results=horses.map(h=>improvementPerformance(h,performanceType,performancePeriod)).sort((a,b)=>Number(b.ready)-Number(a.ready)||(b[trendSort]??-999)-(a[trendSort]??-999)||(b.latest??-999)-(a.latest??-999)||a.h.name.localeCompare(b.h.name)),n=v=>Math.round(v);
  return results.map(r=>{const h=r.h,open=pastExpanded.has(h.id),tone=!r.ready?'limited':r.delta>=4?'improving':r.delta<=-4?'declining':'steady',change=r.ready?Math.round(r.delta):0;return '<article class="card analytics-card trend-card'+markClass(h)+'"><button type="button" class="analytics-row trend-row" data-past-toggle="'+attr(h.id)+'" aria-expanded="'+open+'"><span class="analytics-name">'+horseSilk(h)+'<span><strong>'+esc(h.name)+'</strong><small>'+esc(r.kind||'Race type unknown')+'</small></span></span><span class="trend-label '+tone+'">'+(r.ready?(change>0?'+':'')+change+' pts':'Limited form')+'</span>'+bookmark(h,false)+'<span class="caret"></span></button>'+(r.ready?'<div class="trend-bar-row"><span>Last 3</span><div class="metric-track"><i style="width:'+r.latest+'%"></i></div><strong>'+n(r.latest)+'</strong></div><div class="trend-bar-row previous"><span>Previous 3</span><div class="metric-track"><i style="width:'+r.previous+'%"></i></div><strong>'+n(r.previous)+'</strong></div><div class="trend-caption"><span>Last 6 avg <b>'+n(r.overall)+'</b></span><span>'+({improving:'Improving',declining:'Declining',steady:'Steady'})[tone]+'</span></div><div class="trend-formline"><span>Latest first</span>'+formChips(r.runs)+'</div><p class="trend-reason">'+esc(r.reason)+'.</p>':'<div class="trend-insufficient">'+esc(r.runs.length+' of 6 comparable starts needed for a reliable trend.')+'</div>')+performanceExpanded(h,'up')+'</article>'}).join('');
 }
 function renderPerformanceControls(){
  const selector=$('performanceType'),types=[...new Set(state.horses.flatMap(h=>usableRuns(h.runs).map(r=>typeKey(r.type))).filter(Boolean))].sort();
- selector.innerHTML='<option value="">'+(pastView==='up'?'Latest race type':'All race types')+'</option>'+types.map(t=>'<option value="'+attr(t)+'">'+esc(t)+'</option>').join('');if(performanceType&&!types.includes(performanceType))performanceType='';selector.value=performanceType;
- $('performancePeriod').value=performancePeriod;$('performanceSort').value=performanceSort;$('performanceControls').hidden=pastView==='latest';$('bestOnlyControls').hidden=pastView!=='best';$('trendMethod').hidden=pastView!=='up';
- $('pastIntro').textContent=pastView==='latest'?'Most recent runs first.':pastView==='best'?'Recorded starts, including non-finishers. Percentages use these starts only.':'Compare six races of the same type: latest three versus previous three. Form score is out of 100, not a win probability.';
+ selector.innerHTML='<option value="">All race types</option>'+types.map(t=>'<option value="'+attr(t)+'">'+esc(t)+'</option>').join('');if(performanceType&&!types.includes(performanceType))performanceType='';selector.value=performanceType;
+ const options=pastView==='best'?[['winsPct','Win %'],['topPct','Top 3 %'],['wins','Total wins']]:pastView==='up'?[['delta','Improvement'],['latest','Latest 3 score']]:[['last','Latest run'],['alpha','A–Z']];
+ $('performanceSort').innerHTML=options.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('');
+ $('performanceSort').value=pastView==='best'?performanceSort:pastView==='up'?trendSort:latestSort;
+ $('performancePeriod').value=performancePeriod;$('performanceControls').hidden=false;$('trendMethod').hidden=pastView!=='up';
+ $('pastTitle').textContent=({latest:'Past Performance',best:'Best Performers',up:'On the Up'})[pastView];
  document.querySelectorAll?.('[data-past-view]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.pastView===pastView)));
 }
 function renderPast(){
- const filter=$('pastFilter').value,horses=sortedHorses(state.horses.filter(h=>!filter||filter===h.id),'last');renderPerformanceControls();
+ renderPerformanceControls();const filter=$('pastFilter').value,matching=state.horses.filter(h=>(!filter||filter===h.id)&&(!performanceType&&performancePeriod==='career'||performanceRuns(h,performanceType,performancePeriod).length));
+ const horses=matching.slice().sort(latestSort==='alpha'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>{const ar=performanceRuns(a,performanceType,performancePeriod)[0],br=performanceRuns(b,performanceType,performancePeriod)[0];return ((br?.date||'')+'T'+(br?.time||'')).localeCompare((ar?.date||'')+'T'+(ar?.time||''))||a.name.localeCompare(b.name)});
+ if(!horses.length){$('pastList').innerHTML=state.horses.length?empty('','No matching form','Change the filters to see more horses.'):empty('','No horses in My Stable','Add horses to see their recorded form.','<button class="btn" data-tab="horses">Add a horse</button>');return}
+
  if(pastView!=='latest'){$('pastList').innerHTML=horses.length?(pastView==='best'?renderBestPerformers(horses):renderImprovers(horses)):empty('','No horses in My Stable','Add horses to see their recorded form.');return}
- $('pastList').innerHTML=horses.length?horses.map(h=>{const last=h.runs?.[0],st=runStats(h),open=pastExpanded.has(h.id);return '<article class="card past-overview'+markClass(h)+(open?' expanded':'')+'"><button type="button" class="past-toggle" data-past-toggle="'+attr(h.id)+'" aria-expanded="'+open+'" aria-controls="past-'+attr(h.id)+'"><span class="past-title"><span class="compact-name">'+horseSilk(h)+'<strong>'+esc(h.name)+'</strong></span><span class="past-last">'+esc(last?dateText(last.date)+' · '+last.course:'No previous race listed')+'</span></span>'+bookmark(h,true)+'<span class="caret" aria-hidden="true"></span><span class="past-stats">'+esc(st.wins+' wins · '+st.count+' recorded runs')+'</span><span class="past-chips">'+formChips(h.runs||[])+'</span></button>'+notesDisclosure(h.id,'past')+(open?'<div class="past-body" id="past-'+attr(h.id)+'">'+pastCard(h,true)+'</div>':'')+'</article>'}).join(''):empty('','No past form to display','Add horses to see their recorded results and recent form.','<button class="btn" data-tab="horses">Add a horse</button>');
+ $('pastList').innerHTML=horses.length?horses.map(h=>{const runs=performanceRuns(h,performanceType,performancePeriod),last=runs[0],st={wins:countWin(runs),count:runs.length},open=pastExpanded.has(h.id);return '<article class="card past-overview'+markClass(h)+(open?' expanded':'')+'"><button type="button" class="past-toggle" data-past-toggle="'+attr(h.id)+'" aria-expanded="'+open+'" aria-controls="past-'+attr(h.id)+'"><span class="past-title"><span class="compact-name">'+horseSilk(h)+'<strong>'+esc(h.name)+'</strong></span><span class="past-last">'+esc(last?dateText(last.date)+' · '+last.course:'No previous race listed')+'</span></span>'+bookmark(h,true)+'<span class="caret" aria-hidden="true"></span><span class="past-stats">'+esc(st.wins+' wins · '+st.count+' recorded runs')+'</span><span class="past-chips">'+formChips(runs)+'</span></button>'+performanceExpanded(h,'latest')+'</article>'}).join(''):empty('','No past form to display','Add horses to see their recorded results and recent form.','<button class="btn" data-tab="horses">Add a horse</button>');
 }
-function noteForm(horseId='',draft='',isDialog=false,editId=null){
- if(!findHorse(horseId))return '';
- const textareaId=isDialog?'detailNoteText':'noteText';
- return '<form class="note-form" data-note-form data-horse-id="'+attr(horseId)+'" '+(editId?'data-edit="'+attr(editId)+'"':'')+'><label for="'+textareaId+'">'+(editId?'Edit note':'New note')+'</label><textarea name="note" id="'+textareaId+'" placeholder="Add an observation…" required maxlength="10000">'+esc(draft)+'</textarea><div class="inline-actions">'+(editId?'<button type="button" class="btn secondary" data-cancel-edit>Cancel</button>':'')+'<button class="btn" type="submit">'+(editId?'Save changes':'Save note')+'</button></div></form>';
-}
-function noteCards(notes,detail=false){return notes.slice().sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).map(n=>'<article class="note-card'+markClass(findHorse(n.horseId))+'"><div class="note-head"><b>'+esc(findHorse(n.horseId)?.name||n.horseName||'Removed horse')+'</b><time datetime="'+attr(n.createdAt)+'">'+esc(stampText(n.createdAt))+(n.editedAt?' · edited':'')+'</time></div>'+(n.raceId?'<div class="note-context">Race note'+(n.raceCourse?' · '+esc(n.raceCourse):'')+(n.raceDate?' · '+esc(dateText(n.raceDate)):'')+'</div>':'')+'<div class="note-text">'+esc(n.text)+'</div><div class="inline-actions"><button class="btn secondary small" data-edit-note="'+attr(n.id)+'">Edit</button><button class="btn danger small" data-delete-note="'+attr(n.id)+'">Delete</button></div></article>').join('')}
-function renderNotes(){
- const selected=clean($('notesFilter').value),selectedHorse=findHorse(selected),filtered=state.notes.filter(n=>!selected||n.horseId===selected);
- let n=notesEdit?state.notes.find(n=>n.id===notesEdit&&n.horseId===selected):null;
- if(notesEdit&&!n)notesEdit=null;
- if(selectedHorse){const key=n?'edit:'+n.id:selected;const draft=noteDrafts.has(key)?noteDrafts.get(key):n?n.text:'';$('notesFormContainer').innerHTML='<div class="card">'+noteForm(selected,draft,false,n?.id)+'</div>'}
- else if(state.horses.length)$('notesFormContainer').innerHTML='<div class="notes-add-hint">Select a horse above to add a note.</div>';
- else $('notesFormContainer').innerHTML=empty('','No horses saved','Add a horse before writing a note.','<button class="btn" data-tab="horses">Find a horse</button>');
- $('notesList').innerHTML=filtered.length?noteCards(filtered):state.horses.length?empty('','No notes'+(selectedHorse?' for '+selectedHorse.name:''),''):''}
-function renderDetail(id){const h=findHorse(id);if(!h){$('detailDialog').close();return}const n=state.notes.filter(n=>n.horseId===id);const j=jockeySummary(h);const existingDraft=noteDrafts.get(id)||$('detailNoteText')?.value||'';$('dialogTitle').textContent=h.name;
- $('dialogBody').innerHTML='<div class="horse-head">'+horseSilk(h)+'<div><h3>'+esc(h.name)+'</h3><p>'+esc([h.age?h.age+'yo':'',h.colour,h.sex].filter(Boolean).join(' · '))+'</p></div></div><dl class="gridfields">'+[['Trainer',h.trainer],['Owner',h.owner],['Recent jockey',j.name],['Latest rating',h.runs?.[0]?.rating],['Sire',h.sire],['Dam',h.dam],['Foaled',h.foaled?dateText(h.foaled):''],['Last updated',h.updatedAt?stampText(h.updatedAt):'Not yet refreshed']].map(([a,b])=>gridField(a,b)).join('')+'</dl><p class="muted" style="font-size:14px">'+esc(j.detail)+'</p>'+(h.error?'<div class="notice warning">'+esc(h.error)+'</div>':'')+'<div class="inline-actions"><a target="_blank" rel="noopener" href="'+attr(sourceHorse(h))+'">Original profile</a><button class="btn secondary small" data-refresh-horse="'+attr(id)+'">↻ Refresh horse</button></div><div class="section-head"><h2>Upcoming entries</h2></div>'+(entries(h).length?entries(h).map(r=>raceCard(r,h,{detail:true})).join(''):'<p class="muted">No future races listed by the source.</p>')+'<div class="section-head"><h2>Past form</h2></div>'+pastCard(h,true)+'<div class="section-head"><h2>Notes</h2></div>'+noteForm(id,existingDraft,true)+'<div class="note-list">'+(n.length?noteCards(n,true):'<p class="muted">No notes for this horse yet.</p>')+'</div>'}
-function setTab(tab,skipLoad=false){if(!['horses','today','upcoming','past','notes'].includes(tab))return;if(!skipLoad&&raceFocus){raceFocus=null;inlineNote=null;window.scrollTo?.(0,0)}if(tab!=='horses')closeSearch();activeTab=tab;for(const t of ['horses','today','upcoming','past','notes'])$(t+'Panel').hidden=t!==tab;document.querySelectorAll('nav [data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));render();if(tab==='today'&&!skipLoad&&!raceFocus){if(raceDayMode==='today'&&selectedRaceDate!==todayKey())chooseRaceDate('today');else if(raceDayMode==='tomorrow'&&selectedRaceDate!==tomorrowKey())chooseRaceDate('tomorrow');else loadToday()}}
+function renderDetail(id){const h=findHorse(id);if(!h){$('detailDialog').close();return}const n=state.notes.filter(n=>n.horseId===id);const j=jockeySummary(h);$('dialogTitle').textContent=h.name;
+ $('dialogBody').innerHTML='<div class="horse-head">'+horseSilk(h)+'<div><h3>'+esc(h.name)+'</h3><p>'+esc([h.age?h.age+'yo':'',h.colour,h.sex].filter(Boolean).join(' · '))+'</p></div></div><dl class="gridfields">'+[['Trainer',h.trainer],['Owner',h.owner],['Recent jockey',j.name],['Latest rating',h.runs?.[0]?.rating],['Sire',h.sire],['Dam',h.dam],['Foaled',h.foaled?dateText(h.foaled):''],['Last updated',h.updatedAt?stampText(h.updatedAt):'Not yet refreshed']].map(([a,b])=>gridField(a,b)).join('')+'</dl><p class="muted" style="font-size:14px">'+esc(j.detail)+'</p>'+(h.error?'<div class="notice warning">'+esc(h.error)+'</div>':'')+'<div class="inline-actions"><a target="_blank" rel="noopener" href="'+attr(sourceHorse(h))+'">Original profile</a><button class="btn secondary small" data-refresh-horse="'+attr(id)+'">↻ Refresh horse</button></div><div class="section-head"><h2>Upcoming entries</h2></div>'+(entries(h).length?entries(h).map(r=>raceCard(r,h,{detail:true})).join(''):'<p class="muted">No future races listed by the source.</p>')+'<div class="section-head"><h2>Past form</h2></div>'+pastCard(h,true)+'<div class="section-head"><h2>Notes</h2></div>'+'<div class="note-list"><button type="button" class="btn secondary small" data-add-note="'+attr(id)+'">Add note</button>'+noteListCompact(n)+'</div>'}
+function setTab(tab,skipLoad=false){if(!['horses','today','upcoming','past'].includes(tab))return;if(!skipLoad&&raceFocus){raceFocus=null;inlineNote=null;window.scrollTo?.(0,0)}if(tab!=='horses')closeSearch();activeTab=tab;for(const t of ['horses','today','upcoming','past'])$(t+'Panel').hidden=t!==tab;document.querySelectorAll('nav [data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));render();if(tab==='today'&&!skipLoad&&!raceFocus){if(raceDayMode==='today'&&selectedRaceDate!==todayKey())chooseRaceDate('today');else if(raceDayMode==='tomorrow'&&selectedRaceDate!==tomorrowKey())chooseRaceDate('tomorrow');else loadToday()}}
 function focusSearch(){setTab('horses');$('searchInput').focus();$('searchInput').scrollIntoView({behavior:'smooth',block:'center'})}
 function trackButton(id,wide=false){const saved=findHorse(id);return '<button class="btn '+(saved?'added':'')+' small" data-track="'+attr(id)+'" aria-pressed="'+(saved?'true':'false')+'" aria-label="'+attr(saved?'Remove from my horses':'Add to my horses')+'" title="'+(saved?'Click to remove':'Add to my horses')+'">'+(saved?'✓ Added':'+ Add')+'</button>'}
 function closeSearch(clear=false){searchOpen=false;$('searchStatus').hidden=true;$('searchResults').hidden=true;if(clear){searchToken++;searchQuery='';searchItems=[];searchBusy=false;searchError='';searchTotal=0;$('searchInput').value='';$('searchBtn').disabled=false;$('searchResults').innerHTML='';}}
@@ -2395,13 +2474,20 @@ async function refreshHorse(id,button){const h=findHorse(id);if(!h||trackTokens.
 function openDetail(id){if(!findHorse(id))return;openHorse=id;$('dialogBody').innerHTML='';renderDetail(id);if(!$('detailDialog').open)$('detailDialog').showModal();$('dialogBody').scrollTop=0;$('closeDialog').focus()}
 function closeDetail(){openHorse=null;if($('detailDialog').open)$('detailDialog').close();$('dialogBody').innerHTML=''}
 function goNote(id){showNotePopup(id)}
-function saveNote(form){const id=form.dataset.horseId,text=clean(form.querySelector('textarea').value);if(!text||!findHorse(id))return;let existing=form.dataset.edit?state.notes.find(n=>n.id===form.dataset.edit):null;if(existing){existing.text=text;existing.horseId=id;existing.horseName=horseName(id);existing.editedAt=new Date().toISOString()}else state.notes.push({id:crypto.randomUUID?.()||String(Date.now())+Math.random(),horseId:id,horseName:horseName(id),text,createdAt:new Date().toISOString()});if(existing)noteDrafts.delete('edit:'+existing.id);noteDrafts.delete(id);notesEdit=null;form.querySelector('textarea').value='';save();render();if(popupNote)closeNotePopup();toast(existing?'Note updated':'Note saved')}
+function updateExistingNote(form){
+ const n=findNote(form.dataset.edit),text=clean(form.querySelector('textarea').value);
+ if(!n||n.horseId!==form.dataset.horseId||!text)return;
+ n.text=text;n.editedAt=new Date().toISOString();noteDrafts.delete('edit:'+n.id);save();render();if(popupNote)closeNotePopup();toast('Note updated');
+}
+function saveNote(form){const id=form.dataset.horseId,text=clean(form.querySelector('textarea').value);if(form.dataset.edit){updateExistingNote(form);return}if(!text||!findHorse(id))return;state.notes.push({id:crypto.randomUUID?.()||String(Date.now())+Math.random(),horseId:id,horseName:horseName(id),text,createdAt:new Date().toISOString()});noteDrafts.delete(id);save();render();if(popupNote)closeNotePopup();toast('Note saved')}
+function deleteNote(id){const n=findNote(id);if(!n||!confirm('Delete this note permanently?'))return;state.notes=state.notes.filter(x=>x.id!==id);state.raceNotes=state.raceNotes.filter(x=>x.id!==id);noteDrafts.delete('edit:'+id);save();render();if(popupNote){const old=popupNote;showNotePopup(old.id,old.raceId,old.editId===id?'':old.editId)}toast('Note deleted')}
 function exportBackup(){const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),horses:state.horses,notes:state.notes,raceFlags:state.raceFlags,raceNotes:state.raceNotes,hiddenRunners:state.hiddenRunners,lastSync:state.lastSync,horseSort},null,2)],{type:'application/json'});const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download='heaths-picks-backup-'+todayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Backup downloaded')}
 async function importBackup(file){try{const p=JSON.parse(await file.text());if(p.version!==1||!Array.isArray(p.horses)||!Array.isArray(p.notes)||!p.horses.every(validHorse)||!p.notes.every(n=>n&&typeof n.id==='string'&&typeof n.horseId==='string'&&typeof n.text==='string'&&typeof n.createdAt==='string'))throw Error('Invalid file');if(!confirm('Merge this backup with your watchlist? Existing horses and notes will be kept.'))return;for(const h of p.horses){const existing=findHorse(h.id);if(!existing)state.horses.push({...h,runs:Array.isArray(h.runs)?h.runs:[],entries:Array.isArray(h.entries)?h.entries:[]});else {if(h.favourite)existing.favourite=true;if(!existing.collectionPhoto&&safeHorsePhoto(h.collectionPhoto))existing.collectionPhoto=safeHorsePhoto(h.collectionPhoto)}}for(const n of p.notes)if(!state.notes.some(x=>x.id===n.id))state.notes.push(n);for(const x of Array.isArray(p.hiddenRunners)?p.hiddenRunners:[])if(x&&typeof x.raceId==='string'&&typeof x.horseId==='string'&&!runnerHidden(x.raceId,x.horseId))state.hiddenRunners.push(x);for(const f of Array.isArray(p.raceFlags)?p.raceFlags:[])if(f&&typeof f.raceId==='string'&&typeof f.horseId==='string'&&!flagFor(f.raceId,f.horseId))state.raceFlags.push(f);for(const n of Array.isArray(p.raceNotes)?p.raceNotes:[])if(n&&typeof n.id==='string'&&typeof n.raceId==='string'&&typeof n.horseId==='string'&&typeof n.createdAt==='string'&&typeof n.text==='string'&&![...state.raceNotes,...state.notes].some(x=>x.id===n.id))state.raceNotes.push(n);for(const h of state.horses)promoteRaceNotes(h.id);save();render();toast('Backup imported')}catch{toast('Could not import this file. Choose a valid Heath’s Picks JSON backup.')}finally{$('importFile').value=''}}
 document.addEventListener('error',e=>{const img=e.target;if(img?.classList?.contains('collector-photo')){img.hidden=true;const fallback=img.parentElement?.querySelector('.collector-silk-art');if(fallback)fallback.hidden=false;return}if(!img?.classList?.contains('silk-icon'))return;const fallback=img.dataset?.silkFallback;if(fallback){delete img.dataset.silkFallback;img.title='Previous race silks';img.src=fallback}else {img.hidden=true;const monogram=img.parentElement?.querySelector('.collector-monogram');if(monogram)monogram.hidden=false}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){const row=e.target.closest('[data-form-race]');if(row)navigateRace(row.dataset.formRace,row.dataset.formHorse,row.dataset.formDate,true);return}
  if(b.dataset.tab)setTab(b.dataset.tab);
  if(b.dataset.pastView&&['latest','best','up'].includes(b.dataset.pastView)){pastView=b.dataset.pastView;save();renderPast()}
+ if(b.dataset.stableOverview)applyStableOverview(b.dataset.stableOverview);
  if(b.dataset.collectionMove)moveCollection(Number(b.dataset.collectionMove));
  if(b.dataset.collectionPhoto){photoTarget=b.dataset.collectionPhoto;$('collectionPhotoInput').click()}
  if(b.dataset.removePhoto){const h=findHorse(b.dataset.removePhoto);if(h&&h.collectionPhoto){delete h.collectionPhoto;save();renderHorses()}}
@@ -2441,9 +2527,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
  if(b.dataset.addNote)goNote(b.dataset.addNote);
  if(b.dataset.refreshHorse)refreshHorse(b.dataset.refreshHorse,b);
  if(b.dataset.remove)removeHorse(b.dataset.remove);
- if(b.dataset.deleteNote){if(confirm('Delete this note permanently?')){state.notes=state.notes.filter(x=>x.id!==b.dataset.deleteNote);if(notesEdit===b.dataset.deleteNote)notesEdit=null;save();render();toast('Note deleted')}}
- if(b.dataset.editNote){const n=state.notes.find(x=>x.id===b.dataset.editNote);if(n&&!findHorse(n.horseId)){toast('Add the horse back to edit this note.');return}if(n){if($('detailDialog').open)closeDetail();setTab('notes');$('notesFilter').value=n.horseId;notesEdit=n.id;noteDrafts.set('edit:'+n.id,n.text);renderNotes();$('noteText')?.focus()}}
- if(b.hasAttribute('data-cancel-edit')){if(notesEdit)noteDrafts.delete('edit:'+notesEdit);notesEdit=null;renderNotes()}
+ if(b.dataset.deleteNote)deleteNote(b.dataset.deleteNote);
+ if(b.dataset.editNote){const n=findNote(b.dataset.editNote);if(n)showNotePopup(n.horseId,popupNote?.raceId||n.raceId||'',n.id)}
+
 
 });
 $('closeNoteDialog').addEventListener('click',closeNotePopup);$('noteDialog').addEventListener('cancel',e=>{e.preventDefault();closeNotePopup()});
@@ -2458,7 +2544,7 @@ $('raceDate').addEventListener('change',()=>chooseRaceDate('date',$('raceDate').
 document.addEventListener('change',e=>{if(e.target.dataset?.trainerPeriod||e.target.dataset?.trainerScope){const k=e.target.dataset.trainerPeriod||e.target.dataset.trainerScope,filter=trainerFilters.get(k)||{days:'30',scope:'all'};filter[e.target.dataset.trainerPeriod?'days':'scope']=e.target.value;trainerFilters.set(k,filter);renderToday();return}if(e.target.dataset?.pastFormFilter){const k=e.target.dataset.pastFormFilter;pastFormFilters.set(k,e.target.value);pastFormMore.delete(k);renderPast();if(openHorse&&$('detailDialog').open)renderDetail(openHorse)}if(e.target.dataset?.runnerFormFilter){runnerFormFilters.set(e.target.dataset.runnerFormFilter,e.target.value);runnerFormMore.delete(e.target.dataset.runnerFormFilter);renderToday()}});
 document.addEventListener('submit',e=>{if(e.target.matches('[data-race-note-form]')){e.preventDefault();saveInlineRaceNote(e.target)}else if(e.target.matches('[data-note-form]')){e.preventDefault();saveNote(e.target)}});
 document.addEventListener('input',e=>{if(e.target.matches('textarea[name=note]')){const f=e.target.closest('[data-note-form],[data-race-note-form]');if(f)noteDrafts.set(f.dataset.edit?'edit:'+f.dataset.edit:f.dataset.raceId?raceKey(f.dataset.raceId,f.dataset.horseId):f.dataset.horseId,e.target.value)}});
-$('upcomingFilter').addEventListener('change',renderUpcoming);$('pastFilter').addEventListener('change',renderPast);$('notesFilter').addEventListener('change',()=>{notesEdit=null;renderNotes()});
+$('upcomingFilter').addEventListener('change',renderUpcoming);$('pastFilter').addEventListener('change',renderPast);
 $('favouritesOnly').addEventListener('change',()=>{favouritesOnly=$('favouritesOnly').checked;save();renderHorses()});
 $('collectionToggle').addEventListener('click',()=>{collectionOpen=!collectionOpen;save();renderHorses()});
 $('stableAlbumRail').addEventListener('scroll',updateCollectionCounter,{passive:true});
@@ -2466,7 +2552,7 @@ $('stableAlbumRail').addEventListener('keydown',e=>{if(e.target===$('stableAlbum
 $('collectionPhotoInput').addEventListener('change',()=>{const f=$('collectionPhotoInput').files?.[0],id=photoTarget;photoTarget='';$('collectionPhotoInput').value='';if(f&&id)setCollectionPhoto(id,f)});
 $('performanceType').addEventListener('change',()=>{performanceType=$('performanceType').value;renderPast()});
 $('performancePeriod').addEventListener('change',()=>{performancePeriod=$('performancePeriod').value;renderPast()});
-$('performanceSort').addEventListener('change',()=>{performanceSort=$('performanceSort').value;renderPast()});
+$('performanceSort').addEventListener('change',()=>{const v=$('performanceSort').value;if(pastView==='best')performanceSort=v;else if(pastView==='up')trendSort=v;else latestSort=v;renderPast()});
 $('horseTrainerFilter').addEventListener('change',renderHorses);$('horseOwnerFilter').addEventListener('change',renderHorses);$('sortHorses').addEventListener('change',()=>{horseSort=$('sortHorses').value;save();renderHorses()});$('refreshBtn').addEventListener('click',()=>refreshAll());$('closeDialog').addEventListener('click',closeDetail);$('detailDialog').addEventListener('close',()=>{openHorse=null;$('dialogBody').innerHTML=''});$('detailDialog').addEventListener('click',e=>{if(e.target===$('detailDialog'))closeDetail()});
 $('backupBtn').addEventListener('click',exportBackup);$('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',()=>{if($('importFile').files[0])importBackup($('importFile').files[0])});
 $('today').textContent=countryDate.format(new Date());render();
